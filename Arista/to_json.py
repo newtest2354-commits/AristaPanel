@@ -132,9 +132,11 @@ class ConfigToJSONConverter:
         security = self.get_first(qs, "security", "none")
         if security not in ("tls", "reality"):
             return None
+
         fp = self.get_first(qs, "fp", "chrome")
         if fp not in self.allowed_fp:
             fp = "chrome"
+
         tls = {
             "enabled": True,
             "server_name": self.clean_host(self.get_first(qs, "sni", host)),
@@ -144,6 +146,7 @@ class ConfigToJSONConverter:
                 "fingerprint": fp
             }
         }
+
         alpn = self.get_first(qs, "alpn")
         if alpn:
             tls["alpn"] = [
@@ -151,18 +154,29 @@ class ConfigToJSONConverter:
                 for a in alpn.split(",")
                 if a.strip()
             ]
+
         if security == "reality":
             pbk = self.get_first(qs, "pbk")
-            if not pbk:
+            if not pbk or not re.fullmatch(r"[A-Za-z0-9_-]+", pbk):
                 return None
+
             reality = {
                 "enabled": True,
                 "public_key": pbk
             }
-            sid = self.get_first(qs, "sid")
+
+            sid = self.get_first(qs, "sid", "")
+            sid = unquote(str(sid)).strip()
+
             if sid:
-                reality["short_id"] = sid.lower()
+                valid_sid = re.match(r"^([0-9a-fA-F]{2,16})", sid)
+                if valid_sid:
+                    candidate = valid_sid.group(1)
+                    if len(candidate) % 2 == 0:
+                        reality["short_id"] = candidate.lower()
+
             tls["reality"] = reality
+
         return tls
 
     def build_transport_vless(self, qs: Dict, host: str) -> Optional[Dict]:
