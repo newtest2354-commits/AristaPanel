@@ -646,7 +646,6 @@ class ConfigToJSONConverter:
                     ],
                     "auto_route": True,
                     "strict_route": True,
-                    "stack": "system",
                     "sniff": False
                 }
             ],
