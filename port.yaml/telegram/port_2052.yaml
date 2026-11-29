@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2052
-# Updated: 2026-11-29 03:04:52
-# Count: 1
+# Updated: 2026-11-29 05:51:55
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -50,17 +50,30 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 185.16.110.62
+  server: 104.18.109.147
   port: 2052
-  uuid: 85432578-96fd-4613-a255-e235a81cc94b
+  uuid: c29d39bd-92a4-45db-bb61-56013998617c
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /?ed=2052
+    path: /Telegram-XV2ry2?ed=2048
     headers:
-      Host: cd90.u8o.lol
+      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
+- name: 'ARISTA #2'
+  type: vless
+  server: 104.18.109.147
+  port: 2052
+  uuid: c29d39bd-92a4-45db-bb61-56013998617c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram-XV2ry2?ed=2048
+    headers:
+      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -71,6 +84,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
