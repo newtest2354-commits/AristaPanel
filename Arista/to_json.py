@@ -343,8 +343,11 @@ class ConfigToJSONConverter:
                 "domain_resolver": "google"
             }
             tls = self.build_tls(qs, parsed.hostname)
-            if tls:
-                config["tls"] = tls
+
+            if not tls:
+                return None
+
+            config["tls"] = tls
             flow = self.get_first(qs, "flow")
             if flow in ["xtls-rprx-vision", "xtls-rprx-udp443", "xtls-rprx"]:
                 config["flow"] = flow
