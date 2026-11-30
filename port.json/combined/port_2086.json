@@ -1,6 +1,6 @@
 // COMBINED - Port 2086
-// Updated: 2026-11-29 03:04:59
-// Count: 1
+// Updated: 2026-11-30 00:05:53
+// Count: 8
 
 {
   "log": {
@@ -33,18 +33,25 @@
       ],
       "auto_route": true,
       "strict_route": true,
-      "stack": "system",
       "sniff": false
     }
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "150.95.109.109",
+      "server": "www.visa.com",
       "server_port": 2086,
-      "uuid": "b83faafc-cbb7-4655-99d4-2c4c39a49d1b",
-      "domain_resolver": "google"
+      "uuid": "e9e3cc13-db48-4cc1-8c24-7626439a5339",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "www.visa.com"
+        }
+      }
     },
     {
       "type": "direct",
