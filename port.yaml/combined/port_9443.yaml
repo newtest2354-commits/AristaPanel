@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-11-30 00:05:31
-# Count: 1
+# Updated: 2026-11-30 06:06:31
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -48,20 +48,90 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'T.ME: @aristapanel #1'
+- name: 'ARISTA #1'
   type: vless
-  server: 178.72.141.98
+  server: 31.59.117.196
   port: 9443
-  uuid: b1dfb2f9-8b6c-40a5-bb45-1520e6b1cd2e
-  network: xhttp
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: rumost.overload.ovh
+  flow: xtls-rprx-vision
+  servername: n3.fernstatic.com
   reality-opts:
-    public-key: J5ITJbg5FQFembAfkogKHHQB6DigsFXQxK7xu-QMWUs
-    short-id: "6b2f4e6ac9b1d2f0"
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
+- name: 'ARISTA #2'
+  type: vless
+  server: n3.fernstatic.com
+  port: 9443
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
+- name: 'ARISTA #3'
+  type: vless
+  server: 31.59.117.196
+  port: 9443
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
+- name: 'ARISTA #4'
+  type: vless
+  server: n3.fernstatic.com
+  port: 9443
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
+- name: 'ARISTA #5'
+  type: vless
+  server: 31.59.117.196
+  port: 9443
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
+- name: 'ARISTA #6'
+  type: vless
+  server: n3.fernstatic.com
+  port: 9443
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -71,7 +141,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'T.ME: @aristapanel #1'
+  - 'ARISTA #1'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

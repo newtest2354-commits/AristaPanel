@@ -1,5 +1,5 @@
 // TELEGRAM - Port 8880
-// Updated: 2026-11-29 00:08:16
+// Updated: 2026-11-30 06:06:55
 // Count: 2
 
 {
@@ -33,19 +33,32 @@
       ],
       "auto_route": true,
       "strict_route": true,
-      "stack": "system",
       "sniff": false
     }
   ],
   "outbounds": [
     {
-      "type": "vmess",
+      "type": "vless",
       "tag": "ARISTA #1",
-      "server": "free3.familysharing.ir",
+      "server": "89.116.72.217",
       "server_port": 8880,
-      "uuid": "ec2d770e-6b88-76ee-fff0-245b27b6495f",
-      "security": "auto",
-      "domain_resolver": "google"
+      "uuid": "6e443096-f027-4ee8-8108-0b180922c69b",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "OjDDQkw-g0y3OGcZUgsT_k4N_QtBDjgcjYF9it6Nyz4",
+          "short_id": "cb4a2e4c"
+        }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "direct",
