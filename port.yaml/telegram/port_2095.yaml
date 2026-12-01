@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2095
-# Updated: 2026-12-01 12:08:47
-# Count: 2
+# Updated: 2026-12-01 18:05:24
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -49,23 +49,29 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: tamiiiiz.aryan-sport.ir
+  type: ss
+  server: octpus.qavmuk.ir
   port: 2095
-  uuid: c5b9de21-da72-447f-ab72-a216cfb98370
-  network: httpupgrade
-  tls: false
+  cipher: chacha20-ietf-poly1305
+  password: Qmcqmnz5GnEFKOnya7531HVpOfUS85ut
   udp: true
-  skip-cert-verify: true
+  tcp-fast-open: true
 - name: 'ARISTA #2'
-  type: vless
-  server: tamiiiiz.aryan-sport.ir
+  type: ss
+  server: octpus.qavmuk.ir
   port: 2095
-  uuid: c5b9de21-da72-447f-ab72-a216cfb98370
-  network: httpupgrade
-  tls: false
+  cipher: chacha20-ietf-poly1305
+  password: Qmcqmnz5GnEFKOnya7531HVpOfUS85ut
   udp: true
-  skip-cert-verify: true
+  tcp-fast-open: true
+- name: 'ARISTA #3'
+  type: ss
+  server: octpus.qavmuk.ir
+  port: 2095
+  cipher: chacha20-ietf-poly1305
+  password: Qmcqmnz5GnEFKOnya7531HVpOfUS85ut
+  udp: true
+  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -77,6 +83,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
