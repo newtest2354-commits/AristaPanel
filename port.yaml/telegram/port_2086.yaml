@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2086
-# Updated: 2026-12-01 06:04:25
-# Count: 2
+# Updated: 2026-12-01 09:07:28
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -49,35 +49,41 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: www.visa.com
+  type: vless
+  server: 104.27.39.172
   port: 2086
-  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
-  alterId: 0
-  cipher: auto
-  network: ws
+  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.visa.com
-  ws-opts:
-    path: /
 - name: 'ARISTA #2'
-  type: vmess
-  server: www.visa.com
+  type: vless
+  server: 104.27.39.172
   port: 2086
-  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
-  alterId: 0
-  cipher: auto
-  network: ws
+  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.visa.com
-  ws-opts:
-    path: /
+- name: 'ARISTA #3'
+  type: vless
+  server: 104.27.39.172
+  port: 2086
+  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #4'
+  type: vless
+  server: 104.27.39.172
+  port: 2086
+  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -89,6 +95,8 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

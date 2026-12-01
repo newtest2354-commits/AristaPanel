@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-01 06:04:19
-# Count: 8
+# Updated: 2026-12-01 09:07:23
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -50,18 +50,19 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 31.59.117.196
+  server: demsn.welnax.ir
   port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: n3.fernstatic.com
-  reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
 - name: 'ARISTA #2'
   type: vless
   server: demsn.welnax.ir
@@ -149,21 +150,6 @@ proxies:
   reality-opts:
     public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
     short-id: "bc7b676b8ed7b300"
-- name: 'ARISTA #8'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -180,7 +166,6 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
-  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
