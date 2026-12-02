@@ -1,6 +1,6 @@
 # COMBINED - Port 2052
-# Updated: 2026-12-02 12:06:07
-# Count: 2
+# Updated: 2026-12-02 15:07:57
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,22 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'T.ME: @aristapanel #1'
+- name: 'ARISTA #1'
+  type: vless
+  server: 31.77.56.68
+  port: 2052
+  uuid: 8f154051-5b60-4e04-8880-a416c133a61b
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: cdn.ozon.ru
+  grpc-opts:
+    grpc-service-name: plogrpc
+  reality-opts:
+    public-key: 4UA4nr9RIIEOC6ZDK5AHkj5v0Q-e3_jNeVI5cIgPSg4
+    short-id: "24"
+- name: 'T.ME: @aristapanel #2'
   type: vless
   server: 193.227.99.54
   port: 2052
@@ -57,7 +72,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'T.ME: @aristapanel #2'
+- name: 'T.ME: @aristapanel #3'
   type: vless
   server: 104.17.121.110
   port: 2052
@@ -66,6 +81,36 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'ARISTA #4'
+  type: vless
+  server: 31.77.56.68
+  port: 2052
+  uuid: 8f154051-5b60-4e04-8880-a416c133a61b
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: cdn.ozon.ru
+  grpc-opts:
+    grpc-service-name: plogrpc
+  reality-opts:
+    public-key: 4UA4nr9RIIEOC6ZDK5AHkj5v0Q-e3_jNeVI5cIgPSg4
+    short-id: "24"
+- name: 'ARISTA #5'
+  type: vless
+  server: 31.77.56.68
+  port: 2052
+  uuid: 8f154051-5b60-4e04-8880-a416c133a61b
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: cdn.ozon.ru
+  grpc-opts:
+    grpc-service-name: plogrpc
+  reality-opts:
+    public-key: 4UA4nr9RIIEOC6ZDK5AHkj5v0Q-e3_jNeVI5cIgPSg4
+    short-id: "24"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -75,8 +120,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'T.ME: @aristapanel #1'
+  - 'ARISTA #1'
   - 'T.ME: @aristapanel #2'
+  - 'T.ME: @aristapanel #3'
+  - 'ARISTA #4'
+  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
