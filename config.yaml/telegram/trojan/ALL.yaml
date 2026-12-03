@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - Tier ALL
-# Updated: 2026-12-02 21:06:13
-# Count: 4
+# Updated: 2026-12-03 00:04:56
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -50,19 +50,20 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: msl-fl-100.marshonet.store
-  port: 8228
-  password: gMUkHwfqLVQNr_Wb0GLnz8Vj-YAmHhAB
-  network: grpc
+  server: no.krypton.info.tr
+  port: 967
+  password: 655JNDVnDksBbVREvANv8nQf2SYX5Myi
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: msl-fl-100.marshonet.store
+  servername: www.google.com
+  client-fingerprint: chrome
   alpn:
+  - h3
   - h2
-  grpc-opts:
-    grpc-service-name: trgrpc
+  - http/1.1
 - name: 'ARISTA #2'
   type: trojan
   server: gta.xelviro.ir
@@ -94,19 +95,55 @@ proxies:
   servername: a7x2a06a22.boredgamings.xyz
 - name: 'ARISTA #4'
   type: trojan
-  server: 152.234.245.206
-  port: 8443
-  password: DCB7JY5dsg6kY2C40SXPJ1TfWecECnjf
-  network: tcp
+  server: 167.82.76.7
+  port: 443
+  password: MiTiVPN
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: flf.serverstats.ru
-  client-fingerprint: firefox
+  servername: ssl.fastly.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/NLSs---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    headers:
+      Host: mitivpn---ss--s---mitivpn-33.global.ssl.fastly.net
+- name: 'ARISTA #5'
+  type: trojan
+  server: 104.18.152.246
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.calmloud.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmloud.com
+- name: 'ARISTA #6'
+  type: trojan
+  server: msl-fl-100.marshonet.store
+  port: 8228
+  password: gMUkHwfqLVQNr_Wb0GLnz8Vj-YAmHhAB
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: msl-fl-100.marshonet.store
   alpn:
   - h2
-  - http/1.1
+  grpc-opts:
+    grpc-service-name: trgrpc
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -120,6 +157,8 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

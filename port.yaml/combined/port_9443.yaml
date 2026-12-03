@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-02 21:06:09
-# Count: 8
+# Updated: 2026-12-03 00:04:50
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -63,21 +63,22 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #2'
+- name: 'ARISTA #2'
   type: vless
-  server: 31.59.117.196
+  server: demsn.welnax.ir
   port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: n3.fernstatic.com
-  reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
-- name: 'T.ME: @aristapanel #3'
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
+- name: 'ARISTA #3'
   type: vless
   server: demsn.welnax.ir
   port: 9443
@@ -122,51 +123,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'ARISTA #6'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'ARISTA #7'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'ARISTA #8'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -177,13 +133,10 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'T.ME: @aristapanel #2'
-  - 'T.ME: @aristapanel #3'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
-  - 'ARISTA #6'
-  - 'ARISTA #7'
-  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
