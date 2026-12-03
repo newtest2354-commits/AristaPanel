@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-03 15:05:10
-# Count: 6
+# Updated: 2026-12-03 18:06:22
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -138,6 +138,21 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
+- name: 'ARISTA #7'
+  type: vless
+  server: demsn.welnax.ir
+  port: 9443
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -153,6 +168,7 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
+  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
