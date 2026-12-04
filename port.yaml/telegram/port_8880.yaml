@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-04 12:08:20
-# Count: 2
+# Updated: 2026-12-04 15:07:49
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -49,23 +49,45 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: 161.33.20.255
+  type: vless
+  server: 185.207.196.13
   port: 8880
-  uuid: e0856508-d693-450a-a099-455091dc4f25
-  alterId: 0
-  cipher: auto
+  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 161.33.20.255
   ws-opts:
-    path: /e0856508-d693-450a-a099-455091dc4f25-vm
+    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
     headers:
-      Host: 161.33.20.255
+      Host: c.82313369.xyz
 - name: 'ARISTA #2'
+  type: vless
+  server: 185.207.196.13
+  port: 8880
+  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
+    headers:
+      Host: c.82313369.xyz
+- name: 'ARISTA #3'
+  type: vless
+  server: 185.207.196.13
+  port: 8880
+  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
+    headers:
+      Host: c.82313369.xyz
+- name: 'ARISTA #4'
   type: vless
   server: 185.207.196.13
   port: 8880
@@ -89,6 +111,8 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
