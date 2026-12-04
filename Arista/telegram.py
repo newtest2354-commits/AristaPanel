@@ -75,8 +75,6 @@ class TelegramConfigExtractor:
 
         self.last_post_cache = {}
 
-        self.scan_date = datetime.now(timezone.utc).date()
-
         cache_dir = ".cache/telegram"
         os.makedirs(cache_dir, exist_ok=True)
 
@@ -359,7 +357,11 @@ class TelegramConfigExtractor:
         if post_time is None:
             return False
 
-        return post_time.date() >= self.scan_date
+        now = datetime.now(timezone.utc)
+
+        age = now - post_time
+
+        return timedelta(0) <= age <= timedelta(hours=24)
 
     def extract_from_soup(self, soup):
         configs = []
