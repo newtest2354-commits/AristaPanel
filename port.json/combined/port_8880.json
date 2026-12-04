@@ -1,6 +1,6 @@
 // COMBINED - Port 8880
-// Updated: 2026-11-30 06:06:54
-// Count: 3
+// Updated: 2026-12-04 00:06:27
+// Count: 7
 
 {
   "log": {
@@ -38,15 +38,31 @@
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "89.116.72.217",
+      "server": "161.33.20.255",
       "server_port": 8880,
-      "uuid": "6e443096-f027-4ee8-8108-0b180922c69b",
+      "uuid": "e0856508-d693-450a-a099-455091dc4f25",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/e0856508-d693-450a-a099-455091dc4f25-vm",
+        "headers": {
+          "Host": "161.33.20.255"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "goodpanelfast.subpannelfast.site",
+      "server_port": 8880,
+      "uuid": "2737e9a3-910b-4d5f-b125-e294f147f15e",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "www.microsoft.com",
+        "server_name": "iphone.amazon.com",
         "insecure": true,
         "utls": {
           "enabled": true,
@@ -54,11 +70,32 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "OjDDQkw-g0y3OGcZUgsT_k4N_QtBDjgcjYF9it6Nyz4",
-          "short_id": "cb4a2e4c"
+          "public_key": "Ys_VnFsgaogY02eI5obmwwspQfxB0W7MQoNrlC7-vB0",
+          "short_id": "87bc6b"
         }
-      },
-      "flow": "xtls-rprx-vision"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "goodpanelfast.subpannelfast.site",
+      "server_port": 8880,
+      "uuid": "2737e9a3-910b-4d5f-b125-e294f147f15e",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "amzn.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Ys_VnFsgaogY02eI5obmwwspQfxB0W7MQoNrlC7-vB0",
+          "short_id": "132453964d4505b7"
+        }
+      }
     },
     {
       "type": "direct",
@@ -72,7 +109,9 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

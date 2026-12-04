@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2095
-// Updated: 2026-12-03 21:06:50
-// Count: 4
+// Updated: 2026-12-04 00:06:28
+// Count: 8
 
 {
   "log": {
@@ -38,13 +38,31 @@
   ],
   "outbounds": [
     {
-      "type": "vmess",
+      "type": "vless",
       "tag": "ARISTA #1",
-      "server": "nldirect.mehchannel.ir",
+      "server": "edge.n3webhosting.com",
       "server_port": 2095,
-      "uuid": "923983f6-fe1e-496c-ae0a-c669c8703ef3",
-      "security": "auto",
-      "domain_resolver": "google"
+      "uuid": "1e9b1211-9746-414d-894e-96be5e8d4537",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "edge.n3webhosting.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/de",
+        "headers": {
+          "Host": "edge.n3webhosting.com"
+        }
+      }
     },
     {
       "type": "shadowsocks",

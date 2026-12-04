@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2095
-# Updated: 2026-12-03 21:06:43
-# Count: 4
+# Updated: 2026-12-04 00:06:18
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -49,32 +49,96 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: nldirect.mehchannel.ir
+  type: vless
+  server: edge.n3webhosting.com
   port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
 - name: 'ARISTA #2'
-  type: vmess
-  server: nldirect.mehchannel.ir
+  type: vless
+  server: edge.n3webhosting.com
   port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
 - name: 'ARISTA #3'
+  type: vless
+  server: edge.n3webhosting.com
+  port: 2095
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
+- name: 'ARISTA #4'
+  type: vless
+  server: edge.n3webhosting.com
+  port: 2095
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
+- name: 'ARISTA #5'
+  type: vless
+  server: edge.n3webhosting.com
+  port: 2095
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
+- name: 'ARISTA #6'
+  type: vless
+  server: edge.n3webhosting.com
+  port: 2095
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
+- name: 'ARISTA #7'
   type: ss
   server: octpus.qavmuk.ir
   port: 2095
@@ -82,7 +146,7 @@ proxies:
   password: nb3zj-EdQJ0tvQsVcYtShbGQMmdW23jE
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #4'
+- name: 'ARISTA #8'
   type: ss
   server: octpus.qavmuk.ir
   port: 2095
@@ -103,6 +167,10 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
+  - 'ARISTA #7'
+  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

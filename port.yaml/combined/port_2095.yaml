@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2026-12-03 21:06:38
-# Count: 19
+# Updated: 2026-12-04 00:06:13
+# Count: 22
 
 mixed-port: 7890
 allow-lan: false
@@ -49,133 +49,91 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: nldirect.mehchannel.ir
+  type: vless
+  server: edge.n3webhosting.com
   port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
 - name: 'ARISTA #2'
-  type: vmess
-  server: nldirect.mehchannel.ir
+  type: vless
+  server: edge.n3webhosting.com
   port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: render.com
+  port: 2095
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
-- name: 'ARISTA #3'
-  type: vmess
-  server: nldirect.mehchannel.ir
+- name: 'T.ME: @aristapanel #4'
+  type: vless
+  server: 216.24.57.1
   port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
-- name: 'ARISTA #4'
-  type: vmess
-  server: nldirect.mehchannel.ir
+- name: 'T.ME: @aristapanel #5'
+  type: vless
+  server: goodpanelfast.subpannelfast.site
   port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
+  uuid: 2737e9a3-910b-4d5f-b125-e294f147f15e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: g.co
+  reality-opts:
+    public-key: zv9TgjTPvPtF_8w2sWq51zQtO74GHCptYkAZALEnJEs
+    short-id: "c5d1"
+- name: 'T.ME: @aristapanel #6'
+  type: vless
+  server: goodpanelfast.subpannelfast.site
+  port: 2095
+  uuid: 2737e9a3-910b-4d5f-b125-e294f147f15e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: youtubekids.com
+  reality-opts:
+    public-key: zv9TgjTPvPtF_8w2sWq51zQtO74GHCptYkAZALEnJEs
+    short-id: "a92cfb"
+- name: 'T.ME: @aristapanel #7'
+  type: vless
+  server: render.com
+  port: 2095
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
-- name: 'ARISTA #5'
-  type: vmess
-  server: nldirect.mehchannel.ir
-  port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
-- name: 'ARISTA #6'
-  type: vmess
-  server: nldirect.mehchannel.ir
-  port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
-- name: 'ARISTA #7'
-  type: vmess
-  server: nldirect.mehchannel.ir
-  port: 2095
-  uuid: 923983f6-fe1e-496c-ae0a-c669c8703ef3
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: nldirect.mehchannel.ir
 - name: 'T.ME: @aristapanel #8'
-  type: vless
-  server: 216.24.57.1
-  port: 2095
-  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'T.ME: @aristapanel #9'
-  type: vless
-  server: render.com
-  port: 2095
-  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'T.ME: @aristapanel #10'
-  type: vless
-  server: 216.24.57.1
-  port: 2095
-  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'T.ME: @aristapanel #11'
-  type: vless
-  server: render.com
-  port: 2095
-  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'T.ME: @aristapanel #12'
   type: vless
   server: 188.114.98.6
   port: 2095
@@ -184,7 +142,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'T.ME: @aristapanel #13'
+- name: 'T.ME: @aristapanel #9'
   type: vless
   server: tamiiiiz.aryan-sport.ir
   port: 2095
@@ -193,30 +151,99 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #14'
-  type: ss
-  server: octpus.qavmuk.ir
+- name: 'ARISTA #10'
+  type: vless
+  server: edge.n3webhosting.com
   port: 2095
-  cipher: chacha20-ietf-poly1305
-  password: nb3zj-EdQJ0tvQsVcYtShbGQMmdW23jE
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
   udp: true
-  tcp-fast-open: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
+- name: 'ARISTA #11'
+  type: vless
+  server: edge.n3webhosting.com
+  port: 2095
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
+- name: 'ARISTA #12'
+  type: vless
+  server: edge.n3webhosting.com
+  port: 2095
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
+- name: 'T.ME: @aristapanel #13'
+  type: vless
+  server: render.com
+  port: 2095
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'T.ME: @aristapanel #14'
+  type: vless
+  server: 216.24.57.1
+  port: 2095
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #15'
-  type: ss
-  server: octpus.qavmuk.ir
+  type: vless
+  server: edge.n3webhosting.com
   port: 2095
-  cipher: chacha20-ietf-poly1305
-  password: nb3zj-EdQJ0tvQsVcYtShbGQMmdW23jE
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
   udp: true
-  tcp-fast-open: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
 - name: 'ARISTA #16'
-  type: ss
-  server: octpus.qavmuk.ir
+  type: vless
+  server: edge.n3webhosting.com
   port: 2095
-  cipher: chacha20-ietf-poly1305
-  password: nb3zj-EdQJ0tvQsVcYtShbGQMmdW23jE
+  uuid: 1e9b1211-9746-414d-894e-96be5e8d4537
+  network: ws
+  tls: true
   udp: true
-  tcp-fast-open: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: edge.n3webhosting.com
+  ws-opts:
+    path: /de
 - name: 'ARISTA #17'
   type: ss
   server: octpus.qavmuk.ir
@@ -241,6 +268,30 @@ proxies:
   password: nb3zj-EdQJ0tvQsVcYtShbGQMmdW23jE
   udp: true
   tcp-fast-open: true
+- name: 'ARISTA #20'
+  type: ss
+  server: octpus.qavmuk.ir
+  port: 2095
+  cipher: chacha20-ietf-poly1305
+  password: nb3zj-EdQJ0tvQsVcYtShbGQMmdW23jE
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #21'
+  type: ss
+  server: octpus.qavmuk.ir
+  port: 2095
+  cipher: chacha20-ietf-poly1305
+  password: nb3zj-EdQJ0tvQsVcYtShbGQMmdW23jE
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #22'
+  type: ss
+  server: octpus.qavmuk.ir
+  port: 2095
+  cipher: chacha20-ietf-poly1305
+  password: nb3zj-EdQJ0tvQsVcYtShbGQMmdW23jE
+  udp: true
+  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -252,23 +303,26 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
-  - 'ARISTA #6'
-  - 'ARISTA #7'
+  - 'T.ME: @aristapanel #3'
+  - 'T.ME: @aristapanel #4'
+  - 'T.ME: @aristapanel #5'
+  - 'T.ME: @aristapanel #6'
+  - 'T.ME: @aristapanel #7'
   - 'T.ME: @aristapanel #8'
   - 'T.ME: @aristapanel #9'
-  - 'T.ME: @aristapanel #10'
-  - 'T.ME: @aristapanel #11'
-  - 'T.ME: @aristapanel #12'
+  - 'ARISTA #10'
+  - 'ARISTA #11'
+  - 'ARISTA #12'
   - 'T.ME: @aristapanel #13'
-  - 'ARISTA #14'
+  - 'T.ME: @aristapanel #14'
   - 'ARISTA #15'
   - 'ARISTA #16'
   - 'ARISTA #17'
   - 'ARISTA #18'
   - 'ARISTA #19'
+  - 'ARISTA #20'
+  - 'ARISTA #21'
+  - 'ARISTA #22'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
