@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-04 06:07:52
-# Count: 24
+# Updated: 2026-12-04 09:09:03
+# Count: 18
 
 mixed-port: 7890
 allow-lan: false
@@ -117,41 +117,48 @@ proxies:
     headers:
       Host: google.com
 - name: 'ARISTA #5'
-  type: vless
-  server: 213.176.17.26
+  type: vmess
+  server: 57.129.132.223
   port: 80
-  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
-  network: tcp
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 57.129.132.223
+  ws-opts:
+    path: /vmess/?ed#
+    headers:
+      Host: google.com
 - name: 'ARISTA #6'
   type: vless
-  server: 172.66.132.44
+  server: 170.114.45.6
   port: 80
-  uuid: 5459f68e-d914-4b31-93a3-ecdf638b7a5b
+  uuid: 9ce32242-557a-4d18-864d-c9c385b3dfa4
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /?ed=2560
+    path: /
     headers:
-      Host: abcd.taraneh.dpdns.org
+      Host: matrix.learnpodedu.com
 - name: 'ARISTA #7'
   type: vless
-  server: 172.67.164.239
+  server: 170.114.45.6
   port: 80
-  uuid: bbd2882a-c158-4ae6-b53a-5ae6be8dbcb0
+  uuid: 9ce32242-557a-4d18-864d-c9c385b3dfa4
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: random
   ws-opts:
-    path: /BaRAyeIran?ed=2560
+    path: /
     headers:
-      Host: barayeiran.nastaranh.dpdns.org
+      Host: matrix.learnpodedu.com
 - name: 'ARISTA #8'
   type: vless
   server: 57.129.132.223
@@ -165,15 +172,6 @@ proxies:
     path: /vless/
 - name: 'ARISTA #9'
   type: vless
-  server: 213.176.17.26
-  port: 80
-  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #10'
-  type: vless
   server: 172.66.132.44
   port: 80
   uuid: 5459f68e-d914-4b31-93a3-ecdf638b7a5b
@@ -185,7 +183,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: abcd.taraneh.dpdns.org
-- name: 'ARISTA #11'
+- name: 'ARISTA #10'
   type: vless
   server: 172.67.164.239
   port: 80
@@ -199,6 +197,19 @@ proxies:
     path: /BaRAyeIran?ed=2560
     headers:
       Host: barayeiran.nastaranh.dpdns.org
+- name: 'ARISTA #11'
+  type: vless
+  server: 170.114.45.6
+  port: 80
+  uuid: 9ce32242-557a-4d18-864d-c9c385b3dfa4
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: matrix.learnpodedu.com
 - name: 'ARISTA #12'
   type: vless
   server: 57.129.132.223
@@ -212,126 +223,61 @@ proxies:
     path: /vless/
 - name: 'ARISTA #13'
   type: vless
-  server: ov-france1.09vpn.com
+  server: 172.66.132.44
   port: 80
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  uuid: 5459f68e-d914-4b31-93a3-ecdf638b7a5b
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /vless/
+    path: /?ed=2560
     headers:
-      Host: ov-france1.09vpn.com
+      Host: abcd.taraneh.dpdns.org
 - name: 'ARISTA #14'
   type: vless
-  server: 213.176.17.26
+  server: 172.67.164.239
   port: 80
-  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
-  network: tcp
+  uuid: bbd2882a-c158-4ae6-b53a-5ae6be8dbcb0
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  client-fingerprint: random
+  ws-opts:
+    path: /BaRAyeIran?ed=2560
+    headers:
+      Host: barayeiran.nastaranh.dpdns.org
 - name: 'ARISTA #15'
   type: vless
-  server: 172.66.132.44
+  server: 170.114.45.6
   port: 80
-  uuid: 5459f68e-d914-4b31-93a3-ecdf638b7a5b
+  uuid: 9ce32242-557a-4d18-864d-c9c385b3dfa4
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /?ed=2560
+    path: /
     headers:
-      Host: abcd.taraneh.dpdns.org
+      Host: matrix.learnpodedu.com
 - name: 'ARISTA #16'
-  type: vless
-  server: 172.67.164.239
+  type: ss
+  server: 84.247.155.196
   port: 80
-  uuid: bbd2882a-c158-4ae6-b53a-5ae6be8dbcb0
-  network: ws
-  tls: false
+  cipher: aes-256-gcm
+  password: 3eOFeNssde7PYYMv
   udp: true
-  skip-cert-verify: true
-  client-fingerprint: random
-  ws-opts:
-    path: /BaRAyeIran?ed=2560
-    headers:
-      Host: barayeiran.nastaranh.dpdns.org
+  tcp-fast-open: true
 - name: 'ARISTA #17'
-  type: vless
-  server: 57.129.132.223
+  type: ss
+  server: 84.247.155.196
   port: 80
-  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
-  network: ws
-  tls: false
+  cipher: aes-256-gcm
+  password: 3eOFeNssde7PYYMv
   udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
+  tcp-fast-open: true
 - name: 'ARISTA #18'
-  type: vless
-  server: 213.176.17.26
-  port: 80
-  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #19'
-  type: vless
-  server: 213.176.17.26
-  port: 80
-  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #20'
-  type: vless
-  server: 172.66.132.44
-  port: 80
-  uuid: 5459f68e-d914-4b31-93a3-ecdf638b7a5b
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: abcd.taraneh.dpdns.org
-- name: 'ARISTA #21'
-  type: vless
-  server: 172.67.164.239
-  port: 80
-  uuid: bbd2882a-c158-4ae6-b53a-5ae6be8dbcb0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: random
-  ws-opts:
-    path: /BaRAyeIran?ed=2560
-    headers:
-      Host: barayeiran.nastaranh.dpdns.org
-- name: 'ARISTA #22'
-  type: ss
-  server: 84.247.155.196
-  port: 80
-  cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #23'
-  type: ss
-  server: 84.247.155.196
-  port: 80
-  cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #24'
   type: ss
   server: 84.247.155.196
   port: 80
@@ -366,12 +312,6 @@ proxy-groups:
   - 'ARISTA #16'
   - 'ARISTA #17'
   - 'ARISTA #18'
-  - 'ARISTA #19'
-  - 'ARISTA #20'
-  - 'ARISTA #21'
-  - 'ARISTA #22'
-  - 'ARISTA #23'
-  - 'ARISTA #24'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
