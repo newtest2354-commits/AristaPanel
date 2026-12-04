@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2087
-// Updated: 2026-12-04 18:08:13
-// Count: 3
+// Updated: 2026-12-04 19:21:35
+// Count: 8
 
 {
   "log": {
@@ -40,25 +40,44 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "103.116.7.100",
+      "server": "111.235.151.68",
       "server_port": 2087,
-      "uuid": "40af9131-d540-448a-bc56-5bba147a1dc3",
+      "uuid": "cc05513b-39fb-2d7c-4adb-9235906eedb8",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "proxy-1cu.pages.dev",
+        "server_name": "demsn.welnax.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "proxy-1cu.pages.dev"
-        }
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "sos.zompen.ir",
+      "server_port": 2087,
+      "uuid": "3c100886-f0c3-49da-9b0d-626201511d35",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "sos.zompen.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
       }
     },
     {
@@ -73,7 +92,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
