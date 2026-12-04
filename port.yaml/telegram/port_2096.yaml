@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-04 19:21:28
-# Count: 16
+# Updated: 2026-12-04 21:06:49
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -61,7 +61,48 @@ proxies:
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #2'
+  type: vless
+  server: 191.217.215.228
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live?ed#/?TELEGRAM------ICV2RAY--?ed=2560
+- name: 'ARISTA #3'
+  type: vless
+  server: 191.217.215.228
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+- name: 'ARISTA #4'
+  type: vless
+  server: r52eed005a3085a38.valzema.ir
+  port: 2096
+  uuid: ffc679d5-0e8a-4acd-ae5c-e87217be7951
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r9b98f8977dfbeb5.valzema.ir
+- name: 'ARISTA #5'
   type: vless
   server: 191.217.215.228
   port: 2096
@@ -76,45 +117,6 @@ proxies:
     path: /cdn/v3/live
     headers:
       Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #3'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live?ed#/?TELEGRAM------ICV2RAY--?ed=2560
-- name: 'ARISTA #4'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-- name: 'ARISTA #5'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
 - name: 'ARISTA #6'
   type: vless
   server: 191.217.215.228
@@ -158,19 +160,17 @@ proxies:
     path: /cdn/v3/live
 - name: 'ARISTA #9'
   type: vless
-  server: 191.217.215.228
+  server: r52eed005a3085a38.valzema.ir
   port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
+  uuid: ffc679d5-0e8a-4acd-ae5c-e87217be7951
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r9b98f8977dfbeb5.valzema.ir
 - name: 'ARISTA #10'
   type: vless
   server: 191.217.215.228
@@ -184,6 +184,8 @@ proxies:
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #11'
   type: vless
   server: 191.217.215.228
@@ -225,6 +227,8 @@ proxies:
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #14'
   type: vless
   server: 191.217.215.228
@@ -237,37 +241,7 @@ proxies:
   client-fingerprint: firefox
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #15'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
     path: /cdn/v3/live?ed#/?TELEGRAM------ICV2RAY--?ed=2560
-- name: 'ARISTA #16'
-  type: trojan
-  server: 104.18.35.86
-  port: 2096
-  password: "123456"
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 321dfbc6.uir-9i6.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: 321dfbc6.uir-9i6.pages.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -291,8 +265,6 @@ proxy-groups:
   - 'ARISTA #12'
   - 'ARISTA #13'
   - 'ARISTA #14'
-  - 'ARISTA #15'
-  - 'ARISTA #16'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
