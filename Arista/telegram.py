@@ -73,30 +73,13 @@ class TelegramConfigExtractor:
             r'''(wireguard://[^\s<>"'`]+)'''
         ]
 
-        self.dead_cache = {}
-        self.failed_counter = {}
         self.last_post_cache = {}
-        self.permanent_blacklist = {}
-        self.temp_suspended_cache = {}
 
-        self.message_lookback_hours = 48
-        self.channel_inactive_hours = 48
+        self.scan_date = datetime.now(timezone.utc).date()
 
         cache_dir = ".cache/telegram"
         os.makedirs(cache_dir, exist_ok=True)
 
-        self.cache_file = os.path.join(
-            cache_dir,
-            "dead_cache.json"
-        )
-        self.permanent_blacklist_file = os.path.join(
-            cache_dir,
-            "permanent_blacklist.json"
-        )
-        self.temp_suspend_file = os.path.join(
-            cache_dir,
-            "temp_suspend.json"
-        )
         self.last_seen_file = os.path.join(
             cache_dir,
             "last_seen.json"
@@ -125,9 +108,6 @@ class TelegramConfigExtractor:
             capacity=10000
         )
 
-        self.load_dead_cache()
-        self.load_permanent_blacklist()
-        self.load_temp_suspend()
         self.load_last_seen()
 
         if os.path.exists("stats.json"):
@@ -197,188 +177,6 @@ class TelegramConfigExtractor:
         ):
             return []
 
-    def load_dead_cache(self):
-        try:
-            if not os.path.exists(self.cache_file):
-                return
-
-            with open(
-                self.cache_file,
-                "r",
-                encoding="utf-8"
-            ) as file:
-                cache_data = json.load(file)
-
-            if not isinstance(cache_data, dict):
-                return
-
-            for url, timestamp_str in cache_data.items():
-                try:
-                    timestamp = datetime.fromisoformat(
-                        timestamp_str
-                    )
-                    self.dead_cache[str(url)] = timestamp
-                except (
-                    TypeError,
-                    ValueError
-                ):
-                    continue
-
-        except (
-            OSError,
-            json.JSONDecodeError
-        ):
-            self.dead_cache = {}
-
-    def save_dead_cache(self):
-        try:
-            directory = os.path.dirname(self.cache_file)
-            os.makedirs(directory, exist_ok=True)
-
-            cache_data = {
-                url: timestamp.isoformat()
-                for url, timestamp in self.dead_cache.items()
-            }
-
-            with open(
-                self.cache_file,
-                "w",
-                encoding="utf-8"
-            ) as file:
-                json.dump(
-                    cache_data,
-                    file,
-                    ensure_ascii=False,
-                    indent=2
-                )
-
-        except OSError:
-            pass
-
-    def load_permanent_blacklist(self):
-        try:
-            if not os.path.exists(
-                self.permanent_blacklist_file
-            ):
-                return
-
-            with open(
-                self.permanent_blacklist_file,
-                "r",
-                encoding="utf-8"
-            ) as file:
-                data = json.load(file)
-
-            if not isinstance(data, dict):
-                return
-
-            for url, timestamp_str in data.items():
-                try:
-                    timestamp = datetime.fromisoformat(
-                        timestamp_str
-                    )
-                    self.permanent_blacklist[str(url)] = timestamp
-                except (
-                    TypeError,
-                    ValueError
-                ):
-                    continue
-
-        except (
-            OSError,
-            json.JSONDecodeError
-        ):
-            self.permanent_blacklist = {}
-
-    def save_permanent_blacklist(self):
-        try:
-            directory = os.path.dirname(
-                self.permanent_blacklist_file
-            )
-            os.makedirs(directory, exist_ok=True)
-
-            data = {
-                url: timestamp.isoformat()
-                for url, timestamp
-                in self.permanent_blacklist.items()
-            }
-
-            with open(
-                self.permanent_blacklist_file,
-                "w",
-                encoding="utf-8"
-            ) as file:
-                json.dump(
-                    data,
-                    file,
-                    ensure_ascii=False,
-                    indent=2
-                )
-
-        except OSError:
-            pass
-
-    def load_temp_suspend(self):
-        try:
-            if not os.path.exists(self.temp_suspend_file):
-                return
-
-            with open(
-                self.temp_suspend_file,
-                "r",
-                encoding="utf-8"
-            ) as file:
-                data = json.load(file)
-
-            if not isinstance(data, dict):
-                return
-
-            for url, timestamp_str in data.items():
-                try:
-                    timestamp = datetime.fromisoformat(
-                        timestamp_str
-                    )
-                    self.temp_suspended_cache[str(url)] = timestamp
-                except (
-                    TypeError,
-                    ValueError
-                ):
-                    continue
-
-        except (
-            OSError,
-            json.JSONDecodeError
-        ):
-            self.temp_suspended_cache = {}
-
-    def save_temp_suspend(self):
-        try:
-            directory = os.path.dirname(
-                self.temp_suspend_file
-            )
-            os.makedirs(directory, exist_ok=True)
-
-            data = {
-                url: timestamp.isoformat()
-                for url, timestamp
-                in self.temp_suspended_cache.items()
-            }
-
-            with open(
-                self.temp_suspend_file,
-                "w",
-                encoding="utf-8"
-            ) as file:
-                json.dump(
-                    data,
-                    file,
-                    ensure_ascii=False,
-                    indent=2
-                )
-
-        except OSError:
-            pass
-
     def load_last_seen(self):
         try:
             if not os.path.exists(self.last_seen_file):
@@ -439,85 +237,6 @@ class TelegramConfigExtractor:
 
         except OSError:
             pass
-
-    def update_dead_cache(self, url):
-        now = datetime.now(timezone.utc)
-
-        self.failed_counter[url] = (
-            self.failed_counter.get(url, 0) + 1
-        )
-
-        if self.failed_counter[url] >= 3:
-            self.dead_cache[url] = now
-            self.save_dead_cache()
-
-            print(
-                "  → Added to dead cache "
-                f"(failed {self.failed_counter[url]} times)"
-            )
-
-    def should_skip_channel(self, url):
-        if url in self.permanent_blacklist:
-            print("  → Permanently blacklisted")
-            return True
-
-        if url in self.temp_suspended_cache:
-            suspend_time = self.temp_suspended_cache[url]
-            time_since_suspend = (
-                datetime.now(timezone.utc)
-                - suspend_time
-            )
-
-            if time_since_suspend < timedelta(days=7):
-                remaining = (
-                    timedelta(days=7)
-                    - time_since_suspend
-                )
-
-                print(
-                    "  → Temporarily suspended "
-                    f"({remaining.days}d "
-                    f"{remaining.seconds // 3600}h remaining)"
-                )
-
-                return True
-
-            del self.temp_suspended_cache[url]
-            self.permanent_blacklist[url] = (
-                datetime.now(timezone.utc)
-            )
-
-            self.save_temp_suspend()
-            self.save_permanent_blacklist()
-
-            print(
-                "  → Moved to permanent blacklist "
-                "(no posts for 7+ days)"
-            )
-
-            return True
-
-        if url in self.dead_cache:
-            last_fail_time = self.dead_cache[url]
-            time_since_fail = (
-                datetime.now(timezone.utc)
-                - last_fail_time
-            )
-
-            if time_since_fail < timedelta(hours=48):
-                print(
-                    "  → Skipped "
-                    f"(in dead cache, "
-                    f"{int(time_since_fail.total_seconds() / 3600)}h ago)"
-                )
-
-                return True
-
-            del self.dead_cache[url]
-            self.failed_counter.pop(url, None)
-            self.save_dead_cache()
-
-        return False
 
     def adaptive_delay(self):
         time.sleep(random.uniform(0.4, 1.2))
@@ -632,7 +351,7 @@ class TelegramConfigExtractor:
         ):
             return None
 
-    def is_recent_message(self, message):
+    def is_today_message(self, message):
         post_time = self.get_message_post_time(
             message
         )
@@ -640,16 +359,7 @@ class TelegramConfigExtractor:
         if post_time is None:
             return False
 
-        now = datetime.now(timezone.utc)
-
-        oldest_allowed = (
-            now
-            - timedelta(
-                hours=self.message_lookback_hours
-            )
-        )
-
-        return post_time >= oldest_allowed
+        return post_time.date() >= self.scan_date
 
     def extract_from_soup(self, soup):
         configs = []
@@ -662,7 +372,7 @@ class TelegramConfigExtractor:
             return configs
 
         for message in messages:
-            if not self.is_recent_message(
+            if not self.is_today_message(
                 message
             ):
                 continue
@@ -2330,9 +2040,6 @@ class TelegramConfigExtractor:
         semaphore
     ):
         async with semaphore:
-            if self.should_skip_channel(url):
-                return None, None, url
-
             try:
                 telegram_url = re.sub(
                     r"^https?://t\.me",
@@ -2370,7 +2077,6 @@ class TelegramConfigExtractor:
                     timeout=timeout
                 ) as response:
                     if response.status != 200:
-                        self.update_dead_cache(url)
                         return None, None, url
 
                     html = await response.text()
@@ -2381,7 +2087,6 @@ class TelegramConfigExtractor:
                 aiohttp.ClientError,
                 asyncio.TimeoutError
             ):
-                self.update_dead_cache(url)
                 return None, None, url
 
     async def process_channel_async(
@@ -2412,7 +2117,6 @@ class TelegramConfigExtractor:
         )
 
         if not last_post_time:
-            self.update_dead_cache(url)
             return [], 0
 
         now = datetime.now(timezone.utc)
@@ -2425,31 +2129,6 @@ class TelegramConfigExtractor:
             last_post_time = last_post_time.astimezone(
                 timezone.utc
             )
-
-        time_since_last = (
-            now - last_post_time
-        )
-
-        if (
-            time_since_last
-            >= timedelta(
-                hours=self.channel_inactive_hours
-            )
-        ):
-            if (
-                url
-                not in self.temp_suspended_cache
-            ):
-                self.temp_suspended_cache[url] = now
-                self.save_temp_suspend()
-
-                print(
-                    "  → Channel suspended "
-                    f"(no new posts for "
-                    f"{int(time_since_last.total_seconds() / 3600)}h)"
-                )
-
-            return [], 0
 
         last_seen = self.last_post_cache.get(
             url
@@ -2465,24 +2144,13 @@ class TelegramConfigExtractor:
                     timezone.utc
                 )
 
-        new_post_detected = (
-            last_seen is None
-            or last_post_time > last_seen
-        )
+        if (
+            last_seen is not None
+            and last_post_time <= last_seen
+        ):
+            return [], 0
 
         self.last_post_cache[url] = last_post_time
-
-        if url in self.temp_suspended_cache:
-            if new_post_detected:
-                del self.temp_suspended_cache[url]
-                self.save_temp_suspend()
-
-                print(
-                    "  → Channel reactivated "
-                    "(new post detected)"
-                )
-            else:
-                return [], 0
 
         raw_configs = self.extract_from_soup(
             soup
@@ -2512,9 +2180,6 @@ class TelegramConfigExtractor:
                     tagged_config
                 )
 
-        if valid_configs:
-            self.failed_counter[url] = 0
-
         await asyncio.sleep(
             random.uniform(0.1, 0.3)
         )
@@ -2535,7 +2200,6 @@ class TelegramConfigExtractor:
         configs_per_channel = {}
         failed_channels = []
         skipped_channels = []
-        dead_cached_skipped = 0
 
         if not self.channels:
             print(
@@ -2564,7 +2228,6 @@ class TelegramConfigExtractor:
             nonlocal configs_per_channel
             nonlocal failed_channels
             nonlocal skipped_channels
-            nonlocal dead_cached_skipped
 
             connector = aiohttp.TCPConnector(
                 limit=100,
@@ -2579,12 +2242,6 @@ class TelegramConfigExtractor:
                 task_urls = []
 
                 for url in self.channels:
-                    if self.should_skip_channel(
-                        url
-                    ):
-                        dead_cached_skipped += 1
-                        continue
-
                     tasks.append(
                         self.process_channel_async(
                             session,
@@ -2612,9 +2269,6 @@ class TelegramConfigExtractor:
                         result,
                         Exception
                     ):
-                        self.update_dead_cache(
-                            url
-                        )
                         failed_channels.append(
                             url
                         )
@@ -2629,7 +2283,7 @@ class TelegramConfigExtractor:
                             valid_configs
                         )
 
-                    elif url not in self.dead_cache:
+                    else:
                         skipped_channels.append(
                             url
                         )
@@ -2657,9 +2311,6 @@ class TelegramConfigExtractor:
             loop.close()
 
         self.save_last_seen()
-        self.save_dead_cache()
-        self.save_temp_suspend()
-        self.save_permanent_blacklist()
 
         latest_configs = []
 
@@ -2723,7 +2374,7 @@ class TelegramConfigExtractor:
             len(output_configs),
             len(failed_channels),
             len(skipped_channels),
-            dead_cached_skipped
+            0
         )
 
     def save_results(
@@ -2954,13 +2605,8 @@ def main():
         )
 
         print(
-            f"Skipped inactive channels: "
+            f"Skipped channels: "
             f"{skipped_channels}"
-        )
-
-        print(
-            f"Skipped dead-cached channels: "
-            f"{dead_cached_skipped}"
         )
 
         print(
