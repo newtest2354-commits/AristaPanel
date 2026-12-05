@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2026-12-05 00:03:41
-# Count: 22
+# Updated: 2026-12-05 03:07:56
+# Count: 23
 
 mixed-port: 7890
 allow-lan: false
@@ -173,7 +173,7 @@ proxies:
   server: 31.59.117.196
   port: 9443
   uuid: ad295072-0049-4981-a9aa-6314c43e87e5
-  network: raw
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
@@ -185,18 +185,19 @@ proxies:
     short-id: "bc7b676b8ed7b300"
 - name: 'T.ME: @aristapanel #10'
   type: vless
-  server: 213.171.25.94
+  server: demsn.welnax.ir
   port: 9443
-  uuid: 277dd0f2-2a43-43bd-b5f1-a5c5d44c3124
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: io.ozone.ru
-  reality-opts:
-    public-key: im7-98zxWz_OGimQfeoN_Y5p1tAy8KoZCxOe2wOeWS4
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
 - name: 'T.ME: @aristapanel #11'
   type: vless
   server: 31.59.117.196
@@ -319,25 +320,26 @@ proxies:
   servername: demsn.welnax.ir
 - name: 'T.ME: @aristapanel #19'
   type: vless
-  server: 31.59.117.196
+  server: 13.143.184.248
   port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
-  network: tcp
+  uuid: bca4a956-3e7f-439c-9cb7-f6982ecb8dc8
+  network: grpc
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: n3.fernstatic.com
+  client-fingerprint: ios
+  servername: www.abb.com
+  grpc-opts:
+    grpc-service-name: grpc
   reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
+    public-key: wSZ-HG-c86AH8sHhf8Sv4gyLODSO-Dt2hpNtbdmjI0s
+    short-id: "f091cfa65c1fabc3"
 - name: 'T.ME: @aristapanel #20'
   type: vless
-  server: demsn.welnax.ir
+  server: 111.235.151.68
   port: 9443
   uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
+  network: raw
   tls: true
   udp: true
   skip-cert-verify: true
@@ -348,6 +350,21 @@ proxies:
   client-fingerprint: chrome
   servername: demsn.welnax.ir
 - name: 'T.ME: @aristapanel #21'
+  type: vless
+  server: 31.59.117.196
+  port: 9443
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
+- name: 'T.ME: @aristapanel #22'
   type: trojan
   server: jpk.wentibuxiaobuda.xyz
   port: 9443
@@ -358,7 +375,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: jpk.wentibuxiaobuda.xyz
-- name: 'T.ME: @aristapanel #22'
+- name: 'T.ME: @aristapanel #23'
   type: trojan
   server: jpk.wentibuxiaobuda.xyz
   port: 9443
@@ -400,6 +417,7 @@ proxy-groups:
   - 'T.ME: @aristapanel #20'
   - 'T.ME: @aristapanel #21'
   - 'T.ME: @aristapanel #22'
+  - 'T.ME: @aristapanel #23'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
