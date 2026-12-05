@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2086
-# Updated: 2026-12-05 12:08:02
+# Updated: 2026-12-05 15:06:40
 # Count: 6
 
 mixed-port: 7890
@@ -50,24 +50,30 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: r52eed005a3085a38.valzema.ir
+  server: volem-9nd9.gizav-ya55m8.workers.dev
   port: 2086
-  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
-  network: tcp
+  uuid: 6fb158db-f3aa-45e0-bbf1-14c224268565
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  ws-opts:
+    path: /stream/DEVCOP/14c224268565?ed=2048
+    headers:
+      Host: volem-9nd9.gizav-ya55m8.workers.dev
 - name: 'ARISTA #2'
   type: vless
-  server: r52eed005a3085a38.valzema.ir
+  server: volem-9nd9.gizav-ya55m8.workers.dev
   port: 2086
-  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
-  network: tcp
+  uuid: 6fb158db-f3aa-45e0-bbf1-14c224268565
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  ws-opts:
+    path: /stream/DEVCOP/14c224268565?ed=2048
+    headers:
+      Host: volem-9nd9.gizav-ya55m8.workers.dev
 - name: 'ARISTA #3'
   type: vless
   server: r52eed005a3085a38.valzema.ir
@@ -80,14 +86,17 @@ proxies:
   flow: xtls-rprx-vision
 - name: 'ARISTA #4'
   type: vless
-  server: r52eed005a3085a38.valzema.ir
+  server: volem-9nd9.gizav-ya55m8.workers.dev
   port: 2086
-  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
-  network: tcp
+  uuid: 6fb158db-f3aa-45e0-bbf1-14c224268565
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  ws-opts:
+    path: /stream/DEVCOP/14c224268565?ed=2048
+    headers:
+      Host: volem-9nd9.gizav-ya55m8.workers.dev
 - name: 'ARISTA #5'
   type: vless
   server: r52eed005a3085a38.valzema.ir
@@ -99,15 +108,20 @@ proxies:
   skip-cert-verify: true
   flow: xtls-rprx-vision
 - name: 'ARISTA #6'
-  type: vless
-  server: r52eed005a3085a38.valzema.ir
+  type: trojan
+  server: volem-9nd9.gizav-ya55m8.workers.dev
   port: 2086
-  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
-  network: tcp
-  tls: false
+  password: 6fb158db-f3aa-45e0-bbf1-14c224268565
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  tcp-fast-open: true
+  servername: volem-9nd9.gizav-ya55m8.workers.dev
+  ws-opts:
+    path: /stream/DEVCOP/14c224268565?ed=2048
+    headers:
+      Host: volem-9nd9.gizav-ya55m8.workers.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test

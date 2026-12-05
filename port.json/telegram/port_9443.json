@@ -1,5 +1,5 @@
 // TELEGRAM - Port 9443
-// Updated: 2026-12-05 12:08:16
+// Updated: 2026-12-05 15:06:49
 // Count: 6
 
 {
@@ -40,28 +40,32 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "185.186.142.75",
+      "server": "demsn.welnax.ir",
       "server_port": 9443,
-      "uuid": "a98c3c1f-7579-4ea6-8389-681a3c74457d",
+      "uuid": "7a46821a-fbd6-36e8-6a92-31b25d114920",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "cdn.okko.tv",
+        "server_name": "demsn.welnax.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI",
-          "short_id": "91c91e25817ab51c"
-        }
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
       },
-      "transport": {
-        "type": "grpc",
-        "service_name": "UpdateService"
-      }
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #2",
+      "server": "jpk.wentibuxiaobuda.xyz",
+      "server_port": 9443,
+      "password": "gfVP588mN_WKDUVTnHq18uO7fCdlDW76Wu0Zbd7vtzs",
+      "domain_resolver": "google"
     },
     {
       "type": "direct",
@@ -75,7 +79,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
