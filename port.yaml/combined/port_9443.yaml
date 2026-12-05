@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-05 09:04:15
-# Count: 33
+# Updated: 2026-12-05 12:07:52
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -50,61 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 88.216.70.194
+  server: 185.186.142.75
   port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
+  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
+  network: grpc
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
+  client-fingerprint: firefox
+  servername: cdn.okko.tv
+  grpc-opts:
+    grpc-service-name: UpdateService
+  reality-opts:
+    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
+    short-id: "91c91e25817ab51c"
 - name: 'ARISTA #2'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
-- name: 'ARISTA #3'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
-- name: 'ARISTA #4'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
-- name: 'ARISTA #5'
   type: vless
   server: 185.186.142.75
   port: 9443
@@ -120,77 +80,130 @@ proxies:
   reality-opts:
     public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
     short-id: "91c91e25817ab51c"
-- name: 'ARISTA #6'
+- name: 'ARISTA #3'
   type: vless
-  server: demsn.welnax.ir
+  server: 185.186.142.75
   port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: cdn.okko.tv
+  grpc-opts:
+    grpc-service-name: UpdateService
+  reality-opts:
+    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
+    short-id: "91c91e25817ab51c"
+- name: 'T.ME: @aristapanel #4'
+  type: vless
+  server: 31.59.117.196
+  port: 9443
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
   client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'ARISTA #7'
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
+- name: 'T.ME: @aristapanel #5'
   type: vless
-  server: 88.216.70.194
+  server: 31.59.117.196
   port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: raw
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
+- name: 'ARISTA #6'
+  type: vless
+  server: 185.186.142.75
+  port: 9443
+  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: cdn.okko.tv
+  grpc-opts:
+    grpc-service-name: UpdateService
+  reality-opts:
+    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
+    short-id: "91c91e25817ab51c"
+- name: 'T.ME: @aristapanel #7'
+  type: vless
+  server: 31.59.117.196
+  port: 9443
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
 - name: 'ARISTA #8'
   type: vless
-  server: 88.216.70.194
+  server: 185.186.142.75
   port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
+  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
+  network: grpc
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
+  client-fingerprint: firefox
+  servername: cdn.okko.tv
+  grpc-opts:
+    grpc-service-name: UpdateService
+  reality-opts:
+    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
+    short-id: "91c91e25817ab51c"
 - name: 'ARISTA #9'
   type: vless
-  server: 88.216.70.194
+  server: 185.186.142.75
   port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
+  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
+  network: grpc
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
-- name: 'ARISTA #10'
+  client-fingerprint: firefox
+  servername: cdn.okko.tv
+  grpc-opts:
+    grpc-service-name: UpdateService
+  reality-opts:
+    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
+    short-id: "91c91e25817ab51c"
+- name: 'T.ME: @aristapanel #10'
   type: vless
-  server: 88.216.70.194
+  server: 31.59.117.196
   port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
+  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: n3.fernstatic.com
+  reality-opts:
+    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
+    short-id: "bc7b676b8ed7b300"
 - name: 'ARISTA #11'
   type: vless
   server: 185.186.142.75
@@ -209,329 +222,42 @@ proxies:
     short-id: "91c91e25817ab51c"
 - name: 'ARISTA #12'
   type: vless
-  server: demsn.welnax.ir
+  server: 185.186.142.75
   port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
+  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
+  network: grpc
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
+  client-fingerprint: firefox
+  servername: cdn.okko.tv
+  grpc-opts:
+    grpc-service-name: UpdateService
+  reality-opts:
+    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
+    short-id: "91c91e25817ab51c"
 - name: 'T.ME: @aristapanel #13'
-  type: vless
-  server: 31.59.117.196
+  type: trojan
+  server: jpk.wentibuxiaobuda.xyz
   port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
+  password: gfVP588mN_WKDUVTnHq18uO7fCdlDW76Wu0Zbd7vtzs
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: n3.fernstatic.com
-  reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
+  tcp-fast-open: true
+  servername: jpk.wentibuxiaobuda.xyz
 - name: 'T.ME: @aristapanel #14'
-  type: vless
-  server: 31.59.117.196
+  type: trojan
+  server: jpk.wentibuxiaobuda.xyz
   port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: n3.fernstatic.com
-  reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
-- name: 'ARISTA #15'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
-- name: 'ARISTA #16'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
-- name: 'ARISTA #17'
-  type: vless
-  server: 185.186.142.75
-  port: 9443
-  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: cdn.okko.tv
-  grpc-opts:
-    grpc-service-name: UpdateService
-  reality-opts:
-    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
-    short-id: "91c91e25817ab51c"
-- name: 'ARISTA #18'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  password: gfVP588mN_WKDUVTnHq18uO7fCdlDW76Wu0Zbd7vtzs
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #19'
-  type: vless
-  server: 31.59.117.196
-  port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: n3.fernstatic.com
-  reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
-- name: 'ARISTA #20'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
-- name: 'ARISTA #21'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
-- name: 'ARISTA #22'
-  type: vless
-  server: 185.186.142.75
-  port: 9443
-  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: cdn.okko.tv
-  grpc-opts:
-    grpc-service-name: UpdateService
-  reality-opts:
-    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
-    short-id: "91c91e25817ab51c"
-- name: 'ARISTA #23'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
-- name: 'ARISTA #24'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
-- name: 'ARISTA #25'
-  type: vless
-  server: 185.186.142.75
-  port: 9443
-  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: cdn.okko.tv
-  grpc-opts:
-    grpc-service-name: UpdateService
-  reality-opts:
-    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
-    short-id: "91c91e25817ab51c"
-- name: 'ARISTA #26'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #27'
-  type: vless
-  server: 31.59.117.196
-  port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: n3.fernstatic.com
-  reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
-- name: 'ARISTA #28'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
-- name: 'ARISTA #29'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
-- name: 'ARISTA #30'
-  type: vless
-  server: 185.186.142.75
-  port: 9443
-  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: cdn.okko.tv
-  grpc-opts:
-    grpc-service-name: UpdateService
-  reality-opts:
-    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
-    short-id: "91c91e25817ab51c"
-- name: 'ARISTA #31'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: 145.baklajann.ru
-- name: 'ARISTA #32'
-  type: vless
-  server: 88.216.70.194
-  port: 9443
-  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  servername: newmama.baklajann.ru
-- name: 'ARISTA #33'
-  type: vless
-  server: 185.186.142.75
-  port: 9443
-  uuid: a98c3c1f-7579-4ea6-8389-681a3c74457d
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: cdn.okko.tv
-  grpc-opts:
-    grpc-service-name: UpdateService
-  reality-opts:
-    public-key: miH_ROFipWmvm-PqF1dSgN1jp7nIQZyKFhdILXXrsQI
-    short-id: "91c91e25817ab51c"
+  tcp-fast-open: true
+  servername: jpk.wentibuxiaobuda.xyz
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -544,36 +270,17 @@ proxy-groups:
   - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
+  - 'T.ME: @aristapanel #4'
+  - 'T.ME: @aristapanel #5'
   - 'ARISTA #6'
-  - 'ARISTA #7'
+  - 'T.ME: @aristapanel #7'
   - 'ARISTA #8'
   - 'ARISTA #9'
-  - 'ARISTA #10'
+  - 'T.ME: @aristapanel #10'
   - 'ARISTA #11'
   - 'ARISTA #12'
   - 'T.ME: @aristapanel #13'
   - 'T.ME: @aristapanel #14'
-  - 'ARISTA #15'
-  - 'ARISTA #16'
-  - 'ARISTA #17'
-  - 'ARISTA #18'
-  - 'T.ME: @aristapanel #19'
-  - 'ARISTA #20'
-  - 'ARISTA #21'
-  - 'ARISTA #22'
-  - 'ARISTA #23'
-  - 'ARISTA #24'
-  - 'ARISTA #25'
-  - 'ARISTA #26'
-  - 'T.ME: @aristapanel #27'
-  - 'ARISTA #28'
-  - 'ARISTA #29'
-  - 'ARISTA #30'
-  - 'ARISTA #31'
-  - 'ARISTA #32'
-  - 'ARISTA #33'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
