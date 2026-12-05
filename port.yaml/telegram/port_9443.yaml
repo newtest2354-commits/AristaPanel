@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-05 05:37:43
-# Count: 2
+# Updated: 2026-12-05 06:05:10
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -50,20 +50,33 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: demsn.welnax.ir
+  server: 88.216.70.194
   port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
+  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
   alpn:
+  - h3
   - h2
   - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
+  servername: 145.baklajann.ru
 - name: 'ARISTA #2'
+  type: vless
+  server: 88.216.70.194
+  port: 9443
+  uuid: c00e621e-4292-4800-a9e4-a0e6c3e32534
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  servername: newmama.baklajann.ru
+- name: 'ARISTA #3'
   type: trojan
   server: jpk.wentibuxiaobuda.xyz
   port: 9443
@@ -85,6 +98,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

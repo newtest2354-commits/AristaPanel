@@ -1,6 +1,6 @@
 # COMBINED - Port 2086
-# Updated: 2026-12-05 05:37:35
-# Count: 10
+# Updated: 2026-12-05 06:05:05
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -50,9 +50,9 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: re9c151c06c2b6380.valzema.ir
+  server: r52eed005a3085a38.valzema.ir
   port: 2086
-  uuid: ffc679d5-0e8a-4acd-ae5c-e87217be7951
+  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
   network: tcp
   tls: false
   udp: true
@@ -73,9 +73,9 @@ proxies:
       Host: dl3.smarthumans.ir
 - name: 'ARISTA #3'
   type: vless
-  server: re9c151c06c2b6380.valzema.ir
+  server: r52eed005a3085a38.valzema.ir
   port: 2086
-  uuid: ffc679d5-0e8a-4acd-ae5c-e87217be7951
+  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
   network: tcp
   tls: false
   udp: true
@@ -94,29 +94,34 @@ proxies:
     path: /sgdgshg
     headers:
       Host: dl3.smarthumans.ir
-- name: 'T.ME: @aristapanel #5'
+- name: 'ARISTA #5'
   type: vless
-  server: 150.95.109.109
+  server: r52eed005a3085a38.valzema.ir
   port: 2086
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'T.ME: @aristapanel #6'
+  flow: xtls-rprx-vision
+- name: 'ARISTA #6'
   type: vless
-  server: 150.95.109.109
+  server: dl3.smarthumans.ir
   port: 2086
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  network: tcp
+  uuid: f673a8c6-e00c-49ed-af59-82c01a264d88
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /sgdgshg
+    headers:
+      Host: dl3.smarthumans.ir
 - name: 'ARISTA #7'
   type: vless
-  server: re9c151c06c2b6380.valzema.ir
+  server: r52eed005a3085a38.valzema.ir
   port: 2086
-  uuid: ffc679d5-0e8a-4acd-ae5c-e87217be7951
+  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
   network: tcp
   tls: false
   udp: true
@@ -137,15 +142,35 @@ proxies:
       Host: dl3.smarthumans.ir
 - name: 'ARISTA #9'
   type: vless
-  server: re9c151c06c2b6380.valzema.ir
+  server: r52eed005a3085a38.valzema.ir
   port: 2086
-  uuid: ffc679d5-0e8a-4acd-ae5c-e87217be7951
+  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
 - name: 'ARISTA #10'
+  type: vless
+  server: r52eed005a3085a38.valzema.ir
+  port: 2086
+  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+- name: 'ARISTA #11'
+  type: vless
+  server: r52eed005a3085a38.valzema.ir
+  port: 2086
+  uuid: 93e81c90-4691-47b0-85d1-1f04706f0da3
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+- name: 'ARISTA #12'
   type: vless
   server: dl3.smarthumans.ir
   port: 2086
@@ -158,6 +183,24 @@ proxies:
     path: /sgdgshg
     headers:
       Host: dl3.smarthumans.ir
+- name: 'T.ME: @aristapanel #13'
+  type: vless
+  server: 150.95.109.109
+  port: 2086
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'T.ME: @aristapanel #14'
+  type: vless
+  server: 150.95.109.109
+  port: 2086
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -171,12 +214,16 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
-  - 'T.ME: @aristapanel #5'
-  - 'T.ME: @aristapanel #6'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
   - 'ARISTA #7'
   - 'ARISTA #8'
   - 'ARISTA #9'
   - 'ARISTA #10'
+  - 'ARISTA #11'
+  - 'ARISTA #12'
+  - 'T.ME: @aristapanel #13'
+  - 'T.ME: @aristapanel #14'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
