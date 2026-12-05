@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - Tier ALL
-# Updated: 2026-12-05 15:06:39
-# Count: 1
+# Updated: 2026-12-05 18:06:06
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -56,6 +56,14 @@ proxies:
   sni: fi.alderfield.apruxdomain.xyz
   skip-cert-verify: true
   fast-open: true
+- name: 'ARISTA #2'
+  type: hysteria2
+  server: ch.alderfield.apruxdomain.xyz
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: ch.alderfield.apruxdomain.xyz
+  skip-cert-verify: true
+  fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -66,6 +74,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

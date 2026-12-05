@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-05 15:06:40
-# Count: 19
+# Updated: 2026-12-05 18:06:07
+# Count: 16
 
 mixed-port: 7890
 allow-lan: false
@@ -111,36 +111,14 @@ proxies:
       Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #6'
   type: vless
-  server: 191.217.215.228
+  server: de.godnet20.ir
   port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
+  uuid: 8e870184-7c7b-4784-95fe-f616c015f298
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
 - name: 'ARISTA #7'
-  type: vless
-  server: de.godnet20.ir
-  port: 2096
-  uuid: 8e870184-7c7b-4784-95fe-f616c015f298
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #8'
-  type: vless
-  server: de.godnet20.ir
-  port: 2096
-  uuid: 8e870184-7c7b-4784-95fe-f616c015f298
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #9'
   type: vless
   server: 191.217.215.228
   port: 2096
@@ -155,6 +133,28 @@ proxies:
     path: /cdn/v3/live
     headers:
       Host: st3b6e5.rumedia-cdn.com
+- name: 'ARISTA #8'
+  type: vless
+  server: 191.217.215.228
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+- name: 'ARISTA #9'
+  type: vless
+  server: de.godnet20.ir
+  port: 2096
+  uuid: 8e870184-7c7b-4784-95fe-f616c015f298
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #10'
   type: vless
   server: 191.217.215.228
@@ -168,6 +168,8 @@ proxies:
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #11'
   type: vless
   server: de.godnet20.ir
@@ -242,43 +244,6 @@ proxies:
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
-- name: 'ARISTA #17'
-  type: vless
-  server: de.godnet20.ir
-  port: 2096
-  uuid: 8e870184-7c7b-4784-95fe-f616c015f298
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #18'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #19'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -304,9 +269,6 @@ proxy-groups:
   - 'ARISTA #14'
   - 'ARISTA #15'
   - 'ARISTA #16'
-  - 'ARISTA #17'
-  - 'ARISTA #18'
-  - 'ARISTA #19'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
