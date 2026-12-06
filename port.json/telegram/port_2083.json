@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2083
-// Updated: 2026-12-05 21:05:47
-// Count: 14
+// Updated: 2026-12-06 00:08:05
+// Count: 21
 
 {
   "log": {
@@ -40,6 +40,30 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "www.visa.com",
+      "server_port": 2083,
+      "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "v4-77j.pages.dev",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/fp=chrome",
+        "headers": {
+          "Host": "v4-77j.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
       "server": "89.105.208.118",
       "server_port": 2083,
       "uuid": "1a6063be-dacc-484b-aa0f-42e91e3df5bd",
@@ -66,30 +90,34 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "68.221.177.135",
+      "tag": "ARISTA #3",
+      "server": "chatgpt.com",
       "server_port": 2083,
-      "uuid": "52a5a29f-c162-411a-8a37-a3f11b0dc537",
+      "uuid": "dc49ac19-373c-466c-b0de-392d9c3e6ced",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "www.apple.com",
+        "server_name": "arzooni.vezzeee.com",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "WbgtxLlo2gmTzB4Wzxgh_U7G97d4ENTS10fYIoujET4",
-          "short_id": "0123456789abcdef"
-        }
+        "alpn": [
+          "http/1.1"
+        ]
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/ed=4096",
+        "headers": {
+          "Host": "arzooni.vezzeee.com"
+        }
+      }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
+      "tag": "ARISTA #4",
       "server": "89.105.208.118",
       "server_port": 2083,
       "uuid": "1a6063be-dacc-484b-aa0f-42e91e3df5bd",
@@ -115,6 +143,33 @@
       }
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #5",
+      "server": "chatgpt.com",
+      "server_port": 2083,
+      "uuid": "701dfa97-cf44-4ea1-8318-4358075a41e0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "arzooni.vezzeee.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ed=4096",
+        "headers": {
+          "Host": "arzooni.vezzeee.com"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -128,7 +183,9 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4",
+        "ARISTA #5"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

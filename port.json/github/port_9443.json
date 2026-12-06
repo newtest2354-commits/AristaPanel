@@ -1,6 +1,6 @@
 // GITHUB - Port 9443
-// Updated: 2026-12-05 21:05:48
-// Count: 12
+// Updated: 2026-12-06 00:08:06
+// Count: 23
 
 {
   "log": {
@@ -61,8 +61,30 @@
       "flow": "xtls-rprx-vision"
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #2",
+      "server": "demsn.welnax.ir",
+      "server_port": 9443,
+      "uuid": "7a46821a-fbd6-36e8-6a92-31b25d114920",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "demsn.welnax.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #3",
       "server": "jpk.wentibuxiaobuda.xyz",
       "server_port": 9443,
       "password": "gfVP588mN_WKDUVTnHq18uO7fCdlDW76Wu0Zbd7vtzs",
@@ -78,6 +100,14 @@
       }
     },
     {
+      "type": "trojan",
+      "tag": "ARISTA #4",
+      "server": "jpk.wentibuxiaobuda.xyz",
+      "server_port": 9443,
+      "password": "gfVP588mN_WKDUVTnHq18uO7fCdlDW76Wu0Zbd7vtzs",
+      "domain_resolver": "google"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -90,7 +120,9 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
