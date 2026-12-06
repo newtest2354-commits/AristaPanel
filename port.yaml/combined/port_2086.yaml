@@ -1,6 +1,6 @@
 # COMBINED - Port 2086
-# Updated: 2026-12-06 18:06:04
-# Count: 8
+# Updated: 2026-12-06 21:04:57
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -48,29 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
-  type: vless
-  server: free.free-host.store
-  port: 2086
-  uuid: 21e0be6e-aa79-42e0-a30d-a758df449ce2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: m.microsoft.com
-- name: 'ARISTA #2'
-  type: vless
-  server: free.free-host.store
-  port: 2086
-  uuid: 21e0be6e-aa79-42e0-a30d-a758df449ce2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: m.microsoft.com
-- name: 'T.ME: @aristapanel #3'
+- name: 'T.ME: @aristapanel #1'
   type: vless
   server: 150.95.109.109
   port: 2086
@@ -79,7 +57,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'T.ME: @aristapanel #4'
+- name: 'T.ME: @aristapanel #2'
   type: vless
   server: 150.95.109.109
   port: 2086
@@ -88,50 +66,6 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #5'
-  type: vless
-  server: free.free-host.store
-  port: 2086
-  uuid: 21e0be6e-aa79-42e0-a30d-a758df449ce2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: m.microsoft.com
-- name: 'ARISTA #6'
-  type: vless
-  server: free.free-host.store
-  port: 2086
-  uuid: 21e0be6e-aa79-42e0-a30d-a758df449ce2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: m.microsoft.com
-- name: 'ARISTA #7'
-  type: vless
-  server: free.free-host.store
-  port: 2086
-  uuid: 21e0be6e-aa79-42e0-a30d-a758df449ce2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: m.microsoft.com
-- name: 'ARISTA #8'
-  type: vless
-  server: free.free-host.store
-  port: 2086
-  uuid: 21e0be6e-aa79-42e0-a30d-a758df449ce2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: m.microsoft.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -141,14 +75,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
-  - 'ARISTA #2'
-  - 'T.ME: @aristapanel #3'
-  - 'T.ME: @aristapanel #4'
-  - 'ARISTA #5'
-  - 'ARISTA #6'
-  - 'ARISTA #7'
-  - 'ARISTA #8'
+  - 'T.ME: @aristapanel #1'
+  - 'T.ME: @aristapanel #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
