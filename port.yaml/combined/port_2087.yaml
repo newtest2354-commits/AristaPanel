@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-06 15:05:39
-# Count: 63
+# Updated: 2026-12-06 18:06:04
+# Count: 73
 
 mixed-port: 7890
 allow-lan: false
@@ -57,24 +57,32 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #2'
   type: vless
-  server: sos.zompen.ir
+  server: s10.memqexa.ir
   port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
-  servername: sos.zompen.ir
+  servername: s10.memqexa.ir
 - name: 'ARISTA #3'
   type: vless
-  server: s10.memqexa.ir
+  server: op.morafest.com
   port: 2087
-  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
+  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
   network: xhttp
   tls: true
   udp: true
@@ -82,34 +90,10 @@ proxies:
   alpn:
   - h2
   - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: s10.memqexa.ir
+  client-fingerprint: firefox
+  servername: op.morafest.com
 - name: 'ARISTA #4'
   type: vless
-  server: 91.98.97.148
-  port: 2087
-  uuid: dd307b12-0291-0001-a8f7-59569a381e52
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: /?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP
-- name: 'ARISTA #5'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 3ab39acc-1047-4924-cc0b-1c55c7c51241
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #6'
-  type: vless
   server: 104.24.92.11
   port: 2087
   uuid: 71748931-046a-4b26-a61f-81f87950fda5
@@ -127,24 +111,11 @@ proxies:
     path: /?TELEGRAM--i10VPN?ed
     headers:
       Host: vpn.parsvisit.org
-- name: 'ARISTA #7'
+- name: 'ARISTA #5'
   type: vless
-  server: game.celvixo.ir
+  server: sos.zompen.ir
   port: 2087
-  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #8'
-  type: vless
-  server: op.morafest.com
-  port: 2087
-  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
   network: xhttp
   tls: true
   udp: true
@@ -152,31 +123,10 @@ proxies:
   alpn:
   - h2
   - http/1.1
-  client-fingerprint: firefox
-  servername: op.morafest.com
-- name: 'ARISTA #9'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
+  - h3
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'ARISTA #10'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #11'
+- name: 'ARISTA #6'
   type: vless
   server: s10.memqexa.ir
   port: 2087
@@ -191,30 +141,21 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: s10.memqexa.ir
-- name: 'ARISTA #12'
+- name: 'ARISTA #7'
   type: vless
-  server: 91.98.97.148
+  server: op.morafest.com
   port: 2087
-  uuid: dd307b12-0291-0001-a8f7-59569a381e52
-  network: tcp
+  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: /?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP
-- name: 'ARISTA #13'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 3ab39acc-1047-4924-cc0b-1c55c7c51241
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #14'
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: op.morafest.com
+- name: 'ARISTA #8'
   type: vless
   server: 104.24.92.11
   port: 2087
@@ -233,7 +174,20 @@ proxies:
     path: /?TELEGRAM--i10VPN?ed
     headers:
       Host: vpn.parsvisit.org
-- name: 'ARISTA #15'
+- name: 'ARISTA #9'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 4bf7f921-77c2-4e27-e77f-30c232d30da1
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #10'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -246,7 +200,59 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'ARISTA #16'
+- name: 'ARISTA #11'
+  type: vless
+  server: static.120.101.98.91.clients.your-server.de
+  port: 2087
+  uuid: dd307b12-0291-47d9-a8f7-59569a381e52
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chro…
+  servername: static.120.101.98.91.clients.your-server.de
+- name: 'ARISTA #12'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
+- name: 'ARISTA #13'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #14'
+  type: vless
+  server: s10.memqexa.ir
+  port: 2087
+  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: s10.memqexa.ir
+- name: 'ARISTA #15'
   type: vless
   server: op.morafest.com
   port: 2087
@@ -260,7 +266,150 @@ proxies:
   - http/1.1
   client-fingerprint: firefox
   servername: op.morafest.com
-- name: 'T.ME: @aristapanel #17'
+- name: 'ARISTA #16'
+  type: vless
+  server: 104.24.92.11
+  port: 2087
+  uuid: 71748931-046a-4b26-a61f-81f87950fda5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: vpn.parsvisit.org
+  ws-opts:
+    path: /?TELEGRAM--i10VPN?ed
+    headers:
+      Host: vpn.parsvisit.org
+- name: 'ARISTA #17'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 4bf7f921-77c2-4e27-e77f-30c232d30da1
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #18'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #19'
+  type: vless
+  server: s10.memqexa.ir
+  port: 2087
+  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: s10.memqexa.ir
+- name: 'ARISTA #20'
+  type: vless
+  server: op.morafest.com
+  port: 2087
+  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: op.morafest.com
+- name: 'ARISTA #21'
+  type: vless
+  server: 104.24.92.11
+  port: 2087
+  uuid: 71748931-046a-4b26-a61f-81f87950fda5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: vpn.parsvisit.org
+  ws-opts:
+    path: /?TELEGRAM--i10VPN?ed
+    headers:
+      Host: vpn.parsvisit.org
+- name: 'ARISTA #22'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 4bf7f921-77c2-4e27-e77f-30c232d30da1
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #23'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #24'
+  type: vless
+  server: static.120.101.98.91.clients.your-server.de
+  port: 2087
+  uuid: dd307b12-0291-47d9-a8f7-59569a381e52
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chro…
+  servername: static.120.101.98.91.clients.your-server.de
+- name: 'ARISTA #25'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
+- name: 'T.ME: @aristapanel #26'
   type: vless
   server: 111.235.151.68
   port: 2087
@@ -274,7 +423,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #18'
+- name: 'T.ME: @aristapanel #27'
   type: vless
   server: demsn.welnax.ir
   port: 2087
@@ -288,7 +437,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #19'
+- name: 'T.ME: @aristapanel #28'
   type: vless
   server: demsnp.welnax.ir
   port: 2087
@@ -298,7 +447,7 @@ proxies:
   udp: true
   skip-cert-verify: true
   servername: demsnp.welnax.ir
-- name: 'T.ME: @aristapanel #20'
+- name: 'T.ME: @aristapanel #29'
   type: vless
   server: demsnp.welnax.ir
   port: 2087
@@ -312,7 +461,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsnp.welnax.ir
-- name: 'T.ME: @aristapanel #21'
+- name: 'T.ME: @aristapanel #30'
   type: vless
   server: demsnp.welnax.ir
   port: 2087
@@ -322,7 +471,7 @@ proxies:
   udp: true
   skip-cert-verify: true
   servername: demsnp.welnax.ir
-- name: 'T.ME: @aristapanel #22'
+- name: 'T.ME: @aristapanel #31'
   type: vless
   server: 104.18.38.78
   port: 2087
@@ -336,29 +485,7 @@ proxies:
     path: /fdip
     headers:
       Host: learn00.evany.de5.net
-- name: 'T.ME: @aristapanel #23'
-  type: vless
-  server: s5.zynetrax.ir
-  port: 2087
-  uuid: 4f2351af-b628-4f99-6c4b-71000fd32388
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s5.zynetrax.ir
-- name: 'T.ME: @aristapanel #24'
-  type: vless
-  server: s2.yorqino.ir
-  port: 2087
-  uuid: f6400667-bf72-4a93-0cd4-40da57850d16
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s2.yorqino.ir
-- name: 'ARISTA #25'
+- name: 'ARISTA #32'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -367,9 +494,13 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'ARISTA #26'
+- name: 'ARISTA #33'
   type: vless
   server: s10.memqexa.ir
   port: 2087
@@ -384,30 +515,21 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: s10.memqexa.ir
-- name: 'ARISTA #27'
+- name: 'ARISTA #34'
   type: vless
-  server: 91.98.97.148
+  server: op.morafest.com
   port: 2087
-  uuid: dd307b12-0291-0001-a8f7-59569a381e52
-  network: tcp
+  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: /?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP
-- name: 'ARISTA #28'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 3ab39acc-1047-4924-cc0b-1c55c7c51241
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #29'
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: op.morafest.com
+- name: 'ARISTA #35'
   type: vless
   server: 104.24.92.11
   port: 2087
@@ -426,11 +548,11 @@ proxies:
     path: /?TELEGRAM--i10VPN?ed
     headers:
       Host: vpn.parsvisit.org
-- name: 'ARISTA #30'
+- name: 'ARISTA #36'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
+  uuid: 4bf7f921-77c2-4e27-e77f-30c232d30da1
   network: ws
   tls: false
   udp: true
@@ -439,89 +561,11 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'ARISTA #31'
-  type: vless
-  server: op.morafest.com
-  port: 2087
-  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: op.morafest.com
-- name: 'T.ME: @aristapanel #32'
-  type: vless
-  server: 111.235.151.68
-  port: 2087
-  uuid: cc05513b-39fb-2d7c-4adb-9235906eedb8
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #33'
-  type: vless
-  server: demsn.welnax.ir
-  port: 2087
-  uuid: cc05513b-39fb-2d7c-4adb-9235906eedb8
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'ARISTA #34'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #35'
-  type: vless
-  server: s10.memqexa.ir
-  port: 2087
-  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: s10.memqexa.ir
-- name: 'ARISTA #36'
-  type: vless
-  server: 91.98.97.148
-  port: 2087
-  uuid: dd307b12-0291-0001-a8f7-59569a381e52
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: /?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP
 - name: 'ARISTA #37'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: 3ab39acc-1047-4924-cc0b-1c55c7c51241
+  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
   network: ws
   tls: false
   udp: true
@@ -532,23 +576,15 @@ proxies:
       Host: cp.xelzano.ir
 - name: 'ARISTA #38'
   type: vless
-  server: 104.24.92.11
+  server: static.120.101.98.91.clients.your-server.de
   port: 2087
-  uuid: 71748931-046a-4b26-a61f-81f87950fda5
-  network: ws
+  uuid: dd307b12-0291-47d9-a8f7-59569a381e52
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
-  - h3
-  - h2
-  client-fingerprint: chrome
-  servername: vpn.parsvisit.org
-  ws-opts:
-    path: /?TELEGRAM--i10VPN?ed
-    headers:
-      Host: vpn.parsvisit.org
+  client-fingerprint: chro…
+  servername: static.120.101.98.91.clients.your-server.de
 - name: 'ARISTA #39'
   type: vless
   server: sos.zompen.ir
@@ -559,92 +595,8 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #40'
-  type: vless
-  server: s10.memqexa.ir
-  port: 2087
-  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: s10.memqexa.ir
-- name: 'ARISTA #41'
-  type: vless
-  server: 91.98.97.148
-  port: 2087
-  uuid: dd307b12-0291-0001-a8f7-59569a381e52
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: /?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP
-- name: 'ARISTA #42'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 3ab39acc-1047-4924-cc0b-1c55c7c51241
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #43'
-  type: vless
-  server: 104.24.92.11
-  port: 2087
-  uuid: 71748931-046a-4b26-a61f-81f87950fda5
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  - h3
-  - h2
-  client-fingerprint: chrome
-  servername: vpn.parsvisit.org
-  ws-opts:
-    path: /?TELEGRAM--i10VPN?ed
-    headers:
-      Host: vpn.parsvisit.org
-- name: 'ARISTA #44'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #45'
-  type: vless
-  server: op.morafest.com
-  port: 2087
-  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: op.morafest.com
-- name: 'T.ME: @aristapanel #46'
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
+- name: 'T.ME: @aristapanel #40'
   type: vless
   server: 111.235.151.68
   port: 2087
@@ -658,7 +610,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #47'
+- name: 'T.ME: @aristapanel #41'
   type: vless
   server: demsn.welnax.ir
   port: 2087
@@ -672,7 +624,235 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #48'
+- name: 'ARISTA #42'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #43'
+  type: vless
+  server: s10.memqexa.ir
+  port: 2087
+  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: s10.memqexa.ir
+- name: 'ARISTA #44'
+  type: vless
+  server: op.morafest.com
+  port: 2087
+  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: op.morafest.com
+- name: 'ARISTA #45'
+  type: vless
+  server: 104.24.92.11
+  port: 2087
+  uuid: 71748931-046a-4b26-a61f-81f87950fda5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: vpn.parsvisit.org
+  ws-opts:
+    path: /?TELEGRAM--i10VPN?ed
+    headers:
+      Host: vpn.parsvisit.org
+- name: 'ARISTA #46'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 4bf7f921-77c2-4e27-e77f-30c232d30da1
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #47'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #48'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #49'
+  type: vless
+  server: s10.memqexa.ir
+  port: 2087
+  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: s10.memqexa.ir
+- name: 'ARISTA #50'
+  type: vless
+  server: op.morafest.com
+  port: 2087
+  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: op.morafest.com
+- name: 'ARISTA #51'
+  type: vless
+  server: 104.24.92.11
+  port: 2087
+  uuid: 71748931-046a-4b26-a61f-81f87950fda5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: vpn.parsvisit.org
+  ws-opts:
+    path: /?TELEGRAM--i10VPN?ed
+    headers:
+      Host: vpn.parsvisit.org
+- name: 'ARISTA #52'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 4bf7f921-77c2-4e27-e77f-30c232d30da1
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #53'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #54'
+  type: vless
+  server: static.120.101.98.91.clients.your-server.de
+  port: 2087
+  uuid: dd307b12-0291-47d9-a8f7-59569a381e52
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chro…
+  servername: static.120.101.98.91.clients.your-server.de
+- name: 'ARISTA #55'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
+- name: 'T.ME: @aristapanel #56'
+  type: vless
+  server: 111.235.151.68
+  port: 2087
+  uuid: cc05513b-39fb-2d7c-4adb-9235906eedb8
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
+- name: 'T.ME: @aristapanel #57'
+  type: vless
+  server: demsn.welnax.ir
+  port: 2087
+  uuid: cc05513b-39fb-2d7c-4adb-9235906eedb8
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
+- name: 'T.ME: @aristapanel #58'
   type: vless
   server: demsnp.welnax.ir
   port: 2087
@@ -682,7 +862,7 @@ proxies:
   udp: true
   skip-cert-verify: true
   servername: demsnp.welnax.ir
-- name: 'T.ME: @aristapanel #49'
+- name: 'T.ME: @aristapanel #59'
   type: vless
   server: demsnp.welnax.ir
   port: 2087
@@ -696,7 +876,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsnp.welnax.ir
-- name: 'T.ME: @aristapanel #50'
+- name: 'T.ME: @aristapanel #60'
   type: vless
   server: demsnp.welnax.ir
   port: 2087
@@ -706,168 +886,36 @@ proxies:
   udp: true
   skip-cert-verify: true
   servername: demsnp.welnax.ir
-- name: 'ARISTA #51'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #52'
-  type: vless
-  server: s10.memqexa.ir
-  port: 2087
-  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: s10.memqexa.ir
-- name: 'ARISTA #53'
-  type: vless
-  server: 91.98.97.148
-  port: 2087
-  uuid: dd307b12-0291-0001-a8f7-59569a381e52
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: /?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP
-- name: 'ARISTA #54'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 3ab39acc-1047-4924-cc0b-1c55c7c51241
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #55'
-  type: vless
-  server: 104.24.92.11
-  port: 2087
-  uuid: 71748931-046a-4b26-a61f-81f87950fda5
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  - h3
-  - h2
-  client-fingerprint: chrome
-  servername: vpn.parsvisit.org
-  ws-opts:
-    path: /?TELEGRAM--i10VPN?ed
-    headers:
-      Host: vpn.parsvisit.org
-- name: 'ARISTA #56'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #57'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #58'
-  type: vless
-  server: s10.memqexa.ir
-  port: 2087
-  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: s10.memqexa.ir
-- name: 'ARISTA #59'
-  type: vless
-  server: 91.98.97.148
-  port: 2087
-  uuid: dd307b12-0291-0001-a8f7-59569a381e52
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: /?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP
-- name: 'ARISTA #60'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 3ab39acc-1047-4924-cc0b-1c55c7c51241
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 - name: 'ARISTA #61'
   type: vless
-  server: 104.24.92.11
+  server: sos.zompen.ir
   port: 2087
-  uuid: 71748931-046a-4b26-a61f-81f87950fda5
-  network: ws
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
+  - h2
   - http/1.1
   - h3
-  - h2
   client-fingerprint: chrome
-  servername: vpn.parsvisit.org
-  ws-opts:
-    path: /?TELEGRAM--i10VPN?ed
-    headers:
-      Host: vpn.parsvisit.org
+  servername: sos.zompen.ir
 - name: 'ARISTA #62'
   type: vless
-  server: game.celvixo.ir
+  server: s10.memqexa.ir
   port: 2087
-  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
-  network: ws
-  tls: false
+  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
+  network: xhttp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: s10.memqexa.ir
 - name: 'ARISTA #63'
   type: vless
   server: op.morafest.com
@@ -882,6 +930,151 @@ proxies:
   - http/1.1
   client-fingerprint: firefox
   servername: op.morafest.com
+- name: 'ARISTA #64'
+  type: vless
+  server: 104.24.92.11
+  port: 2087
+  uuid: 71748931-046a-4b26-a61f-81f87950fda5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: vpn.parsvisit.org
+  ws-opts:
+    path: /?TELEGRAM--i10VPN?ed
+    headers:
+      Host: vpn.parsvisit.org
+- name: 'ARISTA #65'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 4bf7f921-77c2-4e27-e77f-30c232d30da1
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #66'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #67'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #68'
+  type: vless
+  server: s10.memqexa.ir
+  port: 2087
+  uuid: e67203ae-bf9b-479b-8e8a-d5654b7d7d08
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: s10.memqexa.ir
+- name: 'ARISTA #69'
+  type: vless
+  server: op.morafest.com
+  port: 2087
+  uuid: 4f8a3ed8-7760-4d3c-82dd-861638783579
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: op.morafest.com
+- name: 'ARISTA #70'
+  type: vless
+  server: 104.24.92.11
+  port: 2087
+  uuid: 71748931-046a-4b26-a61f-81f87950fda5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: vpn.parsvisit.org
+  ws-opts:
+    path: /?TELEGRAM--i10VPN?ed
+    headers:
+      Host: vpn.parsvisit.org
+- name: 'ARISTA #71'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 4bf7f921-77c2-4e27-e77f-30c232d30da1
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #72'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: a6ffcd47-58bf-4099-2a89-4cc0c164ae9e
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #73'
+  type: vless
+  server: static.120.101.98.91.clients.your-server.de
+  port: 2087
+  uuid: dd307b12-0291-47d9-a8f7-59569a381e52
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chro…
+  servername: static.120.101.98.91.clients.your-server.de
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -907,53 +1100,63 @@ proxy-groups:
   - 'ARISTA #14'
   - 'ARISTA #15'
   - 'ARISTA #16'
-  - 'T.ME: @aristapanel #17'
-  - 'T.ME: @aristapanel #18'
-  - 'T.ME: @aristapanel #19'
-  - 'T.ME: @aristapanel #20'
-  - 'T.ME: @aristapanel #21'
-  - 'T.ME: @aristapanel #22'
-  - 'T.ME: @aristapanel #23'
-  - 'T.ME: @aristapanel #24'
+  - 'ARISTA #17'
+  - 'ARISTA #18'
+  - 'ARISTA #19'
+  - 'ARISTA #20'
+  - 'ARISTA #21'
+  - 'ARISTA #22'
+  - 'ARISTA #23'
+  - 'ARISTA #24'
   - 'ARISTA #25'
-  - 'ARISTA #26'
-  - 'ARISTA #27'
-  - 'ARISTA #28'
-  - 'ARISTA #29'
-  - 'ARISTA #30'
-  - 'ARISTA #31'
-  - 'T.ME: @aristapanel #32'
-  - 'T.ME: @aristapanel #33'
+  - 'T.ME: @aristapanel #26'
+  - 'T.ME: @aristapanel #27'
+  - 'T.ME: @aristapanel #28'
+  - 'T.ME: @aristapanel #29'
+  - 'T.ME: @aristapanel #30'
+  - 'T.ME: @aristapanel #31'
+  - 'ARISTA #32'
+  - 'ARISTA #33'
   - 'ARISTA #34'
   - 'ARISTA #35'
   - 'ARISTA #36'
   - 'ARISTA #37'
   - 'ARISTA #38'
   - 'ARISTA #39'
-  - 'ARISTA #40'
-  - 'ARISTA #41'
+  - 'T.ME: @aristapanel #40'
+  - 'T.ME: @aristapanel #41'
   - 'ARISTA #42'
   - 'ARISTA #43'
   - 'ARISTA #44'
   - 'ARISTA #45'
-  - 'T.ME: @aristapanel #46'
-  - 'T.ME: @aristapanel #47'
-  - 'T.ME: @aristapanel #48'
-  - 'T.ME: @aristapanel #49'
-  - 'T.ME: @aristapanel #50'
+  - 'ARISTA #46'
+  - 'ARISTA #47'
+  - 'ARISTA #48'
+  - 'ARISTA #49'
+  - 'ARISTA #50'
   - 'ARISTA #51'
   - 'ARISTA #52'
   - 'ARISTA #53'
   - 'ARISTA #54'
   - 'ARISTA #55'
-  - 'ARISTA #56'
-  - 'ARISTA #57'
-  - 'ARISTA #58'
-  - 'ARISTA #59'
-  - 'ARISTA #60'
+  - 'T.ME: @aristapanel #56'
+  - 'T.ME: @aristapanel #57'
+  - 'T.ME: @aristapanel #58'
+  - 'T.ME: @aristapanel #59'
+  - 'T.ME: @aristapanel #60'
   - 'ARISTA #61'
   - 'ARISTA #62'
   - 'ARISTA #63'
+  - 'ARISTA #64'
+  - 'ARISTA #65'
+  - 'ARISTA #66'
+  - 'ARISTA #67'
+  - 'ARISTA #68'
+  - 'ARISTA #69'
+  - 'ARISTA #70'
+  - 'ARISTA #71'
+  - 'ARISTA #72'
+  - 'ARISTA #73'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
