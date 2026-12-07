@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2095
-# Updated: 2026-12-06 18:06:10
-# Count: 1
+# Updated: 2026-12-07 06:03:32
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -49,13 +49,27 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: ss
-  server: octpus.qavmuk.ir
+  type: trojan
+  server: 159.194.246.98
   port: 2095
-  cipher: chacha20-ietf-poly1305
-  password: Qmcqmnz5GnEFKOnya7531HVpOfUS85ut
+  password: 5GLNLmNZFM
+  network: tcp
+  tls: true
   udp: true
+  skip-cert-verify: true
   tcp-fast-open: true
+  servername: 159.194.246.98
+- name: 'ARISTA #2'
+  type: trojan
+  server: 159.194.246.98
+  port: 2095
+  password: 5GLNLmNZFM
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 159.194.246.98
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -66,6 +80,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
