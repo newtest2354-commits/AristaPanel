@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-06 21:05:02
-# Count: 29
+# Updated: 2026-12-07 00:07:05
+# Count: 23
 
 mixed-port: 7890
 allow-lan: false
@@ -79,7 +79,7 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/?ed
+    path: /vmess/
     headers:
       Host: google.com
 - name: 'ARISTA #3'
@@ -118,20 +118,44 @@ proxies:
       Host: google.com
 - name: 'ARISTA #5'
   type: vmess
-  server: 57.129.132.223
+  server: thugicd.thugiping.com
   port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  uuid: 3da30d24-e366-4b06-9cf4-1faa68cecd3d
   alterId: 0
   cipher: auto
-  network: ws
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 57.129.132.223
-  ws-opts:
-    path: /vmess/
+  servername: thugicd.thugiping.com
 - name: 'ARISTA #6'
+  type: vless
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+- name: 'ARISTA #7'
+  type: vless
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+- name: 'ARISTA #8'
   type: vless
   server: gery.dimoby.ir
   port: 80
@@ -142,27 +166,20 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /WEbSOCKLET
-- name: 'ARISTA #7'
+    headers:
+      Host: gery.dimoby.ir
+- name: 'ARISTA #9'
   type: vless
-  server: yum.cryo-networks.com
+  server: gery.dimoby.ir
   port: 80
-  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #8'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /vless/
-- name: 'ARISTA #9'
+    path: /WEbSOCKLET
+- name: 'ARISTA #10'
   type: vless
   server: 57.129.41.216
   port: 80
@@ -173,17 +190,6 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /vless/
-- name: 'ARISTA #10'
-  type: vless
-  server: gery.dimoby.ir
-  port: 80
-  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /WEbSOCKLET
 - name: 'ARISTA #11'
   type: vless
   server: yum.cryo-networks.com
@@ -195,68 +201,80 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #12'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #13'
-  type: vless
-  server: gery.dimoby.ir
-  port: 80
-  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /WEbSOCKLET
-- name: 'ARISTA #14'
-  type: vless
-  server: gery.dimoby.ir
-  port: 80
-  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /WEbSOCKLET
-- name: 'ARISTA #15'
-  type: vless
-  server: yum.cryo-networks.com
-  port: 80
-  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #16'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #17'
-  type: vless
   server: 57.129.41.216
   port: 80
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
     path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #13'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #14'
+  type: vless
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+- name: 'ARISTA #15'
+  type: vless
+  server: gery.dimoby.ir
+  port: 80
+  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /WEbSOCKLET
+    headers:
+      Host: gery.dimoby.ir
+- name: 'ARISTA #16'
+  type: vless
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+- name: 'ARISTA #17'
+  type: vless
+  server: gery.dimoby.ir
+  port: 80
+  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /WEbSOCKLET
+    headers:
+      Host: gery.dimoby.ir
 - name: 'ARISTA #18'
   type: vless
   server: gery.dimoby.ir
@@ -270,36 +288,18 @@ proxies:
     path: /WEbSOCKLET
 - name: 'ARISTA #19'
   type: vless
-  server: yum.cryo-networks.com
+  server: aisplay.ais.co.th
   port: 80
-  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
-  network: tcp
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
 - name: 'ARISTA #20'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #21'
-  type: vless
-  server: 57.129.41.216
-  port: 80
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #22'
   type: vless
   server: gery.dimoby.ir
   port: 80
@@ -310,6 +310,30 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /WEbSOCKLET
+    headers:
+      Host: gery.dimoby.ir
+- name: 'ARISTA #21'
+  type: vless
+  server: gery.dimoby.ir
+  port: 80
+  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /WEbSOCKLET
+- name: 'ARISTA #22'
+  type: vless
+  server: 57.129.41.216
+  port: 80
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
 - name: 'ARISTA #23'
   type: vless
   server: yum.cryo-networks.com
@@ -319,70 +343,6 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #24'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #25'
-  type: vless
-  server: 57.129.41.216
-  port: 80
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #26'
-  type: vless
-  server: gery.dimoby.ir
-  port: 80
-  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /WEbSOCKLET
-- name: 'ARISTA #27'
-  type: vless
-  server: yum.cryo-networks.com
-  port: 80
-  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #28'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #29'
-  type: vless
-  server: 57.129.41.216
-  port: 80
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -415,12 +375,6 @@ proxy-groups:
   - 'ARISTA #21'
   - 'ARISTA #22'
   - 'ARISTA #23'
-  - 'ARISTA #24'
-  - 'ARISTA #25'
-  - 'ARISTA #26'
-  - 'ARISTA #27'
-  - 'ARISTA #28'
-  - 'ARISTA #29'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
