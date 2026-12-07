@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2083
-// Updated: 2026-12-07 18:06:51
-// Count: 8
+// Updated: 2026-12-07 21:06:52
+// Count: 18
 
 {
   "log": {
@@ -38,23 +38,28 @@
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "doi.org",
+      "server": "104.21.0.1",
       "server_port": 2083,
-      "uuid": "f536315a-16db-445b-ae94-a1f7617f1d6e",
+      "uuid": "ac251237-576f-40c8-a543-554960c958b1",
+      "security": "auto",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "fnxteam1.hafezsportclub.ir",
+        "server_name": "104.21.0.1",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2"
-        ]
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/or3",
+        "headers": {
+          "Host": "or3.sfacg.uk"
+        }
       }
     },
     {
@@ -82,12 +87,47 @@
       }
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #3",
-      "server": "77.216.138.73",
+      "server": "ko.shadowcrow.ir",
       "server_port": 2083,
-      "password": "7b3109586b86483e3cfbe7acf298df37",
-      "domain_resolver": "google"
+      "uuid": "9042154f-ea63-44c2-9634-e1e09c985e17",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "speed.cloudflare.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IIvjoqTpzRYDEL3gP4U_TnZEzDXiaz6dXXJlYLiU5Gw",
+          "short_id": "27726291e5e90fe0"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "doi.org",
+      "server_port": 2083,
+      "uuid": "f536315a-16db-445b-ae94-a1f7617f1d6e",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "fnxteam1.hafezsportclub.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2"
+        ]
+      }
     },
     {
       "type": "direct",
@@ -103,7 +143,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

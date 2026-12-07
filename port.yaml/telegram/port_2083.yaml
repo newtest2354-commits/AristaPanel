@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2026-12-07 18:06:41
-# Count: 8
+# Updated: 2026-12-07 21:06:42
+# Count: 18
 
 mixed-port: 7890
 allow-lan: false
@@ -49,48 +49,41 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: doi.org
+  type: vmess
+  server: 104.21.0.1
   port: 2083
-  uuid: f536315a-16db-445b-ae94-a1f7617f1d6e
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: fnxteam1.hafezsportclub.ir
-- name: 'ARISTA #2'
-  type: vless
-  server: 104.17.145.145
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: ac251237-576f-40c8-a543-554960c958b1
+  alterId: 0
+  cipher: auto
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
+  tcp-fast-open: true
+  servername: 104.21.0.1
   ws-opts:
-    path: /
+    path: /or3
     headers:
-      Host: site.check-looks.space
+      Host: or3.sfacg.uk
+- name: 'ARISTA #2'
+  type: vmess
+  server: 104.21.0.1
+  port: 2083
+  uuid: ac251237-576f-40c8-a543-554960c958b1
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.21.0.1
+  ws-opts:
+    path: /or3
+    headers:
+      Host: or3.sfacg.uk
 - name: 'ARISTA #3'
   type: vless
-  server: doi.org
-  port: 2083
-  uuid: f536315a-16db-445b-ae94-a1f7617f1d6e
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: fnxteam1.hafezsportclub.ir
-- name: 'ARISTA #4'
-  type: vless
   server: 104.17.145.145
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
@@ -104,6 +97,21 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
+- name: 'ARISTA #4'
+  type: vless
+  server: ko.shadowcrow.ir
+  port: 2083
+  uuid: 9042154f-ea63-44c2-9634-e1e09c985e17
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: speed.cloudflare.com
+  reality-opts:
+    public-key: IIvjoqTpzRYDEL3gP4U_TnZEzDXiaz6dXXJlYLiU5Gw
+    short-id: "27726291e5e90fe0"
 - name: 'ARISTA #5'
   type: vless
   server: doi.org
@@ -119,18 +127,65 @@ proxies:
   servername: fnxteam1.hafezsportclub.ir
 - name: 'ARISTA #6'
   type: vless
-  server: doi.org
+  server: 104.17.145.145
   port: 2083
-  uuid: f536315a-16db-445b-ae94-a1f7617f1d6e
-  network: xhttp
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
   client-fingerprint: chrome
-  servername: fnxteam1.hafezsportclub.ir
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
 - name: 'ARISTA #7'
+  type: vless
+  server: ko.shadowcrow.ir
+  port: 2083
+  uuid: 9042154f-ea63-44c2-9634-e1e09c985e17
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: speed.cloudflare.com
+  reality-opts:
+    public-key: IIvjoqTpzRYDEL3gP4U_TnZEzDXiaz6dXXJlYLiU5Gw
+    short-id: "27726291e5e90fe0"
+- name: 'ARISTA #8'
+  type: vless
+  server: 104.17.145.145
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #9'
+  type: vless
+  server: ko.shadowcrow.ir
+  port: 2083
+  uuid: 9042154f-ea63-44c2-9634-e1e09c985e17
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: speed.cloudflare.com
+  reality-opts:
+    public-key: IIvjoqTpzRYDEL3gP4U_TnZEzDXiaz6dXXJlYLiU5Gw
+    short-id: "27726291e5e90fe0"
+- name: 'ARISTA #10'
   type: vless
   server: doi.org
   port: 2083
@@ -143,21 +198,122 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: fnxteam1.hafezsportclub.ir
-- name: 'ARISTA #8'
-  type: trojan
-  server: 77.216.138.73
+- name: 'ARISTA #11'
+  type: vless
+  server: 104.17.145.145
   port: 2083
-  password: 7b3109586b86483e3cfbe7acf298df37
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #12'
+  type: vless
+  server: ko.shadowcrow.ir
+  port: 2083
+  uuid: 9042154f-ea63-44c2-9634-e1e09c985e17
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: v.bitfabric.cam
-  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: speed.cloudflare.com
+  reality-opts:
+    public-key: IIvjoqTpzRYDEL3gP4U_TnZEzDXiaz6dXXJlYLiU5Gw
+    short-id: "27726291e5e90fe0"
+- name: 'ARISTA #13'
+  type: vless
+  server: 104.17.145.145
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #14'
+  type: vless
+  server: ko.shadowcrow.ir
+  port: 2083
+  uuid: 9042154f-ea63-44c2-9634-e1e09c985e17
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: speed.cloudflare.com
+  reality-opts:
+    public-key: IIvjoqTpzRYDEL3gP4U_TnZEzDXiaz6dXXJlYLiU5Gw
+    short-id: "27726291e5e90fe0"
+- name: 'ARISTA #15'
+  type: vless
+  server: doi.org
+  port: 2083
+  uuid: f536315a-16db-445b-ae94-a1f7617f1d6e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
   alpn:
   - h2
-  - http/1.1
+  client-fingerprint: chrome
+  servername: fnxteam1.hafezsportclub.ir
+- name: 'ARISTA #16'
+  type: vless
+  server: 104.17.145.145
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #17'
+  type: vless
+  server: ko.shadowcrow.ir
+  port: 2083
+  uuid: 9042154f-ea63-44c2-9634-e1e09c985e17
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: speed.cloudflare.com
+  reality-opts:
+    public-key: IIvjoqTpzRYDEL3gP4U_TnZEzDXiaz6dXXJlYLiU5Gw
+    short-id: "27726291e5e90fe0"
+- name: 'ARISTA #18'
+  type: vless
+  server: doi.org
+  port: 2083
+  uuid: f536315a-16db-445b-ae94-a1f7617f1d6e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: fnxteam1.hafezsportclub.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -175,6 +331,16 @@ proxy-groups:
   - 'ARISTA #6'
   - 'ARISTA #7'
   - 'ARISTA #8'
+  - 'ARISTA #9'
+  - 'ARISTA #10'
+  - 'ARISTA #11'
+  - 'ARISTA #12'
+  - 'ARISTA #13'
+  - 'ARISTA #14'
+  - 'ARISTA #15'
+  - 'ARISTA #16'
+  - 'ARISTA #17'
+  - 'ARISTA #18'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
