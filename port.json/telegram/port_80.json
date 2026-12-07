@@ -1,6 +1,6 @@
 // TELEGRAM - Port 80
-// Updated: 2026-12-07 06:03:42
-// Count: 5
+// Updated: 2026-12-07 09:06:42
+// Count: 7
 
 {
   "log": {
@@ -40,18 +40,11 @@
     {
       "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "57.129.132.223",
+      "server": "thugicd.thugiping.com",
       "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "uuid": "0a86dc91-6585-4718-a9f9-1d79c50404fe",
       "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/vmess/",
-        "headers": {
-          "Host": "google.com"
-        }
-      }
+      "domain_resolver": "google"
     },
     {
       "type": "vmess",
@@ -70,8 +63,24 @@
       }
     },
     {
-      "type": "shadowsocks",
+      "type": "vmess",
       "tag": "ARISTA #3",
+      "server": "57.129.132.223",
+      "server_port": 80,
+      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/vmess/",
+        "headers": {
+          "Host": "google.com"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "ARISTA #4",
       "server": "84.247.155.196",
       "server_port": 80,
       "method": "aes-256-gcm",
@@ -92,7 +101,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
