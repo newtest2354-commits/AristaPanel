@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-07 12:03:43
-# Count: 17
+# Updated: 2026-12-07 15:04:38
+# Count: 20
 
 mixed-port: 7890
 allow-lan: false
@@ -50,49 +50,46 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 47.80.19.173
+  server: 82.24.142.137
   port: 2053
-  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: gateway.icloud.com
-  reality-opts:
-    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
-    short-id: "3c4041d3"
-- name: 'ARISTA #2'
-  type: vless
-  server: 47.80.19.173
-  port: 2053
-  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: gateway.icloud.com
-  reality-opts:
-    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
-    short-id: "3c4041d3"
-- name: 'ARISTA #3'
-  type: vless
-  server: 104.20.0.89
-  port: 2053
-  uuid: 5f4e9bd0-4c9a-416b-92c3-ca43174728de
+  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: farsnewsir.pages.dev
+  servername: alfa.82-24-142-137.sslip.io
   ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: farsnewsir.pages.dev
+    path: /alfa-ws
+- name: 'ARISTA #2'
+  type: vless
+  server: 82.24.142.137
+  port: 2053
+  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: alfa.82-24-142-137.sslip.io
+  ws-opts:
+    path: /alfa-ws
+- name: 'ARISTA #3'
+  type: vless
+  server: 185.125.50.21
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 185.125.50.21
 - name: 'ARISTA #4'
   type: vless
   server: 208.69.78.217
@@ -109,50 +106,32 @@ proxies:
     short-id: "e5bf7369f94cab43"
 - name: 'ARISTA #5'
   type: vless
-  server: 47.80.19.173
+  server: 82.24.142.137
   port: 2053
-  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: gateway.icloud.com
-  reality-opts:
-    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
-    short-id: "3c4041d3"
-- name: 'ARISTA #6'
-  type: vless
-  server: 47.80.19.173
-  port: 2053
-  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: gateway.icloud.com
-  reality-opts:
-    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
-    short-id: "3c4041d3"
-- name: 'ARISTA #7'
-  type: vless
-  server: 104.20.0.89
-  port: 2053
-  uuid: 5f4e9bd0-4c9a-416b-92c3-ca43174728de
+  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: farsnewsir.pages.dev
+  servername: alfa.82-24-142-137.sslip.io
   ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: farsnewsir.pages.dev
-- name: 'ARISTA #8'
+    path: /alfa-ws
+- name: 'ARISTA #6'
+  type: vless
+  server: 185.125.50.21
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 185.125.50.21
+- name: 'ARISTA #7'
   type: vless
   server: 208.69.78.217
   port: 2053
@@ -166,36 +145,47 @@ proxies:
   reality-opts:
     public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
     short-id: "e5bf7369f94cab43"
+- name: 'ARISTA #8'
+  type: vless
+  server: 82.24.142.137
+  port: 2053
+  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: alfa.82-24-142-137.sslip.io
+  ws-opts:
+    path: /alfa-ws
 - name: 'ARISTA #9'
   type: vless
-  server: 47.80.19.173
+  server: 185.125.50.21
   port: 2053
-  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: gateway.icloud.com
-  reality-opts:
-    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
-    short-id: "3c4041d3"
+  client-fingerprint: firefox
+  servername: 185.125.50.21
 - name: 'ARISTA #10'
   type: vless
-  server: 104.20.0.89
+  server: 208.69.78.217
   port: 2053
-  uuid: 5f4e9bd0-4c9a-416b-92c3-ca43174728de
-  network: ws
+  uuid: d29d7c7e-3dc0-4f21-9861-501ffbf936ae
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: farsnewsir.pages.dev
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: farsnewsir.pages.dev
+  client-fingerprint: edge
+  servername: www.apple.com
+  reality-opts:
+    public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
+    short-id: "e5bf7369f94cab43"
 - name: 'ARISTA #11'
   type: vless
   server: 47.80.19.173
@@ -213,64 +203,32 @@ proxies:
     short-id: "3c4041d3"
 - name: 'ARISTA #12'
   type: vless
-  server: 104.20.0.89
+  server: 82.24.142.137
   port: 2053
-  uuid: 5f4e9bd0-4c9a-416b-92c3-ca43174728de
+  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: farsnewsir.pages.dev
+  servername: alfa.82-24-142-137.sslip.io
   ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: farsnewsir.pages.dev
+    path: /alfa-ws
 - name: 'ARISTA #13'
   type: vless
-  server: 208.69.78.217
+  server: 185.125.50.21
   port: 2053
-  uuid: d29d7c7e-3dc0-4f21-9861-501ffbf936ae
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: www.apple.com
-  reality-opts:
-    public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
-    short-id: "e5bf7369f94cab43"
-- name: 'ARISTA #14'
-  type: vless
-  server: 47.80.19.173
-  port: 2053
-  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: gateway.icloud.com
-  reality-opts:
-    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
-    short-id: "3c4041d3"
-- name: 'ARISTA #15'
-  type: vless
-  server: 104.20.0.89
-  port: 2053
-  uuid: 5f4e9bd0-4c9a-416b-92c3-ca43174728de
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: farsnewsir.pages.dev
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: farsnewsir.pages.dev
-- name: 'ARISTA #16'
+  client-fingerprint: firefox
+  servername: 185.125.50.21
+- name: 'ARISTA #14'
   type: vless
   server: 208.69.78.217
   port: 2053
@@ -284,20 +242,88 @@ proxies:
   reality-opts:
     public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
     short-id: "e5bf7369f94cab43"
-- name: 'ARISTA #17'
-  type: trojan
-  server: 159.194.246.98
+- name: 'ARISTA #15'
+  type: vless
+  server: 82.24.142.137
   port: 2053
-  password: 5GLNLmNZFM
+  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: alfa.82-24-142-137.sslip.io
+  ws-opts:
+    path: /alfa-ws
+- name: 'ARISTA #16'
+  type: vless
+  server: 185.125.50.21
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 159.194.246.98
-  client-fingerprint: ios
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 185.125.50.21
+- name: 'ARISTA #17'
+  type: vless
+  server: 208.69.78.217
+  port: 2053
+  uuid: d29d7c7e-3dc0-4f21-9861-501ffbf936ae
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: www.apple.com
+  reality-opts:
+    public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
+    short-id: "e5bf7369f94cab43"
+- name: 'ARISTA #18'
+  type: vless
+  server: 82.24.142.137
+  port: 2053
+  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
   alpn:
-  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: alfa.82-24-142-137.sslip.io
+  ws-opts:
+    path: /alfa-ws
+- name: 'ARISTA #19'
+  type: vless
+  server: 185.125.50.21
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 185.125.50.21
+- name: 'ARISTA #20'
+  type: vless
+  server: 208.69.78.217
+  port: 2053
+  uuid: d29d7c7e-3dc0-4f21-9861-501ffbf936ae
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: www.apple.com
+  reality-opts:
+    public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
+    short-id: "e5bf7369f94cab43"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -324,6 +350,9 @@ proxy-groups:
   - 'ARISTA #15'
   - 'ARISTA #16'
   - 'ARISTA #17'
+  - 'ARISTA #18'
+  - 'ARISTA #19'
+  - 'ARISTA #20'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

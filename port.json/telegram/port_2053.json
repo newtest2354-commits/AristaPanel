@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-07 12:03:53
-// Count: 17
+// Updated: 2026-12-07 15:04:54
+// Count: 20
 
 {
   "log": {
@@ -40,49 +40,47 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "47.80.19.173",
+      "server": "82.24.142.137",
       "server_port": 2053,
-      "uuid": "319d5ffb-57e8-4bbd-ac0c-5d55d0c253de",
+      "uuid": "f89f6a45-0ef5-463e-b0ce-10ceb7ba6044",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "gateway.icloud.com",
+        "server_name": "alfa.82-24-142-137.sslip.io",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms",
-          "short_id": "3c4041d3"
-        }
+        "alpn": [
+          "http/1.1"
+        ]
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/alfa-ws",
+        "headers": {
+          "Host": "82.24.142.137"
+        }
+      }
     },
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "104.20.0.89",
+      "server": "185.125.50.21",
       "server_port": 2053,
-      "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
+      "uuid": "fbe22815-0718-4eae-816f-e91c67d15b54",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "farsnewsir.pages.dev",
+        "server_name": "185.125.50.21",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         }
       },
-      "transport": {
-        "type": "ws",
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560",
-        "headers": {
-          "Host": "farsnewsir.pages.dev"
-        }
-      }
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
@@ -107,24 +105,27 @@
       }
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #4",
-      "server": "159.194.246.98",
+      "server": "47.80.19.173",
       "server_port": 2053,
-      "password": "5GLNLmNZFM",
+      "uuid": "319d5ffb-57e8-4bbd-ac0c-5d55d0c253de",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "159.194.246.98",
+        "server_name": "gateway.icloud.com",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "ios"
+          "fingerprint": "chrome"
         },
-        "alpn": [
-          "h2"
-        ]
-      }
+        "reality": {
+          "enabled": true,
+          "public_key": "DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms",
+          "short_id": "3c4041d3"
+        }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "direct",
