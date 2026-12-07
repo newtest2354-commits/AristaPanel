@@ -1,5 +1,5 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-07 09:06:26
+# Updated: 2026-12-07 12:03:43
 # Count: 38
 
 mixed-port: 7890
@@ -50,17 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
-  server: thugicd.thugiping.com
+  server: 57.129.132.223
   port: 80
-  uuid: 0a86dc91-6585-4718-a9f9-1d79c50404fe
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
   alterId: 0
   cipher: auto
-  network: tcp
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: thugicd.thugiping.com
+  servername: 57.129.132.223
+  ws-opts:
+    path: /vmess/?ed
+    headers:
+      Host: google.com
 - name: 'ARISTA #2'
   type: vmess
   server: thugicd.thugiping.com
@@ -75,6 +79,23 @@ proxies:
   tcp-fast-open: true
   servername: thugicd.thugiping.com
 - name: 'ARISTA #3'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 132.145.80.230
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 132.145.80.230
+- name: 'ARISTA #4'
   type: vmess
   server: 57.129.132.223
   port: 80
@@ -91,7 +112,54 @@ proxies:
     path: /vmess/?ed
     headers:
       Host: google.com
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
+  type: vmess
+  server: thugicd.thugiping.com
+  port: 80
+  uuid: 0a86dc91-6585-4718-a9f9-1d79c50404fe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: thugicd.thugiping.com
+- name: 'ARISTA #6'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 132.145.80.230
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 132.145.80.230
+- name: 'ARISTA #7'
+  type: vmess
+  server: 168.138.43.75
+  port: 80
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 168.138.43.75
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: None
+- name: 'ARISTA #8'
   type: vmess
   server: 57.129.132.223
   port: 80
@@ -108,54 +176,6 @@ proxies:
     path: /vmess/
     headers:
       Host: google.com
-- name: 'ARISTA #5'
-  type: vless
-  server: 104.17.147.22
-  port: 80
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: redfree8mahsang6.redfree8.ir
-- name: 'ARISTA #6'
-  type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #7'
-  type: vless
-  server: 104.17.147.22
-  port: 80
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: redfree8mahsang6.redfree8.ir
-- name: 'ARISTA #8'
-  type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
 - name: 'ARISTA #9'
   type: vless
   server: 152.228.162.19
@@ -171,6 +191,59 @@ proxies:
       Host: akamaized.net
 - name: 'ARISTA #10'
   type: vless
+  server: yum.cryo-networks.com
+  port: 80
+  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #11'
+  type: vless
+  server: 104.17.147.22
+  port: 80
+  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: redfree8mahsang6.redfree8.ir
+- name: 'ARISTA #12'
+  type: vless
+  server: 57.129.132.223
+  port: 80
+  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #13'
+  type: vless
+  server: b3d2.velqixa.ir
+  port: 80
+  uuid: 8956bcf7-b62a-4e9f-99a8-23c8fb6a8cba
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #14'
+  type: vless
+  server: 57.129.132.223
+  port: 80
+  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #15'
+  type: vless
   server: 104.21.57.43
   port: 80
   uuid: 9f1d1576-30a9-4234-a268-0c9156abdb95
@@ -182,91 +255,28 @@ proxies:
     path: /ws
     headers:
       Host: fi.dokhtarekhob.my.id
-- name: 'ARISTA #11'
-  type: vless
-  server: 57.129.132.223
-  port: 80
-  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #12'
-  type: vless
-  server: gery.dimoby.ir
-  port: 80
-  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /WEbSOCKLET
-    headers:
-      Host: gery.dimoby.ir
-- name: 'ARISTA #13'
-  type: vless
-  server: ov-france1.09vpn.com
-  port: 80
-  uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: BIA_TELEGRAM?=@ShadowFlux2---@ShadowFlux2---@ShadowFlux2---@ShadowFlux2---@ShadowFlux2
-- name: 'ARISTA #14'
-  type: vless
-  server: 104.17.147.22
-  port: 80
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: redfree8mahsang6.redfree8.ir
-- name: 'ARISTA #15'
-  type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
 - name: 'ARISTA #16'
   type: vless
-  server: 104.17.147.22
+  server: 152.228.162.19
   port: 80
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: redfree8mahsang6.redfree8.ir
-- name: 'ARISTA #17'
-  type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
     path: /vless/
+    headers:
+      Host: akamaized.net
+- name: 'ARISTA #17'
+  type: vless
+  server: yum.cryo-networks.com
+  port: 80
+  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #18'
   type: vless
   server: 152.228.162.19
@@ -282,18 +292,27 @@ proxies:
       Host: akamaized.net
 - name: 'ARISTA #19'
   type: vless
-  server: 104.21.57.43
+  server: yum.cryo-networks.com
   port: 80
-  uuid: 9f1d1576-30a9-4234-a268-0c9156abdb95
+  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #20'
+  type: vless
+  server: 104.17.147.22
+  port: 80
+  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /ws
+    path: /?ed=2560
     headers:
-      Host: fi.dokhtarekhob.my.id
-- name: 'ARISTA #20'
+      Host: redfree8mahsang6.redfree8.ir
+- name: 'ARISTA #21'
   type: vless
   server: 57.129.132.223
   port: 80
@@ -304,153 +323,27 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /vless/
-- name: 'ARISTA #21'
-  type: vless
-  server: gery.dimoby.ir
-  port: 80
-  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /WEbSOCKLET
-    headers:
-      Host: gery.dimoby.ir
 - name: 'ARISTA #22'
   type: vless
-  server: ov-france1.09vpn.com
+  server: b3d2.velqixa.ir
   port: 80
-  uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: BIA_TELEGRAM?=@ShadowFlux2---@ShadowFlux2---@ShadowFlux2---@ShadowFlux2---@ShadowFlux2
-- name: 'ARISTA #23'
-  type: vless
-  server: yum.cryo-networks.com
-  port: 80
-  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
+  uuid: 8956bcf7-b62a-4e9f-99a8-23c8fb6a8cba
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'ARISTA #23'
+  type: vless
+  server: 57.129.132.223
+  port: 80
+  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
 - name: 'ARISTA #24'
-  type: vless
-  server: 104.17.147.22
-  port: 80
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: redfree8mahsang6.redfree8.ir
-- name: 'ARISTA #25'
-  type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #26'
-  type: vless
-  server: 152.228.162.19
-  port: 80
-  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: akamaized.net
-- name: 'ARISTA #27'
-  type: vless
-  server: 104.17.147.22
-  port: 80
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: redfree8mahsang6.redfree8.ir
-- name: 'ARISTA #28'
-  type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #29'
-  type: vless
-  server: 152.228.162.19
-  port: 80
-  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: akamaized.net
-- name: 'ARISTA #30'
-  type: vless
-  server: 104.17.147.22
-  port: 80
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: redfree8mahsang6.redfree8.ir
-- name: 'ARISTA #31'
-  type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #32'
-  type: vless
-  server: 152.228.162.19
-  port: 80
-  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: akamaized.net
-- name: 'ARISTA #33'
   type: vless
   server: 104.21.57.43
   port: 80
@@ -463,6 +356,109 @@ proxies:
     path: /ws
     headers:
       Host: fi.dokhtarekhob.my.id
+- name: 'ARISTA #25'
+  type: vless
+  server: 152.228.162.19
+  port: 80
+  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: akamaized.net
+- name: 'ARISTA #26'
+  type: vless
+  server: yum.cryo-networks.com
+  port: 80
+  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #27'
+  type: vless
+  server: 152.228.162.19
+  port: 80
+  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: akamaized.net
+- name: 'ARISTA #28'
+  type: vless
+  server: yum.cryo-networks.com
+  port: 80
+  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #29'
+  type: vless
+  server: 104.17.147.22
+  port: 80
+  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: redfree8mahsang6.redfree8.ir
+- name: 'ARISTA #30'
+  type: vless
+  server: 57.129.132.223
+  port: 80
+  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #31'
+  type: vless
+  server: 152.228.162.19
+  port: 80
+  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: akamaized.net
+- name: 'ARISTA #32'
+  type: vless
+  server: yum.cryo-networks.com
+  port: 80
+  uuid: d4620566-8c68-477c-a97a-887fdf2502e1
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #33'
+  type: vless
+  server: 104.17.147.22
+  port: 80
+  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: redfree8mahsang6.redfree8.ir
 - name: 'ARISTA #34'
   type: vless
   server: 57.129.132.223
@@ -476,25 +472,24 @@ proxies:
     path: /vless/
 - name: 'ARISTA #35'
   type: vless
-  server: gery.dimoby.ir
+  server: b3d2.velqixa.ir
   port: 80
-  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
+  uuid: 8956bcf7-b62a-4e9f-99a8-23c8fb6a8cba
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #36'
+  type: vless
+  server: 57.129.132.223
+  port: 80
+  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /WEbSOCKLET
-    headers:
-      Host: gery.dimoby.ir
-- name: 'ARISTA #36'
-  type: ss
-  server: 84.247.155.196
-  port: 80
-  cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
-  udp: true
-  tcp-fast-open: true
+    path: /vless/
 - name: 'ARISTA #37'
   type: ss
   server: 84.247.155.196
