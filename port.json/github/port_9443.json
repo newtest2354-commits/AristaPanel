@@ -1,6 +1,6 @@
 // GITHUB - Port 9443
-// Updated: 2026-12-08 09:06:57
-// Count: 8
+// Updated: 2026-12-08 12:05:11
+// Count: 9
 
 {
   "log": {
@@ -61,6 +61,28 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "demsn.welnax.ir",
+      "server_port": 9443,
+      "uuid": "7a46821a-fbd6-36e8-6a92-31b25d114920",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "demsn.welnax.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -72,7 +94,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
