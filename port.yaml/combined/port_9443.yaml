@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-08 18:07:52
-# Count: 2
+# Updated: 2026-12-08 21:04:14
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -78,6 +78,21 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: demsn.welnax.ir
+  port: 9443
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -89,6 +104,7 @@ proxy-groups:
   proxies: &id001
   - 'T.ME: @aristapanel #1'
   - 'T.ME: @aristapanel #2'
+  - 'T.ME: @aristapanel #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
