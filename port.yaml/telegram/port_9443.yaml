@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-08 12:04:33
-# Count: 1
+# Updated: 2026-12-08 15:04:35
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -62,6 +62,48 @@ proxies:
   reality-opts:
     public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
     short-id: "f0e7bc9cbdf5eab3"
+- name: 'ARISTA #2'
+  type: vless
+  server: n-eu-oidh.amberfieldtech.com
+  port: 9443
+  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: cdn.jsdelivr.net
+  reality-opts:
+    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
+    short-id: "f0e7bc9cbdf5eab3"
+- name: 'ARISTA #3'
+  type: vless
+  server: n-eu-oidh.amberfieldtech.com
+  port: 9443
+  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: cdn.jsdelivr.net
+  reality-opts:
+    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
+    short-id: "f0e7bc9cbdf5eab3"
+- name: 'ARISTA #4'
+  type: vless
+  server: n-eu-oidh.amberfieldtech.com
+  port: 9443
+  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: cdn.jsdelivr.net
+  reality-opts:
+    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
+    short-id: "f0e7bc9cbdf5eab3"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -72,6 +114,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

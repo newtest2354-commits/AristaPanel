@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2026-12-08 13:21:10
-# Count: 11
+# Updated: 2026-12-08 15:04:39
+# Count: 9
 
 mixed-port: 7890
 allow-lan: false
@@ -125,20 +125,19 @@ proxies:
   servername: demsn.welnax.ir
 - name: 'T.ME: @aristapanel #6'
   type: vless
-  server: 185.151.241.227
+  server: demsn.welnax.ir
   port: 9443
-  uuid: ea3c32ff-8f23-4cde-b6ff-beed320fba82
-  network: grpc
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: studio.lindenmark-studio.de
-  grpc-opts:
-    grpc-service-name: cas-nl
-  reality-opts:
-    public-key: WcTdiIeDMkJ2Fx9WwBi8bPccen2b8KqDmk9IGwUQGjw
-    short-id: "967bff6a"
+  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
 - name: 'T.ME: @aristapanel #7'
   type: vless
   server: demsn.welnax.ir
@@ -184,37 +183,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #10'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #11'
-  type: vless
-  server: 185.151.241.227
-  port: 9443
-  uuid: ea3c32ff-8f23-4cde-b6ff-beed320fba82
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: studio.lindenmark-studio.de
-  grpc-opts:
-    grpc-service-name: cas-nl
-  reality-opts:
-    public-key: WcTdiIeDMkJ2Fx9WwBi8bPccen2b8KqDmk9IGwUQGjw
-    short-id: "967bff6a"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -233,8 +201,6 @@ proxy-groups:
   - 'T.ME: @aristapanel #7'
   - 'T.ME: @aristapanel #8'
   - 'T.ME: @aristapanel #9'
-  - 'T.ME: @aristapanel #10'
-  - 'T.ME: @aristapanel #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
