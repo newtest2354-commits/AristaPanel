@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-06 18:06:10
-# Count: 2
+# Updated: 2026-12-08 13:21:06
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -50,32 +50,49 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: trz.2drive.sbs
+  server: log.bpminecraft.com
   port: 8880
-  uuid: 31e34c54-4980-49ac-bc5d-c765fe8d5d68
-  network: tcp
-  tls: true
+  uuid: ad85a1ce-3519-4634-9ea1-66c60d3694ba
+  network: ws
+  tls: false
   udp: true
   skip-cert-verify: true
+  packet-encoding: xudp
   client-fingerprint: chrome
-  servername: stage.partners.nvbugs.nvidia.com
-  reality-opts:
-    public-key: DjfogSJGYLFcYrXArooP3QAApuHNJERdTSGVP-8m9V4
-    short-id: "3d97b991"
+  ws-opts:
+    path: /pyip=proxyip.sg.cmliussss.net
+    headers:
+      Host: little-pond-8731.81-68e.workers.dev
 - name: 'ARISTA #2'
   type: vless
-  server: trz.2drive.sbs
+  server: log.bpminecraft.com
   port: 8880
-  uuid: 31e34c54-4980-49ac-bc5d-c765fe8d5d68
-  network: tcp
-  tls: true
+  uuid: ad85a1ce-3519-4634-9ea1-66c60d3694ba
+  network: ws
+  tls: false
   udp: true
   skip-cert-verify: true
+  packet-encoding: xudp
   client-fingerprint: chrome
-  servername: stage.partners.nvbugs.nvidia.com
-  reality-opts:
-    public-key: DjfogSJGYLFcYrXArooP3QAApuHNJERdTSGVP-8m9V4
-    short-id: "3d97b991"
+  ws-opts:
+    path: /pyip=proxyip.sg.cmliussss.net
+    headers:
+      Host: little-pond-8731.81-68e.workers.dev
+- name: 'ARISTA #3'
+  type: vless
+  server: log.bpminecraft.com
+  port: 8880
+  uuid: ad85a1ce-3519-4634-9ea1-66c60d3694ba
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  packet-encoding: xudp
+  client-fingerprint: chrome
+  ws-opts:
+    path: /pyip=proxyip.sg.cmliussss.net
+    headers:
+      Host: little-pond-8731.81-68e.workers.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -87,6 +104,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-08 12:04:14
-# Count: 6
+# Updated: 2026-12-08 13:21:02
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -48,36 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
-  type: vless
-  server: n-eu-oidh.amberfieldtech.com
-  port: 9443
-  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: cdn.jsdelivr.net
-  reality-opts:
-    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
-    short-id: "f0e7bc9cbdf5eab3"
-- name: 'T.ME: @aristapanel #2'
-  type: vless
-  server: 31.59.117.196
-  port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: n3.fernstatic.com
-  reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
-- name: 'T.ME: @aristapanel #3'
+- name: 'T.ME: @aristapanel #1'
   type: vless
   server: demsn.welnax.ir
   port: 9443
@@ -92,49 +63,37 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'ARISTA #4'
+- name: 'T.ME: @aristapanel #2'
   type: vless
-  server: n-eu-oidh.amberfieldtech.com
+  server: demsn.welnax.ir
   port: 9443
-  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: cdn.jsdelivr.net
-  reality-opts:
-    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
-    short-id: "f0e7bc9cbdf5eab3"
-- name: 'ARISTA #5'
-  type: vless
-  server: n-eu-oidh.amberfieldtech.com
-  port: 9443
-  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: cdn.jsdelivr.net
-  reality-opts:
-    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
-    short-id: "f0e7bc9cbdf5eab3"
-- name: 'T.ME: @aristapanel #6'
-  type: vless
-  server: 31.59.117.196
-  port: 9443
-  uuid: ad295072-0049-4981-a9aa-6314c43e87e5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
   client-fingerprint: chrome
-  servername: n3.fernstatic.com
+  servername: demsn.welnax.ir
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: 185.151.241.227
+  port: 9443
+  uuid: ea3c32ff-8f23-4cde-b6ff-beed320fba82
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: studio.lindenmark-studio.de
+  grpc-opts:
+    grpc-service-name: cas-nl
   reality-opts:
-    public-key: LGj0rJ5R28CbD24VRc5nCpNg-2EMU85fmUZNdrZ6CWI
-    short-id: "bc7b676b8ed7b300"
+    public-key: WcTdiIeDMkJ2Fx9WwBi8bPccen2b8KqDmk9IGwUQGjw
+    short-id: "967bff6a"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -144,12 +103,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
+  - 'T.ME: @aristapanel #1'
   - 'T.ME: @aristapanel #2'
   - 'T.ME: @aristapanel #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
-  - 'T.ME: @aristapanel #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
