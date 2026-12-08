@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - Tier ALL
-# Updated: 2026-12-08 03:06:46
-# Count: 2
+# Updated: 2026-12-08 06:08:33
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -50,7 +50,7 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: hysteria2
-  server: 31.58.118.183
+  server: dc1.evilnet.lat
   port: 443
   password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
   sni: dc1.evilnet.lat
@@ -58,10 +58,18 @@ proxies:
   fast-open: true
 - name: 'ARISTA #2'
   type: hysteria2
-  server: dc1.evilnet.lat
+  server: 31.58.118.183
   port: 443
   password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
   sni: dc1.evilnet.lat
+  skip-cert-verify: true
+  fast-open: true
+- name: 'ARISTA #3'
+  type: hysteria2
+  server: 72.5.43.195
+  port: 443
+  password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
+  sni: buch-3.turbo-tunnel.com
   skip-cert-verify: true
   fast-open: true
 proxy-groups:
@@ -75,6 +83,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
