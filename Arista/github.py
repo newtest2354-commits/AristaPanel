@@ -47,7 +47,7 @@ class GitHubConfigExtractor:
 
         self.health_file = "health/github_health.json"
         self.health_max_failures = 3
-        self.health_timeout = 3
+        self.health_timeout = 1.5
         self.health_concurrency = 200
         self.health_state_retention = 86400
 
