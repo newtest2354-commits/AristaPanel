@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-08 15:04:29
-# Count: 7
+# Updated: 2026-12-08 18:07:52
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -48,35 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
-  type: vless
-  server: n-eu-oidh.amberfieldtech.com
-  port: 9443
-  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: cdn.jsdelivr.net
-  reality-opts:
-    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
-    short-id: "f0e7bc9cbdf5eab3"
-- name: 'ARISTA #2'
-  type: vless
-  server: n-eu-oidh.amberfieldtech.com
-  port: 9443
-  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: cdn.jsdelivr.net
-  reality-opts:
-    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
-    short-id: "f0e7bc9cbdf5eab3"
-- name: 'T.ME: @aristapanel #3'
+- name: 'T.ME: @aristapanel #1'
   type: vless
   server: demsn.welnax.ir
   port: 9443
@@ -91,35 +63,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'ARISTA #4'
-  type: vless
-  server: n-eu-oidh.amberfieldtech.com
-  port: 9443
-  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: cdn.jsdelivr.net
-  reality-opts:
-    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
-    short-id: "f0e7bc9cbdf5eab3"
-- name: 'ARISTA #5'
-  type: vless
-  server: n-eu-oidh.amberfieldtech.com
-  port: 9443
-  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: cdn.jsdelivr.net
-  reality-opts:
-    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
-    short-id: "f0e7bc9cbdf5eab3"
-- name: 'T.ME: @aristapanel #6'
+- name: 'T.ME: @aristapanel #2'
   type: vless
   server: demsn.welnax.ir
   port: 9443
@@ -134,20 +78,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'ARISTA #7'
-  type: vless
-  server: n-eu-oidh.amberfieldtech.com
-  port: 9443
-  uuid: 3878cfe7-36be-44d3-916d-08eb1ae0cec0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: cdn.jsdelivr.net
-  reality-opts:
-    public-key: BSTPquAsnsvB1y9zVfljcvDGPpZFPk6RjAOxrDrhrRw
-    short-id: "f0e7bc9cbdf5eab3"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -157,13 +87,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
-  - 'ARISTA #2'
-  - 'T.ME: @aristapanel #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
-  - 'T.ME: @aristapanel #6'
-  - 'ARISTA #7'
+  - 'T.ME: @aristapanel #1'
+  - 'T.ME: @aristapanel #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
