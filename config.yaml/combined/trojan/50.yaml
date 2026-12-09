@@ -1,5 +1,5 @@
 # COMBINED - TROJAN - Tier 50
-# Updated: 2026-12-09 18:04:14
+# Updated: 2026-12-09 21:05:36
 # Count: 50
 
 mixed-port: 7890
@@ -50,20 +50,34 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 151.115.101.137
-  port: 443
-  password: B-70cy1QP1N_4kLM9gmHoJH6_9Ab4dmg
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: static.24ip.me
-  client-fingerprint: firefox
-  alpn:
-  - h2
-  - http/1.1
+  servername: hk.catxstar.com
 - name: 'ARISTA #2'
+  type: trojan
+  server: sapatapanel-production-9b067995.up.railway.app
+  port: 443
+  password: N0sz8xFag17qPmEkfg6v-WNV3GEG5hO4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: sapatapanel-production-9b067995.up.railway.app
+  client-fingerprint: safari
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /live/65c3f6ee-6af1-491c-9e10-45691adf3e9c?ed=2560
+    headers:
+      Host: sapatapanel-production-9b067995.up.railway.app
+- name: 'ARISTA #3'
   type: trojan
   server: sclass-c2.catcat321.com
   port: 20003
@@ -74,22 +88,8 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: hk.catxstar.com
-- name: 'ARISTA #3'
-  type: trojan
-  server: www.wto.org
-  port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
-- name: 'ARISTA #4'
+  client-fingerprint: chrome
+- name: 'T.ME: @aristapanel #4'
   type: trojan
   server: sclass-c2.catcat321.com
   port: 20003
@@ -102,15 +102,20 @@ proxies:
   servername: hk.catxstar.com
 - name: 'T.ME: @aristapanel #5'
   type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
+  server: ali-panel-1.terhav.workers.dev
+  port: 443
+  password: 5ffee9b2-4514-4719-97b3-67810ece038d
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: hk.catxstar.com
+  servername: ali-panel-1.terhav.workers.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /vertex
+    headers:
+      Host: ali-panel-1.terhav.workers.dev
 - name: 'T.ME: @aristapanel #6'
   type: trojan
   server: 104.16.72.101
@@ -839,7 +844,7 @@ proxy-groups:
   - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
-  - 'ARISTA #4'
+  - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
   - 'T.ME: @aristapanel #6'
   - 'T.ME: @aristapanel #7'
