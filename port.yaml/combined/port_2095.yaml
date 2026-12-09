@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2026-12-09 03:04:33
-# Count: 8
+# Updated: 2026-12-09 06:06:53
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,33 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
-  type: vless
-  server: 172.67.155.136
-  port: 2095
-  uuid: 73796e63-0000-4000-8000-000000000008
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
-- name: 'ARISTA #2'
-  type: vless
-  server: 172.67.155.136
-  port: 2095
-  uuid: 73796e63-0000-4000-8000-000000000008
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
-- name: 'T.ME: @aristapanel #3'
+- name: 'T.ME: @aristapanel #1'
   type: vless
   server: 188.114.98.6
   port: 2095
@@ -83,7 +57,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'T.ME: @aristapanel #4'
+- name: 'T.ME: @aristapanel #2'
   type: vless
   server: tamiiiiz.aryan-sport.ir
   port: 2095
@@ -92,6 +66,36 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: 109.69.17.23
+  port: 2095
+  uuid: ebaf39ae-45e8-445e-ac5e-c563792486f8
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: ro1.corgi-community.com
+  reality-opts:
+    public-key: 5BNeFgWttb0E-m_GyTLlzhs_m9dG4mcHO4AkIH-siAY
+    short-id: "ee0a56b36e7012c1"
+- name: 'T.ME: @aristapanel #4'
+  type: vless
+  server: in9.corgicached.com
+  port: 2095
+  uuid: ebaf39ae-45e8-445e-ac5e-c563792486f8
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: ro1.corgi-community.com
+  reality-opts:
+    public-key: 5BNeFgWttb0E-m_GyTLlzhs_m9dG4mcHO4AkIH-siAY
+    short-id: "ee0a56b36e7012c1"
 - name: 'T.ME: @aristapanel #5'
   type: vless
   server: 108.162.198.178
@@ -105,45 +109,6 @@ proxies:
     path: /
     headers:
       Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
-- name: 'ARISTA #6'
-  type: vless
-  server: 172.67.155.136
-  port: 2095
-  uuid: 73796e63-0000-4000-8000-000000000008
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
-- name: 'ARISTA #7'
-  type: vless
-  server: 172.67.155.136
-  port: 2095
-  uuid: 73796e63-0000-4000-8000-000000000008
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
-- name: 'ARISTA #8'
-  type: vless
-  server: 172.67.155.136
-  port: 2095
-  uuid: 73796e63-0000-4000-8000-000000000008
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -153,14 +118,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
-  - 'ARISTA #2'
+  - 'T.ME: @aristapanel #1'
+  - 'T.ME: @aristapanel #2'
   - 'T.ME: @aristapanel #3'
   - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
-  - 'ARISTA #6'
-  - 'ARISTA #7'
-  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

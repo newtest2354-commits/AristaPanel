@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-09 03:04:38
-# Count: 1
+# Updated: 2026-12-09 06:06:59
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -57,6 +57,15 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'ARISTA #2'
+  type: vless
+  server: 104.21.7.147
+  port: 8880
+  uuid: b54fbd00-dc57-46d0-8bc0-d5546b977012
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -67,6 +76,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

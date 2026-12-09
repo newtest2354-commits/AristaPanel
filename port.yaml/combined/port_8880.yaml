@@ -1,6 +1,6 @@
 # COMBINED - Port 8880
-# Updated: 2026-12-09 03:04:33
-# Count: 21
+# Updated: 2026-12-09 06:06:53
+# Count: 22
 
 mixed-port: 7890
 allow-lan: false
@@ -48,23 +48,15 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'T.ME: @aristapanel #1'
-  type: vmess
-  server: 161.33.20.255
+- name: 'ARISTA #1'
+  type: vless
+  server: 104.21.7.147
   port: 8880
-  uuid: e0856508-d693-450a-a099-455091dc4f25
-  alterId: 0
-  cipher: auto
-  network: ws
+  uuid: b54fbd00-dc57-46d0-8bc0-d5546b977012
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 161.33.20.255
-  ws-opts:
-    path: e0856508-d693-450a-a099-455091dc4f25-vm
-    headers:
-      Host: 161.33.20.255
 - name: 'ARISTA #2'
   type: vless
   server: 104.21.7.147
@@ -305,6 +297,15 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'T.ME: @aristapanel #22'
+  type: vless
+  server: dl2.datgame.ir
+  port: 8880
+  uuid: AhvazLife-Group-teLegRam
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -314,7 +315,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'T.ME: @aristapanel #1'
+  - 'ARISTA #1'
   - 'ARISTA #2'
   - 'T.ME: @aristapanel #3'
   - 'T.ME: @aristapanel #4'
@@ -335,6 +336,7 @@ proxy-groups:
   - 'ARISTA #19'
   - 'ARISTA #20'
   - 'T.ME: @aristapanel #21'
+  - 'T.ME: @aristapanel #22'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
