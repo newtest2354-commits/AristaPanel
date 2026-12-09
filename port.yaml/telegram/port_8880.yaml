@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-09 09:05:00
-# Count: 5
+# Updated: 2026-12-09 12:06:48
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,26 +50,32 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 104.21.7.147
+  server: ir.lnternet.top
   port: 8880
-  uuid: b54fbd00-dc57-46d0-8bc0-d5546b977012
-  network: httpupgrade
-  tls: false
+  uuid: 3143c0f2-4474-44a5-b4d4-b7c85f1e91d0
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cdn.jsdelivr.net
+  reality-opts:
+    public-key: lerODwIFM0FeqzdJFm4vkdk53URnpufR0FkvXC5lk2Q
+    short-id: "3fc755bdf870ee1f"
 - name: 'ARISTA #2'
   type: vless
-  server: 185.207.198.254
+  server: ir.lnternet.top
   port: 8880
-  uuid: 34c01e61-f4f3-4afb-a83b-406caf8caa33
-  network: ws
-  tls: false
+  uuid: 3143c0f2-4474-44a5-b4d4-b7c85f1e91d0
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /Telegram🇨🇳
-    headers:
-      Host: yg.bantony199.top
+  client-fingerprint: chrome
+  servername: cdn.jsdelivr.net
+  reality-opts:
+    public-key: lerODwIFM0FeqzdJFm4vkdk53URnpufR0FkvXC5lk2Q
+    short-id: "3fc755bdf870ee1f"
 - name: 'ARISTA #3'
   type: vless
   server: 104.21.7.147
@@ -92,15 +98,6 @@ proxies:
     path: /Telegram🇨🇳
     headers:
       Host: yg.bantony199.top
-- name: 'ARISTA #5'
-  type: vless
-  server: 104.21.7.147
-  port: 8880
-  uuid: b54fbd00-dc57-46d0-8bc0-d5546b977012
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -114,7 +111,6 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
-  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

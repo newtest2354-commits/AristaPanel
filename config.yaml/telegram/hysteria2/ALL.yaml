@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - Tier ALL
-# Updated: 2026-12-09 09:04:58
-# Count: 2
+# Updated: 2026-12-09 12:06:47
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,15 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: hysteria2
-  server: 131.123.42.245
-  port: 443
-  password: 93cd9d9c-5cb8-4377-8604-0c366d424282
-  sni: bg.santexsaratov.com
-  skip-cert-verify: true
-  fast-open: true
-  client-fingerprint: firefox
-- name: 'ARISTA #2'
-  type: hysteria2
   server: 179.254.186.152
   port: 8443
   password: 2c11e026-9a44-47f4-9232-712c7a5288ce
@@ -67,6 +58,32 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: QDubtywIPbBBrO05cbzysuqjcsQf66JE
+- name: 'ARISTA #2'
+  type: hysteria2
+  server: 72.5.43.195
+  port: 443
+  password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
+  sni: buch-3.turbo-tunnel.com
+  skip-cert-verify: true
+  fast-open: true
+- name: 'ARISTA #3'
+  type: hysteria2
+  server: 131.123.42.245
+  port: 443
+  password: 93cd9d9c-5cb8-4377-8604-0c366d424282
+  sni: bg.santexsaratov.com
+  skip-cert-verify: true
+  fast-open: true
+  client-fingerprint: firefox
+- name: 'ARISTA #4'
+  type: hysteria2
+  server: 48.102.143.105
+  port: 443
+  password: a297506d-7144-40dd-95a8-8f36294ca7ba
+  sni: se-reserv.alderfield.apruxdomain.xyz
+  skip-cert-verify: true
+  fast-open: true
+  client-fingerprint: firefox
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -78,6 +95,8 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
