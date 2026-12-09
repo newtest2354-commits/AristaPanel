@@ -1,6 +1,6 @@
 # COMBINED - Port 2052
-# Updated: 2026-12-08 21:04:14
-# Count: 2
+# Updated: 2026-12-09 00:08:07
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,35 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'T.ME: @aristapanel #1'
+- name: 'ARISTA #1'
+  type: vless
+  server: 104.18.109.147
+  port: 2052
+  uuid: c29d39bd-92a4-45db-bb61-56013998617c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram-XV2ry2?ed=2048
+    headers:
+      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
+- name: 'T.ME: @aristapanel #2'
+  type: vless
+  server: 155.212.145.89
+  port: 2052
+  uuid: 4e72fa59-c7ba-4616-bd4a-8699f113d52b
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: tee1.hat.onl
+  reality-opts:
+    public-key: 8Wm7HmrEFFmPb1YBujIdnoV2ebynl1wBMJp_v2oiwiM
+    short-id: "ce680883ad484149"
+- name: 'T.ME: @aristapanel #3'
   type: vless
   server: 188.114.97.6
   port: 2052
@@ -61,7 +89,20 @@ proxies:
     path: /
     headers:
       Host: zb1zi.s3nx.dyz.hh.vavava.kdns.fr
-- name: 'T.ME: @aristapanel #2'
+- name: 'ARISTA #4'
+  type: vless
+  server: 104.18.109.147
+  port: 2052
+  uuid: c29d39bd-92a4-45db-bb61-56013998617c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram-XV2ry2?ed=2048
+    headers:
+      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
+- name: 'ARISTA #5'
   type: vless
   server: 104.18.109.147
   port: 2052
@@ -83,8 +124,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'T.ME: @aristapanel #1'
+  - 'ARISTA #1'
   - 'T.ME: @aristapanel #2'
+  - 'T.ME: @aristapanel #3'
+  - 'ARISTA #4'
+  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
