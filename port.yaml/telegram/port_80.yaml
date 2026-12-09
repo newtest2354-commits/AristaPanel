@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-09 15:04:55
-# Count: 18
+# Updated: 2026-12-09 18:04:22
+# Count: 30
 
 mixed-port: 7890
 allow-lan: false
@@ -49,32 +49,66 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: 3h-unitedstates1.09vpn.com
+  type: vmess
+  server: 57.129.132.223
   port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 57.129.132.223
   ws-opts:
-    path: /vless/
+    path: /vmess/?ed
     headers:
-      Host: 3h-unitedstates1.09vpn.com
+      Host: google.com
 - name: 'ARISTA #2'
-  type: vless
-  server: 3h-unitedstates1.09vpn.com
+  type: vmess
+  server: 57.129.132.223
   port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 57.129.132.223
+  ws-opts:
+    path: /vmess/
+- name: 'ARISTA #3'
+  type: vmess
+  server: 168.138.43.75
+  port: 80
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 168.138.43.75
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: None
+- name: 'ARISTA #4'
+  type: vless
+  server: 163.172.213.174
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /vless/
-    headers:
-      Host: 3h-unitedstates1.09vpn.com
-- name: 'ARISTA #3'
+    path: /vless/#Farah_VPN-65
+- name: 'ARISTA #5'
   type: vless
   server: bofallow.vurneq.ir
   port: 80
@@ -83,32 +117,6 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #4'
-  type: vless
-  server: 3h-unitedstates1.09vpn.com
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 3h-unitedstates1.09vpn.com
-- name: 'ARISTA #5'
-  type: vless
-  server: 3h-unitedstates1.09vpn.com
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 3h-unitedstates1.09vpn.com
 - name: 'ARISTA #6'
   type: vless
   server: bofallow.vurneq.ir
@@ -120,6 +128,15 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #7'
   type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #8'
+  type: vless
   server: 163.172.213.174
   port: 80
   uuid: e73df646-1f62-41bf-8c50-653497d603d0
@@ -128,12 +145,14 @@ proxies:
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /vless/#Farah_VPN-65
-- name: 'ARISTA #8'
+    path: /vless/
+    headers:
+      Host: SC-TheNetherlands2.09vpn.com
+- name: 'ARISTA #9'
   type: vless
-  server: 3h-unitedstates1.09vpn.com
+  server: 57.129.41.216
   port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
@@ -141,16 +160,7 @@ proxies:
   ws-opts:
     path: /vless/
     headers:
-      Host: 3h-unitedstates1.09vpn.com
-- name: 'ARISTA #9'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
+      Host: ov-germany1.09vpn.com
 - name: 'ARISTA #10'
   type: vless
   server: 163.172.213.174
@@ -172,31 +182,25 @@ proxies:
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /vless/
-    headers:
-      Host: SC-TheNetherlands2.09vpn.com
+    path: /vless/#Farah_VPN-65
 - name: 'ARISTA #12'
   type: vless
-  server: 163.172.213.174
+  server: bofallow.vurneq.ir
   port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws🇳🇱@FreakConfig
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
 - name: 'ARISTA #13'
   type: vless
-  server: 3h-unitedstates1.09vpn.com
+  server: bofallow.vurneq.ir
   port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 3h-unitedstates1.09vpn.com
 - name: 'ARISTA #14'
   type: vless
   server: bofallow.vurneq.ir
@@ -216,12 +220,14 @@ proxies:
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /vless/#Farah_VPN-65
+    path: /vless/
+    headers:
+      Host: SC-TheNetherlands2.09vpn.com
 - name: 'ARISTA #16'
   type: vless
-  server: 3h-unitedstates1.09vpn.com
+  server: 57.129.41.216
   port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
@@ -229,16 +235,135 @@ proxies:
   ws-opts:
     path: /vless/
     headers:
-      Host: 3h-unitedstates1.09vpn.com
+      Host: ov-germany1.09vpn.com
 - name: 'ARISTA #17'
-  type: ss
-  server: 84.247.155.196
+  type: vless
+  server: 163.172.213.174
   port: 80
-  cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  network: ws🇳🇱@FreakConfig
+  tls: false
   udp: true
-  tcp-fast-open: true
+  skip-cert-verify: true
 - name: 'ARISTA #18'
+  type: vless
+  server: 163.172.213.174
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/#Farah_VPN-65
+- name: 'ARISTA #19'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #20'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #21'
+  type: vless
+  server: 163.172.213.174
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/#Farah_VPN-65
+- name: 'ARISTA #22'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #23'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #24'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #25'
+  type: vless
+  server: 163.172.213.174
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/#Farah_VPN-65
+- name: 'ARISTA #26'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #27'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #28'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #29'
+  type: vless
+  server: 163.172.213.174
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: SC-TheNetherlands2.09vpn.com
+- name: 'ARISTA #30'
   type: ss
   server: 84.247.155.196
   port: 80
@@ -273,6 +398,18 @@ proxy-groups:
   - 'ARISTA #16'
   - 'ARISTA #17'
   - 'ARISTA #18'
+  - 'ARISTA #19'
+  - 'ARISTA #20'
+  - 'ARISTA #21'
+  - 'ARISTA #22'
+  - 'ARISTA #23'
+  - 'ARISTA #24'
+  - 'ARISTA #25'
+  - 'ARISTA #26'
+  - 'ARISTA #27'
+  - 'ARISTA #28'
+  - 'ARISTA #29'
+  - 'ARISTA #30'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
