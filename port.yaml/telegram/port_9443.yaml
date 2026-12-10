@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-10 09:05:41
-# Count: 3
+# Updated: 2026-12-10 12:05:28
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -50,49 +50,18 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: demsn.welnax.ir
+  server: goodpanelfast.subpannelfast.site
   port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  uuid: ad4f0622-1bfb-475a-8191-38c0fbe67e07
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
   client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'ARISTA #2'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'ARISTA #3'
-  type: vless
-  server: demsn.welnax.ir
-  port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
+  servername: cloudflare.com
+  reality-opts:
+    public-key: Gv_Bf4j73IPOcshi7XaL87kqRCUcZACtxsuNTMSxlw0
+    short-id: "bfbda1a6f3c104"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -103,8 +72,6 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'ARISTA #2'
-  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

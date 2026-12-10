@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2026-12-10 09:05:41
-# Count: 22
+# Updated: 2026-12-10 12:05:28
+# Count: 35
 
 mixed-port: 7890
 allow-lan: false
@@ -50,20 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 162.159.158.225
+  server: 45.131.4.255
   port: 2083
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  packet-encoding: xudp
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: jghj-4yv.pages.dev
+  servername: site.check-looks.space
   ws-opts:
-    path: /season/game/proxyip=ProxyIP.US.CMLiussss.net
+    path: /
     headers:
-      Host: jghj-4yv.pages.dev
+      Host: site.check-looks.space
 - name: 'ARISTA #2'
   type: vless
   server: 104.17.145.145
@@ -81,22 +82,49 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #3'
   type: vless
-  server: 45.131.4.255
+  server: 48.102.204.17
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.amd.com
+  reality-opts:
+    public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
+    short-id: "28dc0db9e90f71b4"
+- name: 'ARISTA #4'
+  type: vless
+  server: 2.31.216.133
+  port: 2083
+  uuid: d10ea503-b527-4b00-8636-bdf5d44845af
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: tgju.org
+  reality-opts:
+    public-key: 7hRu7YMiWOLpuGFZlfvkxHzjYWlykKdlWeW6R3fo8RY
+    short-id: "e17a4b39c5853660"
+- name: 'ARISTA #5'
+  type: vless
+  server: 144.31.174.8
+  port: 2083
+  uuid: b1704bbb-554d-49bc-94c0-79dc786cd817
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - http/1.1
-  client-fingerprint: chrome
-  servername: site.check-looks.space
+  client-fingerprint: firefox
+  servername: onecloudstream.com
   ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #4'
+    path: /vless-ws
+- name: 'ARISTA #6'
   type: vless
   server: 48.102.204.17
   port: 2083
@@ -111,7 +139,7 @@ proxies:
   reality-opts:
     public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
     short-id: "28dc0db9e90f71b4"
-- name: 'ARISTA #5'
+- name: 'ARISTA #7'
   type: vless
   server: 162.159.158.225
   port: 2083
@@ -127,22 +155,22 @@ proxies:
     path: /season/game/proxyip=ProxyIP.US.CMLiussss.net
     headers:
       Host: jghj-4yv.pages.dev
-- name: 'ARISTA #6'
+- name: 'ARISTA #8'
   type: vless
-  server: 104.17.145.145
+  server: zirak.rojtan.org
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: deb702c8-f697-4795-941e-88de2beb01a1
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: edge
-  servername: site.check-looks.space
+  client-fingerprint: chrome
+  servername: jin2.rojtan.org
   ws-opts:
-    path: /
+    path: /ava=jin2&2083
     headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #7'
+      Host: jin2.rojtan.org
+- name: 'ARISTA #9'
   type: vless
   server: 45.131.4.255
   port: 2083
@@ -154,37 +182,6 @@ proxies:
   alpn:
   - http/1.1
   client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #8'
-  type: vless
-  server: 162.159.158.225
-  port: 2083
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  packet-encoding: xudp
-  client-fingerprint: chrome
-  servername: jghj-4yv.pages.dev
-  ws-opts:
-    path: /season/game/proxyip=ProxyIP.US.CMLiussss.net
-    headers:
-      Host: jghj-4yv.pages.dev
-- name: 'ARISTA #9'
-  type: vless
-  server: 104.17.145.145
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
   servername: site.check-looks.space
   ws-opts:
     path: /
@@ -192,16 +189,14 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #10'
   type: vless
-  server: 45.131.4.255
+  server: 104.17.145.145
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
+  client-fingerprint: edge
   servername: site.check-looks.space
   ws-opts:
     path: /
@@ -224,20 +219,21 @@ proxies:
     short-id: "28dc0db9e90f71b4"
 - name: 'ARISTA #12'
   type: vless
-  server: 162.159.158.225
+  server: 45.131.4.255
   port: 2083
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  packet-encoding: xudp
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: jghj-4yv.pages.dev
+  servername: site.check-looks.space
   ws-opts:
-    path: /season/game/proxyip=ProxyIP.US.CMLiussss.net
+    path: /
     headers:
-      Host: jghj-4yv.pages.dev
+      Host: site.check-looks.space
 - name: 'ARISTA #13'
   type: vless
   server: 104.17.145.145
@@ -255,69 +251,63 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #14'
   type: vless
-  server: 45.131.4.255
+  server: 48.102.204.17
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
+  servername: www.amd.com
+  reality-opts:
+    public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
+    short-id: "28dc0db9e90f71b4"
 - name: 'ARISTA #15'
   type: vless
-  server: 162.159.158.225
+  server: 2.31.216.133
   port: 2083
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
+  uuid: d10ea503-b527-4b00-8636-bdf5d44845af
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  packet-encoding: xudp
-  client-fingerprint: chrome
-  servername: jghj-4yv.pages.dev
-  ws-opts:
-    path: /season/game/proxyip=ProxyIP.US.CMLiussss.net
-    headers:
-      Host: jghj-4yv.pages.dev
+  flow: xtls-rprx-vision
+  servername: tgju.org
+  reality-opts:
+    public-key: 7hRu7YMiWOLpuGFZlfvkxHzjYWlykKdlWeW6R3fo8RY
+    short-id: "e17a4b39c5853660"
 - name: 'ARISTA #16'
   type: vless
-  server: 104.17.145.145
+  server: 144.31.174.8
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #17'
-  type: vless
-  server: 45.131.4.255
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: b1704bbb-554d-49bc-94c0-79dc786cd817
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - http/1.1
-  client-fingerprint: chrome
-  servername: site.check-looks.space
+  client-fingerprint: firefox
+  servername: onecloudstream.com
   ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
+    path: /vless-ws
+- name: 'ARISTA #17'
+  type: vless
+  server: 48.102.204.17
+  port: 2083
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.amd.com
+  reality-opts:
+    public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
+    short-id: "28dc0db9e90f71b4"
 - name: 'ARISTA #18'
   type: vless
   server: 162.159.158.225
@@ -336,19 +326,19 @@ proxies:
       Host: jghj-4yv.pages.dev
 - name: 'ARISTA #19'
   type: vless
-  server: 104.17.145.145
+  server: zirak.rojtan.org
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: deb702c8-f697-4795-941e-88de2beb01a1
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: edge
-  servername: site.check-looks.space
+  client-fingerprint: chrome
+  servername: jin2.rojtan.org
   ws-opts:
-    path: /
+    path: /ava=jin2&2083
     headers:
-      Host: site.check-looks.space
+      Host: jin2.rojtan.org
 - name: 'ARISTA #20'
   type: vless
   server: 45.131.4.255
@@ -368,6 +358,21 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #21'
   type: vless
+  server: 104.17.145.145
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #22'
+  type: vless
   server: 48.102.204.17
   port: 2083
   uuid: 55bd4521-3f45-4749-9855-6f37d0140984
@@ -381,7 +386,82 @@ proxies:
   reality-opts:
     public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
     short-id: "28dc0db9e90f71b4"
-- name: 'ARISTA #22'
+- name: 'ARISTA #23'
+  type: vless
+  server: 2.31.216.133
+  port: 2083
+  uuid: d10ea503-b527-4b00-8636-bdf5d44845af
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: tgju.org
+  reality-opts:
+    public-key: 7hRu7YMiWOLpuGFZlfvkxHzjYWlykKdlWeW6R3fo8RY
+    short-id: "e17a4b39c5853660"
+- name: 'ARISTA #24'
+  type: vless
+  server: 45.131.4.255
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #25'
+  type: vless
+  server: 104.17.145.145
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #26'
+  type: vless
+  server: 48.102.204.17
+  port: 2083
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.amd.com
+  reality-opts:
+    public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
+    short-id: "28dc0db9e90f71b4"
+- name: 'ARISTA #27'
+  type: vless
+  server: 2.31.216.133
+  port: 2083
+  uuid: d10ea503-b527-4b00-8636-bdf5d44845af
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: tgju.org
+  reality-opts:
+    public-key: 7hRu7YMiWOLpuGFZlfvkxHzjYWlykKdlWeW6R3fo8RY
+    short-id: "e17a4b39c5853660"
+- name: 'ARISTA #28'
   type: vless
   server: 144.31.174.8
   port: 2083
@@ -396,6 +476,113 @@ proxies:
   servername: onecloudstream.com
   ws-opts:
     path: /vless-ws
+- name: 'ARISTA #29'
+  type: vless
+  server: 45.131.4.255
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #30'
+  type: vless
+  server: 104.17.145.145
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #31'
+  type: vless
+  server: 48.102.204.17
+  port: 2083
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.amd.com
+  reality-opts:
+    public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
+    short-id: "28dc0db9e90f71b4"
+- name: 'ARISTA #32'
+  type: vless
+  server: 2.31.216.133
+  port: 2083
+  uuid: d10ea503-b527-4b00-8636-bdf5d44845af
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: tgju.org
+  reality-opts:
+    public-key: 7hRu7YMiWOLpuGFZlfvkxHzjYWlykKdlWeW6R3fo8RY
+    short-id: "e17a4b39c5853660"
+- name: 'ARISTA #33'
+  type: vless
+  server: 144.31.174.8
+  port: 2083
+  uuid: b1704bbb-554d-49bc-94c0-79dc786cd817
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  servername: onecloudstream.com
+  ws-opts:
+    path: /vless-ws
+- name: 'ARISTA #34'
+  type: vless
+  server: 48.102.204.17
+  port: 2083
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.amd.com
+  reality-opts:
+    public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
+    short-id: "28dc0db9e90f71b4"
+- name: 'ARISTA #35'
+  type: vless
+  server: 162.159.158.225
+  port: 2083
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  packet-encoding: xudp
+  client-fingerprint: chrome
+  servername: jghj-4yv.pages.dev
+  ws-opts:
+    path: /season/game/proxyip=ProxyIP.US.CMLiussss.net
+    headers:
+      Host: jghj-4yv.pages.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -427,6 +614,19 @@ proxy-groups:
   - 'ARISTA #20'
   - 'ARISTA #21'
   - 'ARISTA #22'
+  - 'ARISTA #23'
+  - 'ARISTA #24'
+  - 'ARISTA #25'
+  - 'ARISTA #26'
+  - 'ARISTA #27'
+  - 'ARISTA #28'
+  - 'ARISTA #29'
+  - 'ARISTA #30'
+  - 'ARISTA #31'
+  - 'ARISTA #32'
+  - 'ARISTA #33'
+  - 'ARISTA #34'
+  - 'ARISTA #35'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
