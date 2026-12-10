@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-10 00:05:42
-# Count: 5
+# Updated: 2026-12-10 03:05:44
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,17 +50,18 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 185.207.198.254
+  server: ir.lnternet.top
   port: 8880
-  uuid: 34c01e61-f4f3-4afb-a83b-406caf8caa33
-  network: ws
-  tls: false
+  uuid: 3143c0f2-4474-44a5-b4d4-b7c85f1e91d0
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /Telegram🇨🇳
-    headers:
-      Host: yg.bantony199.top
+  client-fingerprint: chrome
+  servername: cdn.jsdelivr.net
+  reality-opts:
+    public-key: lerODwIFM0FeqzdJFm4vkdk53URnpufR0FkvXC5lk2Q
+    short-id: "3fc755bdf870ee1f"
 - name: 'ARISTA #2'
   type: vless
   server: ir.lnternet.top
@@ -77,6 +78,21 @@ proxies:
     short-id: "3fc755bdf870ee1f"
 - name: 'ARISTA #3'
   type: vless
+  server: turkey.google.isfpc.ir
+  port: 8880
+  uuid: b3cb5bbd-52bf-4277-8ad6-97b76267d6a3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: turkey.google.isfpc.ir
+- name: 'ARISTA #4'
+  type: vless
   server: 185.207.198.254
   port: 8880
   uuid: 34c01e61-f4f3-4afb-a83b-406caf8caa33
@@ -88,7 +104,7 @@ proxies:
     path: /Telegram🇨🇳
     headers:
       Host: yg.bantony199.top
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: vless
   server: ir.lnternet.top
   port: 8880
@@ -102,19 +118,49 @@ proxies:
   reality-opts:
     public-key: lerODwIFM0FeqzdJFm4vkdk53URnpufR0FkvXC5lk2Q
     short-id: "3fc755bdf870ee1f"
-- name: 'ARISTA #5'
+- name: 'ARISTA #6'
   type: vless
-  server: 185.207.198.254
+  server: turkey.google.isfpc.ir
   port: 8880
-  uuid: 34c01e61-f4f3-4afb-a83b-406caf8caa33
-  network: ws
-  tls: false
+  uuid: b3cb5bbd-52bf-4277-8ad6-97b76267d6a3
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /Telegram🇨🇳
-    headers:
-      Host: yg.bantony199.top
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: turkey.google.isfpc.ir
+- name: 'ARISTA #7'
+  type: vless
+  server: ir.lnternet.top
+  port: 8880
+  uuid: 3143c0f2-4474-44a5-b4d4-b7c85f1e91d0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cdn.jsdelivr.net
+  reality-opts:
+    public-key: lerODwIFM0FeqzdJFm4vkdk53URnpufR0FkvXC5lk2Q
+    short-id: "3fc755bdf870ee1f"
+- name: 'ARISTA #8'
+  type: vless
+  server: ir.lnternet.top
+  port: 8880
+  uuid: 3143c0f2-4474-44a5-b4d4-b7c85f1e91d0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cdn.jsdelivr.net
+  reality-opts:
+    public-key: lerODwIFM0FeqzdJFm4vkdk53URnpufR0FkvXC5lk2Q
+    short-id: "3fc755bdf870ee1f"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -129,6 +175,9 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
+  - 'ARISTA #6'
+  - 'ARISTA #7'
+  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-10 00:05:42
-# Count: 46
+# Updated: 2026-12-10 03:05:44
+# Count: 30
 
 mixed-port: 7890
 allow-lan: false
@@ -79,7 +79,9 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/
+    path: /vmess/?ed
+    headers:
+      Host: google.com
 - name: 'ARISTA #3'
   type: vmess
   server: 57.129.132.223
@@ -94,112 +96,82 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/?ed
-    headers:
-      Host: google.com
+    path: /vmess/
 - name: 'ARISTA #4'
-  type: vmess
-  server: 57.129.132.223
+  type: vless
+  server: 57.129.41.216
   port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.129.132.223
   ws-opts:
-    path: /vmess/
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
 - name: 'ARISTA #5'
-  type: vmess
-  server: 172.111.146.64
+  type: vless
+  server: 57.129.41.216
   port: 80
-  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
-  alterId: 0
-  cipher: auto
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.146.64
   ws-opts:
-    path: /vmess/
+    path: /vless/
     headers:
-      Host: zoom.us
+      Host: ov-germany1.09vpn.com
 - name: 'ARISTA #6'
-  type: vmess
-  server: 57.129.132.223
+  type: vless
+  server: 213.176.17.26
   port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  network: ws
+  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.129.132.223
-  ws-opts:
-    path: /vmess/?ed
-    headers:
-      Host: google.com
 - name: 'ARISTA #7'
-  type: vmess
-  server: 57.129.132.223
+  type: vless
+  server: bofallow.vurneq.ir
   port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  network: ws
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.129.132.223
-  ws-opts:
-    path: /vmess/
 - name: 'ARISTA #8'
-  type: vmess
-  server: 172.111.146.64
+  type: vless
+  server: 57.129.41.216
   port: 80
-  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
-  alterId: 0
-  cipher: auto
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.146.64
   ws-opts:
-    path: /vmess/
+    path: /vless/
     headers:
-      Host: zoom.us
+      Host: ov-germany1.09vpn.com
 - name: 'ARISTA #9'
   type: vless
-  server: 163.172.213.174
+  server: 213.176.17.26
   port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
+  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /vless/#Farah_VPN-65
 - name: 'ARISTA #10'
   type: vless
-  server: 163.172.213.174
+  server: bofallow.vurneq.ir
   port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /vless/#Farah_VPN-65
 - name: 'ARISTA #11'
   type: vless
   server: koe.montago-shop.ir
@@ -211,6 +183,17 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #12'
   type: vless
+  server: 163.172.213.174
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/#Farah_VPN-65
+- name: 'ARISTA #13'
+  type: vless
   server: koe.montago-shop.ir
   port: 80
   uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
@@ -218,25 +201,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #13'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'ARISTA #14'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #15'
   type: vless
   server: 104.21.72.109
   port: 80
@@ -253,20 +218,16 @@ proxies:
     path: /ELiV2-RaY---ELiV2-RaY---ELiV2-RaY---ELiV2-RaY?ed=2560
     headers:
       Host: pamchall.com.
-- name: 'ARISTA #16'
+- name: 'ARISTA #15'
   type: vless
-  server: 163.172.213.174
+  server: bofallow.vurneq.ir
   port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: SC-TheNetherlands2.09vpn.com
-- name: 'ARISTA #17'
+- name: 'ARISTA #16'
   type: vless
   server: 57.129.41.216
   port: 80
@@ -279,17 +240,24 @@ proxies:
     path: /vless/
     headers:
       Host: ov-germany1.09vpn.com
-- name: 'ARISTA #18'
+- name: 'ARISTA #17'
   type: vless
-  server: 163.172.213.174
+  server: 213.176.17.26
   port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
+  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /vless/#Farah_VPN-65
+- name: 'ARISTA #18'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #19'
   type: vless
   server: koe.montago-shop.ir
@@ -301,15 +269,6 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #20'
   type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #21'
-  type: vless
   server: 163.172.213.174
   port: 80
   uuid: e73df646-1f62-41bf-8c50-653497d603d0
@@ -319,73 +278,7 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /vless/#Farah_VPN-65
-- name: 'ARISTA #22'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #23'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #24'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #25'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #26'
-  type: vless
-  server: 104.21.72.109
-  port: 80
-  uuid: aee7f4dd-1505-4efe-a081-199a3d9b7b97
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: randomized
-  ws-opts:
-    path: /ELiV2-RaY---ELiV2-RaY---ELiV2-RaY---ELiV2-RaY?ed=2560
-    headers:
-      Host: pamchall.com.
-- name: 'ARISTA #27'
-  type: vless
-  server: 163.172.213.174
-  port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: SC-TheNetherlands2.09vpn.com
-- name: 'ARISTA #28'
+- name: 'ARISTA #21'
   type: vless
   server: 57.129.41.216
   port: 80
@@ -398,173 +291,78 @@ proxies:
     path: /vless/
     headers:
       Host: ov-germany1.09vpn.com
+- name: 'ARISTA #22'
+  type: vless
+  server: 213.176.17.26
+  port: 80
+  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #23'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #24'
+  type: vless
+  server: koe.montago-shop.ir
+  port: 80
+  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #25'
+  type: vless
+  server: 57.129.41.216
+  port: 80
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #26'
+  type: vless
+  server: 57.129.41.216
+  port: 80
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #27'
+  type: vless
+  server: 213.176.17.26
+  port: 80
+  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #28'
+  type: vless
+  server: bofallow.vurneq.ir
+  port: 80
+  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #29'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #30'
-  type: vless
-  server: 163.172.213.174
-  port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/#Farah_VPN-65
-- name: 'ARISTA #31'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #32'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #33'
-  type: vless
-  server: 163.172.213.174
-  port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/#Farah_VPN-65
-- name: 'ARISTA #34'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #35'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #36'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #37'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #38'
-  type: vless
-  server: 163.172.213.174
-  port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/#Farah_VPN-65
-- name: 'ARISTA #39'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #40'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: a63c268c-f4e8-4811-bc22-d7b0bd30083d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #41'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #42'
-  type: vless
-  server: bofallow.vurneq.ir
-  port: 80
-  uuid: f88d7990-7fe5-41d2-8c46-b498869cebea
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #43'
-  type: vless
-  server: 104.21.72.109
-  port: 80
-  uuid: aee7f4dd-1505-4efe-a081-199a3d9b7b97
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: randomized
-  ws-opts:
-    path: /ELiV2-RaY---ELiV2-RaY---ELiV2-RaY---ELiV2-RaY?ed=2560
-    headers:
-      Host: pamchall.com.
-- name: 'ARISTA #44'
-  type: vless
-  server: 163.172.213.174
-  port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: SC-TheNetherlands2.09vpn.com
-- name: 'ARISTA #45'
   type: ss
   server: 84.247.155.196
   port: 80
@@ -572,7 +370,7 @@ proxies:
   password: 3eOFeNssde7PYYMv
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #46'
+- name: 'ARISTA #30'
   type: ss
   server: 84.247.155.196
   port: 80
@@ -619,22 +417,6 @@ proxy-groups:
   - 'ARISTA #28'
   - 'ARISTA #29'
   - 'ARISTA #30'
-  - 'ARISTA #31'
-  - 'ARISTA #32'
-  - 'ARISTA #33'
-  - 'ARISTA #34'
-  - 'ARISTA #35'
-  - 'ARISTA #36'
-  - 'ARISTA #37'
-  - 'ARISTA #38'
-  - 'ARISTA #39'
-  - 'ARISTA #40'
-  - 'ARISTA #41'
-  - 'ARISTA #42'
-  - 'ARISTA #43'
-  - 'ARISTA #44'
-  - 'ARISTA #45'
-  - 'ARISTA #46'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
