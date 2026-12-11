@@ -1,6 +1,6 @@
 // COMBINED - Port 2095
-// Updated: 2026-12-10 21:05:27
-// Count: 1
+// Updated: 2026-12-11 06:08:36
+// Count: 3
 
 {
   "log": {
@@ -38,8 +38,24 @@
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "vmess",
       "tag": "ARISTA #1",
+      "server": "russia.com",
+      "server_port": 2095,
+      "uuid": "b7c56170-edb4-4c4a-bb64-ed5ef40b8739",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/api/v3/download.getFile",
+        "headers": {
+          "Host": "sssub.v2.001.ssrsub.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
       "server": "in9.corgicached.com",
       "server_port": 2095,
       "uuid": "32c20262-bc51-4f5b-8a71-432065e640d8",
@@ -72,7 +88,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
