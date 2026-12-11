@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-11 09:05:05
-# Count: 61
+# Updated: 2026-12-11 12:05:32
+# Count: 63
 
 mixed-port: 7890
 allow-lan: false
@@ -50,18 +50,15 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 213.199.57.127
+  server: sos.zompen.ir
   port: 2087
-  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
-  network: tcp
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: blog.api.www.cloudflare.com
-  reality-opts:
-    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
-    short-id: "42"
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
 - name: 'ARISTA #2'
   type: vless
   server: sos.zompen.ir
@@ -75,15 +72,18 @@ proxies:
   servername: sos.zompen.ir
 - name: 'ARISTA #3'
   type: vless
-  server: sos.zompen.ir
+  server: demsn.welnax.ir
   port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  uuid: a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
   client-fingerprint: chrome
-  servername: sos.zompen.ir
+  servername: demsn.welnax.ir
 - name: 'ARISTA #4'
   type: vless
   server: 213.199.57.127
@@ -108,8 +108,34 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: sos.zompen.ir
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
 - name: 'ARISTA #6'
+  type: vless
+  server: 213.199.57.127
+  port: 2087
+  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: blog.api.www.cloudflare.com
+  reality-opts:
+    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
+    short-id: "42"
+- name: 'ARISTA #7'
+  type: vless
+  server: static.10.186.233.167.clients.your-server.de
+  port: 2087
+  uuid: 2f9c84f8-0b0d-0001-a40b-9f14a6fae12d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: static.10.186.233.167.clients.your-server.de
+- name: 'ARISTA #8'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -120,7 +146,18 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'ARISTA #7'
+- name: 'ARISTA #9'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #10'
   type: vless
   server: demsn.welnax.ir
   port: 2087
@@ -134,47 +171,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'ARISTA #8'
-  type: vless
-  server: 213.199.57.127
-  port: 2087
-  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: blog.api.www.cloudflare.com
-  reality-opts:
-    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
-    short-id: "42"
-- name: 'ARISTA #9'
-  type: vless
-  server: 89.124.108.235
-  port: 2087
-  uuid: 5fb2d1c2-ca6a-465b-8337-79a29caf4f22
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: srv2.connect-vasin.ru
-  ws-opts:
-    path: /api/v2/stream
-- name: 'ARISTA #10'
-  type: vless
-  server: 213.199.57.127
-  port: 2087
-  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: blog.api.www.cloudflare.com
-  reality-opts:
-    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
-    short-id: "42"
 - name: 'ARISTA #11'
   type: vless
   server: sos.zompen.ir
@@ -235,33 +231,8 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: sos.zompen.ir
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
 - name: 'ARISTA #16'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #17'
-  type: vless
-  server: demsn.welnax.ir
-  port: 2087
-  uuid: a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
-- name: 'ARISTA #18'
   type: vless
   server: 213.199.57.127
   port: 2087
@@ -275,80 +246,61 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
+- name: 'ARISTA #17'
+  type: vless
+  server: static.10.186.233.167.clients.your-server.de
+  port: 2087
+  uuid: 2f9c84f8-0b0d-0001-a40b-9f14a6fae12d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: static.10.186.233.167.clients.your-server.de
+- name: 'ARISTA #18'
+  type: vless
+  server: alm6.vipserver2.ir
+  port: 2087
+  uuid: 643518c7-3732-4537-a638-e78eafe08b2d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: s2EYcVOOl6uUC2q6xPOTO1yjH8zbSDY57Lm2I5rNLUU
+    short-id: "db495a"
 - name: 'ARISTA #19'
   type: vless
-  server: 89.124.108.235
+  server: demsn.welnax.ir
   port: 2087
-  uuid: 5fb2d1c2-ca6a-465b-8337-79a29caf4f22
-  network: ws
+  uuid: a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: srv2.connect-vasin.ru
-  ws-opts:
-    path: /api/v2/stream
+  alpn:
+  - h2
+  - http/1.1
+  servername: demsn.welnax.ir
 - name: 'ARISTA #20'
   type: vless
-  server: sos.zompen.ir
+  server: a2.celvixo.ir
   port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  uuid: 4036473b-d68e-4962-0afb-0386cee5c992
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
-- name: 'ARISTA #21'
-  type: vless
-  server: zardaloo.soblink.workers.dev
-  port: 2087
-  uuid: 62282cac-e061-44e2-b071-3dddd96cb977
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: random
-  servername: zardaloo.soblink.workers.dev
-  ws-opts:
-    path: /stream/DEVCOP/3dddd96cb977/loc-0?ed=2048
-    headers:
-      Host: zardaloo.soblink.workers.dev
-- name: 'T.ME: @aristapanel #22'
-  type: vless
-  server: www.vmware.com
-  port: 2087
-  uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: v7-e4v.pages.dev
-  ws-opts:
-    path: /
-- name: 'T.ME: @aristapanel #23'
-  type: vless
-  server: s4.zynetrax.ir
-  port: 2087
-  uuid: 1d4f65c7-d37a-4299-4558-ffb4d9a40e84
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s4.zynetrax.ir
-- name: 'T.ME: @aristapanel #24'
-  type: vless
-  server: s5.zynetrax.ir
-  port: 2087
-  uuid: 4f2351af-b628-4f99-6c4b-71000fd32388
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s5.zynetrax.ir
-- name: 'T.ME: @aristapanel #25'
+  servername: a2.celvixo.ir
+- name: 'T.ME: @aristapanel #21'
   type: vless
   server: 104.19.214.98
   port: 2087
@@ -363,7 +315,7 @@ proxies:
     path: /?TELEGRAM-MARAMBASHI_MARAMBASHI?ed=512
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #26'
+- name: 'T.ME: @aristapanel #22'
   type: vless
   server: 172.64.52.230
   port: 2087
@@ -378,7 +330,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #27'
+- name: 'T.ME: @aristapanel #23'
   type: vless
   server: 8.6.112.6
   port: 2087
@@ -393,7 +345,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #28'
+- name: 'T.ME: @aristapanel #24'
   type: vless
   server: cf.9999669.xyz
   port: 2087
@@ -408,7 +360,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #29'
+- name: 'T.ME: @aristapanel #25'
   type: vless
   server: www.shopify.com
   port: 2087
@@ -423,7 +375,7 @@ proxies:
     path: /
     headers:
       Host: fx3h2kf8xn.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #30'
+- name: 'T.ME: @aristapanel #26'
   type: vless
   server: mfa.gov.ua
   port: 2087
@@ -438,21 +390,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'ARISTA #31'
-  type: vless
-  server: 213.199.57.127
-  port: 2087
-  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: blog.api.www.cloudflare.com
-  reality-opts:
-    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
-    short-id: "42"
-- name: 'ARISTA #32'
+- name: 'ARISTA #27'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -463,7 +401,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'ARISTA #33'
+- name: 'ARISTA #28'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -474,7 +412,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'ARISTA #34'
+- name: 'ARISTA #29'
   type: vless
   server: demsn.welnax.ir
   port: 2087
@@ -488,7 +426,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'ARISTA #35'
+- name: 'ARISTA #30'
   type: vless
   server: 213.199.57.127
   port: 2087
@@ -502,20 +440,7 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
-- name: 'ARISTA #36'
-  type: vless
-  server: 89.124.108.235
-  port: 2087
-  uuid: 5fb2d1c2-ca6a-465b-8337-79a29caf4f22
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: srv2.connect-vasin.ru
-  ws-opts:
-    path: /api/v2/stream
-- name: 'ARISTA #37'
+- name: 'ARISTA #31'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -526,22 +451,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: sos.zompen.ir🏴‍☠️@FreakConfig
-- name: 'ARISTA #38'
-  type: vless
-  server: zardaloo.soblink.workers.dev
-  port: 2087
-  uuid: 62282cac-e061-44e2-b071-3dddd96cb977
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: random
-  servername: zardaloo.soblink.workers.dev
-  ws-opts:
-    path: /stream/DEVCOP/3dddd96cb977/loc-0?ed=2048
-    headers:
-      Host: zardaloo.soblink.workers.dev
-- name: 'ARISTA #39'
+- name: 'ARISTA #32'
   type: vless
   server: 213.199.57.127
   port: 2087
@@ -555,7 +465,61 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
-- name: 'ARISTA #40'
+- name: 'ARISTA #33'
+  type: vless
+  server: static.10.186.233.167.clients.your-server.de
+  port: 2087
+  uuid: 2f9c84f8-0b0d-0001-a40b-9f14a6fae12d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: static.10.186.233.167.clients.your-server.de
+- name: 'ARISTA #34'
+  type: vless
+  server: alm6.vipserver2.ir
+  port: 2087
+  uuid: 643518c7-3732-4537-a638-e78eafe08b2d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: s2EYcVOOl6uUC2q6xPOTO1yjH8zbSDY57Lm2I5rNLUU
+    short-id: "db495a"
+- name: 'ARISTA #35'
+  type: vless
+  server: demsn.welnax.ir
+  port: 2087
+  uuid: a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  servername: demsn.welnax.ir
+- name: 'ARISTA #36'
+  type: vless
+  server: a2.celvixo.ir
+  port: 2087
+  uuid: 4036473b-d68e-4962-0afb-0386cee5c992
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a2.celvixo.ir
+- name: 'ARISTA #37'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -566,6 +530,45 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: sos.zompen.ir
+- name: 'ARISTA #38'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #39'
+  type: vless
+  server: demsn.welnax.ir
+  port: 2087
+  uuid: a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
+- name: 'ARISTA #40'
+  type: vless
+  server: 213.199.57.127
+  port: 2087
+  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: blog.api.www.cloudflare.com
+  reality-opts:
+    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
+    short-id: "42"
 - name: 'ARISTA #41'
   type: vless
   server: sos.zompen.ir
@@ -576,8 +579,30 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: sos.zompen.ir
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
 - name: 'ARISTA #42'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #43'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #44'
   type: vless
   server: demsn.welnax.ir
   port: 2087
@@ -591,7 +616,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'ARISTA #43'
+- name: 'ARISTA #45'
   type: vless
   server: 213.199.57.127
   port: 2087
@@ -605,42 +630,17 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
-- name: 'ARISTA #44'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #45'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
 - name: 'ARISTA #46'
   type: vless
-  server: demsn.welnax.ir
+  server: sos.zompen.ir
   port: 2087
-  uuid: a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
   client-fingerprint: chrome
-  servername: demsn.welnax.ir
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
 - name: 'ARISTA #47'
   type: vless
   server: 213.199.57.127
@@ -657,57 +657,58 @@ proxies:
     short-id: "42"
 - name: 'ARISTA #48'
   type: vless
-  server: 89.124.108.235
+  server: static.10.186.233.167.clients.your-server.de
   port: 2087
-  uuid: 5fb2d1c2-ca6a-465b-8337-79a29caf4f22
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: srv2.connect-vasin.ru
-  ws-opts:
-    path: /api/v2/stream
-- name: 'ARISTA #49'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
-- name: 'ARISTA #50'
-  type: vless
-  server: zardaloo.soblink.workers.dev
-  port: 2087
-  uuid: 62282cac-e061-44e2-b071-3dddd96cb977
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: random
-  servername: zardaloo.soblink.workers.dev
-  ws-opts:
-    path: /stream/DEVCOP/3dddd96cb977/loc-0?ed=2048
-    headers:
-      Host: zardaloo.soblink.workers.dev
-- name: 'ARISTA #51'
-  type: vless
-  server: 213.199.57.127
-  port: 2087
-  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
+  uuid: 2f9c84f8-0b0d-0001-a40b-9f14a6fae12d
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: blog.api.www.cloudflare.com
+  client-fingerprint: chrome
+  servername: static.10.186.233.167.clients.your-server.de
+- name: 'ARISTA #49'
+  type: vless
+  server: alm6.vipserver2.ir
+  port: 2087
+  uuid: 643518c7-3732-4537-a638-e78eafe08b2d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
   reality-opts:
-    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
-    short-id: "42"
+    public-key: s2EYcVOOl6uUC2q6xPOTO1yjH8zbSDY57Lm2I5rNLUU
+    short-id: "db495a"
+- name: 'ARISTA #50'
+  type: vless
+  server: demsn.welnax.ir
+  port: 2087
+  uuid: a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  servername: demsn.welnax.ir
+- name: 'ARISTA #51'
+  type: vless
+  server: a2.celvixo.ir
+  port: 2087
+  uuid: 4036473b-d68e-4962-0afb-0386cee5c992
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a2.celvixo.ir
 - name: 'ARISTA #52'
   type: vless
   server: sos.zompen.ir
@@ -760,18 +761,15 @@ proxies:
     short-id: "42"
 - name: 'ARISTA #56'
   type: vless
-  server: 213.199.57.127
+  server: sos.zompen.ir
   port: 2087
-  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
-  network: tcp
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: blog.api.www.cloudflare.com
-  reality-opts:
-    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
-    short-id: "42"
+  client-fingerprint: chrome
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
 - name: 'ARISTA #57'
   type: vless
   server: sos.zompen.ir
@@ -822,7 +820,32 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
-- name: 'T.ME: @aristapanel #61'
+- name: 'ARISTA #61'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir🏴‍☠️@FreakConfig
+- name: 'ARISTA #62'
+  type: vless
+  server: 213.199.57.127
+  port: 2087
+  uuid: 0f82d566-1273-43c5-a73c-229997b3b4b0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: blog.api.www.cloudflare.com
+  reality-opts:
+    public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
+    short-id: "42"
+- name: 'T.ME: @aristapanel #63'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -869,16 +892,16 @@ proxy-groups:
   - 'ARISTA #18'
   - 'ARISTA #19'
   - 'ARISTA #20'
-  - 'ARISTA #21'
+  - 'T.ME: @aristapanel #21'
   - 'T.ME: @aristapanel #22'
   - 'T.ME: @aristapanel #23'
   - 'T.ME: @aristapanel #24'
   - 'T.ME: @aristapanel #25'
   - 'T.ME: @aristapanel #26'
-  - 'T.ME: @aristapanel #27'
-  - 'T.ME: @aristapanel #28'
-  - 'T.ME: @aristapanel #29'
-  - 'T.ME: @aristapanel #30'
+  - 'ARISTA #27'
+  - 'ARISTA #28'
+  - 'ARISTA #29'
+  - 'ARISTA #30'
   - 'ARISTA #31'
   - 'ARISTA #32'
   - 'ARISTA #33'
@@ -909,7 +932,9 @@ proxy-groups:
   - 'ARISTA #58'
   - 'ARISTA #59'
   - 'ARISTA #60'
-  - 'T.ME: @aristapanel #61'
+  - 'ARISTA #61'
+  - 'ARISTA #62'
+  - 'T.ME: @aristapanel #63'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
