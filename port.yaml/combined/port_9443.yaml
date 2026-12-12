@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-12 15:07:19
-# Count: 1
+# Updated: 2026-12-12 18:08:06
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,50 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'T.ME: @aristapanel #1'
+- name: 'ARISTA #1'
+  type: vless
+  server: badboy.msi-tech.ir
+  port: 9443
+  uuid: 7f57d740-1731-4b66-8164-c7188903b3f2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: lTCOFfyI3825_sD7F47ZNGiDKJ3XN8oyU7L2inyH8iU
+    short-id: "62dcbd3ec8814eca"
+- name: 'ARISTA #2'
+  type: vless
+  server: badboy.msi-tech.ir
+  port: 9443
+  uuid: 7f57d740-1731-4b66-8164-c7188903b3f2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: lTCOFfyI3825_sD7F47ZNGiDKJ3XN8oyU7L2inyH8iU
+    short-id: "62dcbd3ec8814eca"
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: 81.163.21.33
+  port: 9443
+  uuid: 34c54270-9f99-4b87-9a84-6967430ea396
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: wf9.sondore.com
+  reality-opts:
+    public-key: 6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY
+    short-id: "911debda80e7b51b"
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: 186.246.2.185
   port: 9443
@@ -63,6 +106,48 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
+- name: 'ARISTA #5'
+  type: vless
+  server: badboy.msi-tech.ir
+  port: 9443
+  uuid: 7f57d740-1731-4b66-8164-c7188903b3f2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: lTCOFfyI3825_sD7F47ZNGiDKJ3XN8oyU7L2inyH8iU
+    short-id: "62dcbd3ec8814eca"
+- name: 'ARISTA #6'
+  type: vless
+  server: badboy.msi-tech.ir
+  port: 9443
+  uuid: 7f57d740-1731-4b66-8164-c7188903b3f2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: lTCOFfyI3825_sD7F47ZNGiDKJ3XN8oyU7L2inyH8iU
+    short-id: "62dcbd3ec8814eca"
+- name: 'ARISTA #7'
+  type: vless
+  server: badboy.msi-tech.ir
+  port: 9443
+  uuid: 7f57d740-1731-4b66-8164-c7188903b3f2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: lTCOFfyI3825_sD7F47ZNGiDKJ3XN8oyU7L2inyH8iU
+    short-id: "62dcbd3ec8814eca"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -72,7 +157,13 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'T.ME: @aristapanel #1'
+  - 'ARISTA #1'
+  - 'ARISTA #2'
+  - 'T.ME: @aristapanel #3'
+  - 'T.ME: @aristapanel #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
+  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
