@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-12 00:05:00
-# Count: 7
+# Updated: 2026-12-12 03:06:53
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,9 +50,9 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
-  server: 13.140.68.94
+  server: 3h-kazakhstan1.09vpn.com
   port: 80
-  uuid: 32adde06-2036-416a-de77-2665d5205883
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
   alterId: 0
   cipher: auto
   network: ws
@@ -60,14 +60,16 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 13.140.68.94
+  servername: 3h-kazakhstan1.09vpn.com
   ws-opts:
-    path: /@nkka404
+    path: /vmess/
+    headers:
+      Host: 3h-kazakhstan1.09vpn.com
 - name: 'ARISTA #2'
   type: vmess
-  server: 57.129.132.223
+  server: 132.145.80.230
   port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
   alterId: 0
   cipher: auto
   network: ws
@@ -75,11 +77,9 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 57.129.132.223
+  servername: 132.145.80.230
   ws-opts:
-    path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: google.com
+    path: /cctv13.m3u8
 - name: 'ARISTA #3'
   type: vmess
   server: 172.111.146.64
@@ -97,9 +97,9 @@ proxies:
     path: /vmess/
 - name: 'ARISTA #4'
   type: vmess
-  server: 13.140.68.94
+  server: 57.129.132.223
   port: 80
-  uuid: 32adde06-2036-416a-de77-2665d5205883
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
   alterId: 0
   cipher: auto
   network: ws
@@ -107,10 +107,59 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 13.140.68.94
+  servername: 57.129.132.223
   ws-opts:
-    path: /@nkka404
+    path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: google.com
 - name: 'ARISTA #5'
+  type: vmess
+  server: 3h-kazakhstan1.09vpn.com
+  port: 80
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 3h-kazakhstan1.09vpn.com
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: 3h-kazakhstan1.09vpn.com
+- name: 'ARISTA #6'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 132.145.80.230
+  ws-opts:
+    path: /cctv13.m3u8
+- name: 'ARISTA #7'
+  type: vmess
+  server: 172.111.146.64
+  port: 80
+  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.111.146.64
+  ws-opts:
+    path: /vmess/
+- name: 'ARISTA #8'
   type: vmess
   server: 57.129.132.223
   port: 80
@@ -127,36 +176,6 @@ proxies:
     path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: google.com
-- name: 'ARISTA #6'
-  type: vmess
-  server: 172.111.146.64
-  port: 80
-  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.146.64
-  ws-opts:
-    path: /vmess/
-- name: 'ARISTA #7'
-  type: vmess
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 132.145.80.230
-  ws-opts:
-    path: /cctv13.m3u8
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -173,6 +192,7 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
+  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
