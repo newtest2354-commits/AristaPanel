@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-11 03:06:37
-# Count: 1
+# Updated: 2026-12-12 09:05:06
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -50,19 +50,71 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: demsn.welnax.ir
+  server: 212.87.190.1
   port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  network: tcp
+  uuid: 708b554d-f505-4925-82d7-0cb488e440b6
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
+  servername: s6xnqbaju7.mail.ru
+  reality-opts:
+    public-key: yFLxBuECh-1E4orYCdWSwVsu0CFPRyiZuGhTTq3Jkgc
+    short-id: "773766fc725cf7f2"
+- name: 'ARISTA #2'
+  type: vless
+  server: 212.87.190.1
+  port: 9443
+  uuid: 708b554d-f505-4925-82d7-0cb488e440b6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: s6xnqbaju7.mail.ru
+  reality-opts:
+    public-key: yFLxBuECh-1E4orYCdWSwVsu0CFPRyiZuGhTTq3Jkgc
+    short-id: "773766fc725cf7f2"
+- name: 'ARISTA #3'
+  type: vless
+  server: 212.87.190.1
+  port: 9443
+  uuid: 708b554d-f505-4925-82d7-0cb488e440b6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: s6xnqbaju7.mail.ru
+  reality-opts:
+    public-key: yFLxBuECh-1E4orYCdWSwVsu0CFPRyiZuGhTTq3Jkgc
+    short-id: "773766fc725cf7f2"
+- name: 'ARISTA #4'
+  type: vless
+  server: 212.87.190.1
+  port: 9443
+  uuid: 708b554d-f505-4925-82d7-0cb488e440b6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: s6xnqbaju7.mail.ru
+  reality-opts:
+    public-key: yFLxBuECh-1E4orYCdWSwVsu0CFPRyiZuGhTTq3Jkgc
+    short-id: "773766fc725cf7f2"
+- name: 'ARISTA #5'
+  type: vless
+  server: 212.87.190.1
+  port: 9443
+  uuid: 708b554d-f505-4925-82d7-0cb488e440b6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: s6xnqbaju7.mail.ru
+  reality-opts:
+    public-key: yFLxBuECh-1E4orYCdWSwVsu0CFPRyiZuGhTTq3Jkgc
+    short-id: "773766fc725cf7f2"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -73,6 +125,10 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
+  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
