@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-12 05:50:40
-# Count: 5
+# Updated: 2026-12-12 06:06:52
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -80,19 +80,19 @@ proxies:
     short-id: "089727d3"
 - name: 'T.ME: @aristapanel #3'
   type: vless
-  server: anycast-download.msemse.ru
+  server: demsn.welnax.ir
   port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: anycast-download.msemse.ru
-  reality-opts:
-    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
-    short-id: "089727d3"
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
 - name: 'T.ME: @aristapanel #4'
   type: vless
   server: anycast-download.msemse.ru
@@ -110,6 +110,21 @@ proxies:
     short-id: "089727d3"
 - name: 'T.ME: @aristapanel #5'
   type: vless
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
+  reality-opts:
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: "089727d3"
+- name: 'T.ME: @aristapanel #6'
+  type: vless
   server: 186.246.2.185
   port: 9443
   uuid: 06285b43-b428-4512-9e49-715154406d4a
@@ -123,6 +138,21 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
+- name: 'T.ME: @aristapanel #7'
+  type: vless
+  server: demsn.welnax.ir
+  port: 9443
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -137,6 +167,8 @@ proxy-groups:
   - 'T.ME: @aristapanel #3'
   - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
+  - 'T.ME: @aristapanel #6'
+  - 'T.ME: @aristapanel #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
