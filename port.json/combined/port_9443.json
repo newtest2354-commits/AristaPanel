@@ -1,6 +1,6 @@
 // COMBINED - Port 9443
-// Updated: 2026-12-13 12:06:41
-// Count: 6
+// Updated: 2026-12-13 15:04:23
+// Count: 8
 
 {
   "log": {
@@ -40,6 +40,29 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "201.58.189.223",
+      "server_port": 9443,
+      "uuid": "28491261-b8df-4cb1-91eb-9844a66a9811",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "po2.hys.braidx.tech",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI",
+          "short_id": "408c85938839e89f"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
       "server": "81.163.21.33",
       "server_port": 9443,
       "uuid": "34c54270-9f99-4b87-9a84-6967430ea396",
@@ -61,6 +84,28 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "demsn.welnax.ir",
+      "server_port": 9443,
+      "uuid": "7a46821a-fbd6-36e8-6a92-31b25d114920",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "demsn.welnax.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -72,7 +117,9 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
