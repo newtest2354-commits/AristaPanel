@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-13 06:05:31
-# Count: 7
+# Updated: 2026-12-13 09:04:33
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -48,52 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
-  type: vless
-  server: 81.163.21.33
-  port: 9443
-  uuid: 34c54270-9f99-4b87-9a84-6967430ea396
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: wf9.sondore.com
-  reality-opts:
-    public-key: 6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY
-    short-id: "911debda80e7b51b"
-- name: 'ARISTA #2'
-  type: vless
-  server: 81.163.21.33
-  port: 9443
-  uuid: 34c54270-9f99-4b87-9a84-6967430ea396
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: wf9.sondore.com
-  reality-opts:
-    public-key: 6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY
-    short-id: "911debda80e7b51b"
-- name: 'T.ME: @aristapanel #3'
-  type: vless
-  server: 81.163.21.33
-  port: 9443
-  uuid: 34c54270-9f99-4b87-9a84-6967430ea396
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: wf9.sondore.com
-  reality-opts:
-    public-key: 6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY
-    short-id: "911debda80e7b51b"
-- name: 'T.ME: @aristapanel #4'
+- name: 'T.ME: @aristapanel #1'
   type: vless
   server: demsn.welnax.ir
   port: 9443
@@ -108,51 +63,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: demsn.welnax.ir
-- name: 'T.ME: @aristapanel #5'
-  type: vless
-  server: 81.163.21.33
-  port: 9443
-  uuid: 34c54270-9f99-4b87-9a84-6967430ea396
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: wf9.sondore.com
-  reality-opts:
-    public-key: 6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY
-    short-id: "911debda80e7b51b"
-- name: 'ARISTA #6'
-  type: vless
-  server: 81.163.21.33
-  port: 9443
-  uuid: 34c54270-9f99-4b87-9a84-6967430ea396
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: wf9.sondore.com
-  reality-opts:
-    public-key: 6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY
-    short-id: "911debda80e7b51b"
-- name: 'ARISTA #7'
-  type: vless
-  server: 81.163.21.33
-  port: 9443
-  uuid: 34c54270-9f99-4b87-9a84-6967430ea396
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: wf9.sondore.com
-  reality-opts:
-    public-key: 6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY
-    short-id: "911debda80e7b51b"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -162,13 +72,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
-  - 'ARISTA #2'
-  - 'T.ME: @aristapanel #3'
-  - 'T.ME: @aristapanel #4'
-  - 'T.ME: @aristapanel #5'
-  - 'ARISTA #6'
-  - 'ARISTA #7'
+  - 'T.ME: @aristapanel #1'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
