@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-14 06:06:17
-# Count: 5
+# Updated: 2026-12-14 09:05:52
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -78,21 +78,21 @@ proxies:
   reality-opts:
     public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
     short-id: "408c85938839e89f"
-- name: 'T.ME: @aristapanel #3'
+- name: 'ARISTA #3'
   type: vless
-  server: demsn.welnax.ir
+  server: 201.58.189.223
   port: 9443
-  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  uuid: 28491261-b8df-4cb1-91eb-9844a66a9811
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: demsn.welnax.ir
+  client-fingerprint: edge
+  servername: po2.hys.braidx.tech
+  reality-opts:
+    public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
+    short-id: "408c85938839e89f"
 - name: 'ARISTA #4'
   type: vless
   server: 201.58.189.223
@@ -123,6 +123,36 @@ proxies:
   reality-opts:
     public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
     short-id: "408c85938839e89f"
+- name: 'T.ME: @aristapanel #6'
+  type: vless
+  server: demsn.welnax.ir
+  port: 9443
+  uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: demsn.welnax.ir
+- name: 'T.ME: @aristapanel #7'
+  type: vless
+  server: 155.212.215.147
+  port: 9443
+  uuid: e0a488d0-1757-4c7d-b475-c6e5981e01f9
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: wf9.sondore.com
+  reality-opts:
+    public-key: 6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY
+    short-id: "911debda80e7b51b"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -134,9 +164,11 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'T.ME: @aristapanel #3'
+  - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
+  - 'T.ME: @aristapanel #6'
+  - 'T.ME: @aristapanel #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
