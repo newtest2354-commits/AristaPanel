@@ -1,6 +1,6 @@
 // COMBINED - Port 2083
-// Updated: 2026-12-14 12:08:53
-// Count: 35
+// Updated: 2026-12-14 15:07:55
+// Count: 37
 
 {
   "log": {
@@ -40,33 +40,52 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "45.131.4.255",
+      "server": "courage.shubnechkin.online",
       "server_port": 2083,
-      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "uuid": "389a6b43-2578-4f2a-8e29-32bfd5308ca6",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "site.check-looks.space",
+        "server_name": "courage.shubnechkin.online",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "dfP9ei-L4CpgvVZV6N6MzmFfkauXEntUPvPDUa5zBBo",
+          "short_id": "f08440638ec9f11b"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "tajomk.co.uk",
+      "server_port": 2083,
+      "uuid": "b56a7590-d6fc-461f-8bbf-bbaa02e33747",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "tajomk.co.uk",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "site.check-looks.space"
+        "reality": {
+          "enabled": true,
+          "public_key": "5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU",
+          "short_id": "8f1672adae6b9a11"
         }
-      }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
+      "tag": "ARISTA #3",
       "server": "172.64.150.13",
       "server_port": 2083,
       "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
@@ -90,49 +109,30 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "48.102.204.17",
-      "server_port": 2083,
-      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.amd.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY",
-          "short_id": "28dc0db9e90f71b4"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
       "tag": "ARISTA #4",
-      "server": "tajomk.co.uk",
+      "server": "45.131.4.255",
       "server_port": 2083,
-      "uuid": "b56a7590-d6fc-461f-8bbf-bbaa02e33747",
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "tajomk.co.uk",
+        "server_name": "site.check-looks.space",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU",
-          "short_id": "8f1672adae6b9a11"
-        }
+        "alpn": [
+          "http/1.1"
+        ]
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "site.check-looks.space"
+        }
+      }
     },
     {
       "type": "vless",
@@ -297,6 +297,29 @@
       }
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #12",
+      "server": "48.102.204.17",
+      "server_port": 2083,
+      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amd.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY",
+          "short_id": "28dc0db9e90f71b4"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -318,7 +341,8 @@
         "ARISTA #8",
         "ARISTA #9",
         "ARISTA #10",
-        "ARISTA #11"
+        "ARISTA #11",
+        "ARISTA #12"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
