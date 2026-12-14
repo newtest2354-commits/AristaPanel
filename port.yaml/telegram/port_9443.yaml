@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-14 18:07:40
-# Count: 1
+# Updated: 2026-12-14 21:05:00
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
+  server: 48.102.167.137
+  port: 9443
+  password: W-K0xvBhM6y3S2M-T7nP8ZoJE-DJjTf2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: patch.8ipgames.net
+  client-fingerprint: safari
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #2'
+  type: trojan
   server: nl42.x8lab.org
   port: 9443
   password: rtnh-WQg1NoSn3w5Wgvat_w1bbVKXz7n
@@ -73,6 +88,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
