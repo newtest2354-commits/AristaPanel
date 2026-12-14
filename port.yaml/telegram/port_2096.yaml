@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-14 09:05:57
-# Count: 13
+# Updated: 2026-12-14 12:08:45
+# Count: 9
 
 mixed-port: 7890
 allow-lan: false
@@ -76,6 +76,8 @@ proxies:
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #3'
   type: vless
   server: 191.217.215.228
@@ -119,6 +121,8 @@ proxies:
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #6'
   type: vless
   server: 191.217.215.228
@@ -128,105 +132,36 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: firefox
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
-    path: /cdn/v3/live?ed#/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #7'
-  type: vless
-  server: 191.217.215.228
+  type: ss
+  server: 16.216.65.71
   port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
+  cipher: 2022-blake3-aes-256-gcm
+  password: AOi5jxhye6vphDseK5nDKS5yw1DBwnFyMTAoXEeXn/0=
   udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
+  tcp-fast-open: true
 - name: 'ARISTA #8'
-  type: vless
-  server: 191.217.215.228
+  type: ss
+  server: 16.216.65.71
   port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
+  cipher: 2022-blake3-aes-256-gcm
+  password: AOi5jxhye6vphDseK5nDKS5yw1DBwnFyMTAoXEeXn/0=
   udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
+  tcp-fast-open: true
 - name: 'ARISTA #9'
-  type: vless
-  server: 191.217.215.228
+  type: ss
+  server: 16.216.65.71
   port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
+  cipher: 2022-blake3-aes-256-gcm
+  password: AOi5jxhye6vphDseK5nDKS5yw1DBwnFyMTAoXEeXn/0=
   udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #10'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-- name: 'ARISTA #11'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #12'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-- name: 'ARISTA #13'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live?ed#/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -245,10 +180,6 @@ proxy-groups:
   - 'ARISTA #7'
   - 'ARISTA #8'
   - 'ARISTA #9'
-  - 'ARISTA #10'
-  - 'ARISTA #11'
-  - 'ARISTA #12'
-  - 'ARISTA #13'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
