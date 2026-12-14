@@ -1,6 +1,6 @@
 // GITHUB - Port 9443
-// Updated: 2026-12-14 09:06:06
-// Count: 6
+// Updated: 2026-12-14 18:07:48
+// Count: 42
 
 {
   "log": {
@@ -40,28 +40,52 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "demsn.welnax.ir",
+      "server": "cdn405.whitenetwork.cloud",
       "server_port": 9443,
-      "uuid": "7a46821a-fbd6-36e8-6a92-31b25d114920",
+      "uuid": "34d43061-c814-4de8-a01b-7f59741090d4",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "demsn.welnax.ir",
+        "server_name": "passport.yandex.ru",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
+        "reality": {
+          "enabled": true,
+          "public_key": "Te3ZcFFTilb6_j4hdotSvXaRYBzGuNiRxuBh8n1NezU",
+          "short_id": "91d2d3db690f4b59"
+        }
       },
       "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
       "tag": "ARISTA #2",
+      "server": "cdn5865.whitenw.net",
+      "server_port": 9443,
+      "uuid": "3005546c-7126-45c5-8b35-5647847178e3",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "passport.yandex.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "FF-mo43uZArQd7CodD1as9_KmFz64duQasfvwA2MxDo",
+          "short_id": "a5a6ea28124062b5"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
       "server": "201.58.189.223",
       "server_port": 9443,
       "uuid": "28491261-b8df-4cb1-91eb-9844a66a9811",
@@ -84,26 +108,68 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "155.212.215.147",
+      "tag": "ARISTA #4",
+      "server": "45.144.52.212",
       "server_port": 9443,
-      "uuid": "e0a488d0-1757-4c7d-b475-c6e5981e01f9",
+      "uuid": "5c62c7dc-211c-4823-8ff5-366a7ca83c55",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "wf9.sondore.com",
+        "server_name": "fi.jugploer.icu",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "edge"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
-          "public_key": "6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY",
-          "short_id": "911debda80e7b51b"
+          "public_key": "dRhtnVomzND58uIYoF3vBC_hDn6GyhBh_mEcxfwsKy4"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "/grpc"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #5",
+      "server": "185.86.145.183",
+      "server_port": 9443,
+      "uuid": "34d43061-c814-4de8-a01b-7f59741090d4",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "passport.yandex.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Te3ZcFFTilb6_j4hdotSvXaRYBzGuNiRxuBh8n1NezU",
+          "short_id": "91d2d3db690f4b59"
         }
       },
       "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #6",
+      "server": "nl42.x8lab.org",
+      "server_port": 9443,
+      "password": "rtnh-WQg1NoSn3w5Wgvat_w1bbVKXz7n",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "patch.8ipgames.net",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
     },
     {
       "type": "direct",
@@ -119,7 +185,10 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4",
+        "ARISTA #5",
+        "ARISTA #6"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-14 12:08:45
-# Count: 6
+# Updated: 2026-12-14 18:07:40
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -49,95 +49,20 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: 201.58.189.223
+  type: trojan
+  server: nl42.x8lab.org
   port: 9443
-  uuid: 28491261-b8df-4cb1-91eb-9844a66a9811
+  password: rtnh-WQg1NoSn3w5Wgvat_w1bbVKXz7n
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: po2.hys.braidx.tech
-  reality-opts:
-    public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
-    short-id: "408c85938839e89f"
-- name: 'ARISTA #2'
-  type: vless
-  server: 201.58.189.223
-  port: 9443
-  uuid: 28491261-b8df-4cb1-91eb-9844a66a9811
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: po2.hys.braidx.tech
-  reality-opts:
-    public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
-    short-id: "408c85938839e89f"
-- name: 'ARISTA #3'
-  type: vless
-  server: 201.58.189.223
-  port: 9443
-  uuid: 28491261-b8df-4cb1-91eb-9844a66a9811
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: po2.hys.braidx.tech
-  reality-opts:
-    public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
-    short-id: "408c85938839e89f"
-- name: 'ARISTA #4'
-  type: vless
-  server: 201.58.189.223
-  port: 9443
-  uuid: 28491261-b8df-4cb1-91eb-9844a66a9811
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: po2.hys.braidx.tech
-  reality-opts:
-    public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
-    short-id: "408c85938839e89f"
-- name: 'ARISTA #5'
-  type: vless
-  server: 201.58.189.223
-  port: 9443
-  uuid: 28491261-b8df-4cb1-91eb-9844a66a9811
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: po2.hys.braidx.tech
-  reality-opts:
-    public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
-    short-id: "408c85938839e89f"
-- name: 'ARISTA #6'
-  type: vless
-  server: 201.58.189.223
-  port: 9443
-  uuid: 28491261-b8df-4cb1-91eb-9844a66a9811
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: po2.hys.braidx.tech
-  reality-opts:
-    public-key: V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI
-    short-id: "408c85938839e89f"
+  tcp-fast-open: true
+  servername: patch.8ipgames.net
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -148,11 +73,6 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
-  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
