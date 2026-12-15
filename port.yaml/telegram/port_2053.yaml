@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-15 12:04:06
-# Count: 24
+# Updated: 2026-12-15 15:06:11
+# Count: 27
 
 mixed-port: 7890
 allow-lan: false
@@ -50,28 +50,18 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: ci.cloudof1.ir
+  server: 194.87.227.156
   port: 2053
-  uuid: c3ef4673-a71e-4da1-9506-267ea7c59e8d
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
   network: tcp
-  tls: false
+  tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: 194.87.227.156
 - name: 'ARISTA #2'
   type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #3'
-  type: vless
   server: ci.cloudof1.ir
   port: 2053
   uuid: c3ef4673-a71e-4da1-9506-267ea7c59e8d
@@ -79,34 +69,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #4'
-  type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #5'
-  type: vless
-  server: 54.37.136.194
-  port: 2053
-  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
-    short-id: "c11f8da39d01266b"
-- name: 'ARISTA #6'
+- name: 'ARISTA #3'
   type: vless
   server: 194.87.227.156
   port: 2053
@@ -118,15 +81,53 @@ proxies:
   flow: xtls-rprx-vision
   client-fingerprint: safari
   servername: 194.87.227.156
-- name: 'ARISTA #7'
+- name: 'ARISTA #4'
   type: vless
   server: ci.cloudof1.ir
   port: 2053
-  uuid: d49d7020-7adb-4c66-920b-8f852d5249de
+  uuid: c3ef4673-a71e-4da1-9506-267ea7c59e8d
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'ARISTA #5'
+  type: vless
+  server: 54.37.136.194
+  port: 2053
+  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
+    short-id: "c11f8da39d01266b"
+- name: 'ARISTA #6'
+  type: vless
+  server: gold.zweshop.ir
+  port: 2053
+  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: cf.dvsv.ir
+- name: 'ARISTA #7'
+  type: vless
+  server: 194.87.227.156
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: 194.87.227.156
 - name: 'ARISTA #8'
   type: vless
   server: ci.cloudof1.ir
@@ -138,41 +139,6 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #9'
   type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #10'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: c3ef4673-a71e-4da1-9506-267ea7c59e8d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #11'
-  type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #12'
-  type: vless
   server: 54.37.136.194
   port: 2053
   uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
@@ -180,12 +146,24 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
   servername: www.apple.com
   reality-opts:
     public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
     short-id: "c11f8da39d01266b"
-- name: 'ARISTA #13'
+- name: 'ARISTA #10'
+  type: vless
+  server: gold.zweshop.ir
+  port: 2053
+  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: cf.dvsv.ir
+- name: 'ARISTA #11'
   type: vless
   server: 194.87.227.156
   port: 2053
@@ -197,35 +175,66 @@ proxies:
   flow: xtls-rprx-vision
   client-fingerprint: safari
   servername: 194.87.227.156
-- name: 'ARISTA #14'
+- name: 'ARISTA #12'
   type: vless
   server: ci.cloudof1.ir
   port: 2053
-  uuid: d49d7020-7adb-4c66-920b-8f852d5249de
+  uuid: c3ef4673-a71e-4da1-9506-267ea7c59e8d
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #15'
+- name: 'ARISTA #13'
   type: vless
-  server: 48.102.246.75
+  server: 54.37.136.194
   port: 2053
-  uuid: 936edca9-5193-4ef3-88fd-556ed46099ff
-  network: xhttp
+  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: stream.flagman.click
-- name: 'ARISTA #16'
+  servername: www.apple.com
+  reality-opts:
+    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
+    short-id: "c11f8da39d01266b"
+- name: 'ARISTA #14'
   type: vless
-  server: ci.cloudof1.ir
+  server: gold.zweshop.ir
   port: 2053
-  uuid: 6a1706a3-8e0d-40cc-ace9-377428207b71
-  network: tcp
-  tls: false
+  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
+  network: grpc
+  tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: cf.dvsv.ir
+- name: 'ARISTA #15'
+  type: vless
+  server: 74.208.55.79
+  port: 2053
+  uuid: b52f332a-b1d6-4f65-bfd2-3c3568f68ca0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: uJFFIQoLQDAx8qUhwptf0Z1ZyO6qukNTo9b1asj1Wk0
+    short-id: "792f4a18f25a3fdb"
+- name: 'ARISTA #16'
+  type: vless
+  server: 194.87.227.156
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: 194.87.227.156
 - name: 'ARISTA #17'
   type: vless
   server: ci.cloudof1.ir
@@ -237,6 +246,19 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #18'
   type: vless
+  server: 54.37.136.194
+  port: 2053
+  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
+    short-id: "c11f8da39d01266b"
+- name: 'ARISTA #19'
+  type: vless
   server: gold.zweshop.ir
   port: 2053
   uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
@@ -248,7 +270,19 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: cf.dvsv.ir
-- name: 'ARISTA #19'
+- name: 'ARISTA #20'
+  type: vless
+  server: 194.87.227.156
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: 194.87.227.156
+- name: 'ARISTA #21'
   type: vless
   server: ci.cloudof1.ir
   port: 2053
@@ -257,20 +291,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #20'
-  type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #21'
+- name: 'ARISTA #22'
   type: vless
   server: 54.37.136.194
   port: 2053
@@ -279,20 +300,10 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
   servername: www.apple.com
   reality-opts:
     public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
     short-id: "c11f8da39d01266b"
-- name: 'ARISTA #22'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: c3ef4673-a71e-4da1-9506-267ea7c59e8d
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'ARISTA #23'
   type: vless
   server: gold.zweshop.ir
@@ -308,6 +319,27 @@ proxies:
   servername: cf.dvsv.ir
 - name: 'ARISTA #24'
   type: vless
+  server: 194.87.227.156
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: 194.87.227.156
+- name: 'ARISTA #25'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: c3ef4673-a71e-4da1-9506-267ea7c59e8d
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #26'
+  type: vless
   server: 54.37.136.194
   port: 2053
   uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
@@ -315,11 +347,23 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
   servername: www.apple.com
   reality-opts:
     public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
     short-id: "c11f8da39d01266b"
+- name: 'ARISTA #27'
+  type: vless
+  server: gold.zweshop.ir
+  port: 2053
+  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: cf.dvsv.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -353,6 +397,9 @@ proxy-groups:
   - 'ARISTA #22'
   - 'ARISTA #23'
   - 'ARISTA #24'
+  - 'ARISTA #25'
+  - 'ARISTA #26'
+  - 'ARISTA #27'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
