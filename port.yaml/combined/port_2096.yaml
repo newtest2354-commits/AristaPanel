@@ -1,6 +1,6 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-14 21:04:55
-# Count: 22
+# Updated: 2026-12-15 00:06:27
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -50,47 +50,34 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: re9c151c06c2b6380.valzema.ir
+  server: 191.217.215.228
   port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
   client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #2'
   type: vless
-  server: 191.217.215.228
+  server: 185.125.50.21
   port: 2096
   uuid: fbe22815-0718-4eae-816f-e91c67d15b54
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
 - name: 'ARISTA #3'
   type: vless
-  server: re9c151c06c2b6380.valzema.ir
-  port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
-- name: 'ARISTA #4'
-  type: vless
   server: 191.217.215.228
   port: 2096
   uuid: fbe22815-0718-4eae-816f-e91c67d15b54
@@ -104,6 +91,19 @@ proxies:
     path: /cdn/v3/live
     headers:
       Host: st3b6e5.rumedia-cdn.com
+- name: 'ARISTA #4'
+  type: vless
+  server: 185.125.50.21
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
 - name: 'T.ME: @aristapanel #5'
   type: vless
   server: 194.87.227.156
@@ -119,218 +119,7 @@ proxies:
     path: /cdn/v3/live
     headers:
       Host: st274df.rumedia-cdn.com
-- name: 'ARISTA #6'
-  type: vless
-  server: re9c151c06c2b6380.valzema.ir
-  port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
-- name: 'ARISTA #7'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #8'
-  type: vless
-  server: re9c151c06c2b6380.valzema.ir
-  port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
-- name: 'ARISTA #9'
-  type: vless
-  server: re9c151c06c2b6380.valzema.ir
-  port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
-- name: 'ARISTA #10'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'T.ME: @aristapanel #11'
-  type: vless
-  server: 194.87.227.156
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: safari
-  servername: st274df.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st274df.rumedia-cdn.com
-- name: 'ARISTA #12'
-  type: vless
-  server: re9c151c06c2b6380.valzema.ir
-  port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
-- name: 'ARISTA #13'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #14'
-  type: vless
-  server: re9c151c06c2b6380.valzema.ir
-  port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
-- name: 'ARISTA #15'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #16'
-  type: vless
-  server: re9c151c06c2b6380.valzema.ir
-  port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
-- name: 'ARISTA #17'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'ARISTA #18'
-  type: vless
-  server: re9c151c06c2b6380.valzema.ir
-  port: 2096
-  uuid: 1ea1fcda-5fef-43fc-9b93-3cf4a3f9ec79
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r9b98f8977dfbeb5.valzema.ir
-- name: 'ARISTA #19'
-  type: vless
-  server: 191.217.215.228
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: st3b6e5.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st3b6e5.rumedia-cdn.com
-- name: 'T.ME: @aristapanel #20'
-  type: vless
-  server: 194.87.227.156
-  port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: safari
-  servername: st274df.rumedia-cdn.com
-  ws-opts:
-    path: /cdn/v3/live
-    headers:
-      Host: st274df.rumedia-cdn.com
-- name: 'T.ME: @aristapanel #21'
+- name: 'T.ME: @aristapanel #6'
   type: vless
   server: 8.39.125.92
   port: 2096
@@ -345,7 +134,7 @@ proxies:
     path: /7f0776a02fac
     headers:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: 'T.ME: @aristapanel #22'
+- name: 'T.ME: @aristapanel #7'
   type: vless
   server: 172.67.143.56
   port: 2096
@@ -362,6 +151,107 @@ proxies:
     path: /eyJqdW5rIjoiTGFDWG90NVpxV1B1d3B0IiwicHJvdG9jb2wiOiJ2bCIsIm1vZGUiOiJwcmVmaXgiLCJwYW5lbElQcyI6WyJbMjYwMjpmYzU5OmIwOjY0OjpdIiwiWzI2MDI6ZmM1OToxMTo2NDo6XSJdfQ==?ed=2560
     headers:
       Host: telegram.freepersianland1.workers.dev
+- name: 'ARISTA #8'
+  type: vless
+  server: 191.217.215.228
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
+- name: 'ARISTA #9'
+  type: vless
+  server: 185.125.50.21
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+- name: 'T.ME: @aristapanel #10'
+  type: vless
+  server: 194.87.227.156
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: safari
+  servername: st274df.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+    headers:
+      Host: st274df.rumedia-cdn.com
+- name: 'ARISTA #11'
+  type: vless
+  server: 191.217.215.228
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
+- name: 'ARISTA #12'
+  type: vless
+  server: 185.125.50.21
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+- name: 'T.ME: @aristapanel #13'
+  type: vless
+  server: 194.87.227.156
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: safari
+  servername: st274df.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+    headers:
+      Host: st274df.rumedia-cdn.com
+- name: 'ARISTA #14'
+  type: vless
+  server: 191.217.215.228
+  port: 2096
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: st3b6e5.rumedia-cdn.com
+  ws-opts:
+    path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -376,23 +266,15 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'T.ME: @aristapanel #5'
-  - 'ARISTA #6'
-  - 'ARISTA #7'
+  - 'T.ME: @aristapanel #6'
+  - 'T.ME: @aristapanel #7'
   - 'ARISTA #8'
   - 'ARISTA #9'
-  - 'ARISTA #10'
-  - 'T.ME: @aristapanel #11'
+  - 'T.ME: @aristapanel #10'
+  - 'ARISTA #11'
   - 'ARISTA #12'
-  - 'ARISTA #13'
+  - 'T.ME: @aristapanel #13'
   - 'ARISTA #14'
-  - 'ARISTA #15'
-  - 'ARISTA #16'
-  - 'ARISTA #17'
-  - 'ARISTA #18'
-  - 'ARISTA #19'
-  - 'T.ME: @aristapanel #20'
-  - 'T.ME: @aristapanel #21'
-  - 'T.ME: @aristapanel #22'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
