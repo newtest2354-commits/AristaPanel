@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-15 03:05:27
-# Count: 11
+# Updated: 2026-12-15 06:04:03
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -170,16 +170,16 @@ proxies:
     short-id: "a5a6ea28124062b5"
 - name: 'ARISTA #9'
   type: trojan
-  server: nl42.x8lab.org
+  server: 48.102.167.137
   port: 9443
-  password: rtnh-WQg1NoSn3w5Wgvat_w1bbVKXz7n
+  password: W-K0xvBhM6y3S2M-T7nP8ZoJE-DJjTf2
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
   servername: patch.8ipgames.net
-  client-fingerprint: chrome
+  client-fingerprint: safari
   alpn:
   - h2
   - http/1.1
@@ -199,6 +199,51 @@ proxies:
   - h2
   - http/1.1
 - name: 'ARISTA #11'
+  type: trojan
+  server: 48.102.167.137
+  port: 9443
+  password: W-K0xvBhM6y3S2M-T7nP8ZoJE-DJjTf2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: patch.8ipgames.net
+  client-fingerprint: safari
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #12'
+  type: trojan
+  server: nl42.x8lab.org
+  port: 9443
+  password: rtnh-WQg1NoSn3w5Wgvat_w1bbVKXz7n
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: patch.8ipgames.net
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #13'
+  type: trojan
+  server: 48.102.167.137
+  port: 9443
+  password: W-K0xvBhM6y3S2M-T7nP8ZoJE-DJjTf2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: patch.8ipgames.net
+  client-fingerprint: safari
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #14'
   type: trojan
   server: nl42.x8lab.org
   port: 9443
@@ -233,6 +278,9 @@ proxy-groups:
   - 'ARISTA #9'
   - 'ARISTA #10'
   - 'ARISTA #11'
+  - 'ARISTA #12'
+  - 'ARISTA #13'
+  - 'ARISTA #14'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
