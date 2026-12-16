@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-15 15:06:11
-# Count: 4
+# Updated: 2026-12-16 12:07:07
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -49,61 +49,21 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: gr2.masterkavro.ir
+  type: ss
+  server: 172.104.159.28
   port: 8880
-  uuid: 642be333-65ff-4c39-9ce8-73aea7e2e1a2
-  network: xhttp
-  tls: true
+  cipher: xchacha20-ietf-poly1305
+  password: boj52l1lkjwgvr0vsjsi0wydsiwjoip
   udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: gpuopen.com
-  reality-opts:
-    public-key: hU6Q0v6Q0mv87OM8cgVYjCA6pXKE1mtbEh3gZRicOkY
-    short-id: "6747"
+  tcp-fast-open: true
 - name: 'ARISTA #2'
-  type: vless
-  server: gr2.masterkavro.ir
+  type: ss
+  server: 172.104.159.28
   port: 8880
-  uuid: 642be333-65ff-4c39-9ce8-73aea7e2e1a2
-  network: xhttp
-  tls: true
+  cipher: xchacha20-ietf-poly1305
+  password: boj52l1lkjwgvr0vsjsi0wydsiwjoip
   udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: gpuopen.com
-  reality-opts:
-    public-key: hU6Q0v6Q0mv87OM8cgVYjCA6pXKE1mtbEh3gZRicOkY
-    short-id: "6747"
-- name: 'ARISTA #3'
-  type: vless
-  server: gr2.masterkavro.ir
-  port: 8880
-  uuid: 642be333-65ff-4c39-9ce8-73aea7e2e1a2
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: gpuopen.com
-  reality-opts:
-    public-key: hU6Q0v6Q0mv87OM8cgVYjCA6pXKE1mtbEh3gZRicOkY
-    short-id: "6747"
-- name: 'ARISTA #4'
-  type: vless
-  server: gr2.masterkavro.ir
-  port: 8880
-  uuid: 642be333-65ff-4c39-9ce8-73aea7e2e1a2
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: gpuopen.com
-  reality-opts:
-    public-key: hU6Q0v6Q0mv87OM8cgVYjCA6pXKE1mtbEh3gZRicOkY
-    short-id: "6747"
+  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -115,8 +75,6 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
