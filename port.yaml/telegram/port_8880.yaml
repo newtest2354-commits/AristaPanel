@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-16 12:07:07
-# Count: 2
+# Updated: 2026-12-16 21:05:43
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -49,21 +49,18 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: ss
-  server: 172.104.159.28
+  type: vless
+  server: www.speedtest.net
   port: 8880
-  cipher: xchacha20-ietf-poly1305
-  password: boj52l1lkjwgvr0vsjsi0wydsiwjoip
+  uuid: 8fd69e14-20a5-4c4a-ac13-7703675ee4d1
+  network: ws
+  tls: false
   udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #2'
-  type: ss
-  server: 172.104.159.28
-  port: 8880
-  cipher: xchacha20-ietf-poly1305
-  password: boj52l1lkjwgvr0vsjsi0wydsiwjoip
-  udp: true
-  tcp-fast-open: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /-LiV2ry@LIGHTNING6-TEL--@LIGHTNING6-TEL--@LIGHTNING6-TEL--@LIGHTNING6-JOIN-@LIGHTNING6-TEL--@LIGHTNING6-JOIN-@LIGHTNING6-TEL-@LIGHTNING6-TEL--@LIGHTNING6-JOIN-@LIGHTNING6-TEL--@LIGHTNING6?ed=8880
+    headers:
+      Host: www.speedtest.net.B.lightning-6.LiVE.
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -74,7 +71,6 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
