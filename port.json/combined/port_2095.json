@@ -1,6 +1,6 @@
 // COMBINED - Port 2095
-// Updated: 2026-12-14 09:06:05
-// Count: 1
+// Updated: 2026-12-16 09:06:56
+// Count: 11
 
 {
   "log": {
@@ -38,12 +38,34 @@
   ],
   "outbounds": [
     {
-      "type": "vmess",
+      "type": "vless",
       "tag": "ARISTA #1",
-      "server": "188.114.96.19",
+      "server": "er.netbazshop.ir",
       "server_port": 2095,
-      "uuid": "2c3cee3a-67b5-43ec-848d-c5ce0a7e3352",
-      "security": "auto",
+      "uuid": "037e2d08-6c9f-47ca-8630-74dc1a5c0b5f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "play.google.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "eGg_7SC2NC0GR37wg9fpuZWCrQ127c3T2RkrpuBgbwc",
+          "short_id": "2211466c12000ee4"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "ARISTA #2",
+      "server": "octpus.qavmuk.ir",
+      "server_port": 2095,
+      "method": "chacha20-ietf-poly1305",
+      "password": "Qmcqmnz5GnEFKOnya7531HVpOfUS85ut",
       "domain_resolver": "google"
     },
     {
@@ -58,7 +80,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
