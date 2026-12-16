@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-16 00:07:42
-# Count: 46
+# Updated: 2026-12-16 03:08:30
+# Count: 44
 
 mixed-port: 7890
 allow-lan: false
@@ -50,9 +50,9 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
-  server: 38.107.234.57
+  server: 172.111.146.64
   port: 80
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
   alterId: 0
   cipher: auto
   network: ws
@@ -60,11 +60,11 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 38.107.234.57
+  servername: 172.111.146.64
   ws-opts:
     path: /vmess/
     headers:
-      Host: 38.107.234.57
+      Host: zoom.us
 - name: 'ARISTA #2'
   type: vmess
   server: 172.111.146.64
@@ -80,24 +80,9 @@ proxies:
   servername: 172.111.146.64
   ws-opts:
     path: /vmess/
-- name: 'ARISTA #3'
-  type: vmess
-  server: 172.111.146.64
-  port: 80
-  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.146.64
-  ws-opts:
-    path: /vmess/
     headers:
       Host: zoom.us
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: vmess
   server: 38.107.234.57
   port: 80
@@ -114,56 +99,35 @@ proxies:
     path: /vmess/
     headers:
       Host: 38.107.234.57
+- name: 'ARISTA #4'
+  type: vmess
+  server: 172.111.146.64
+  port: 80
+  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.111.146.64
+  ws-opts:
+    path: /vmess/
 - name: 'ARISTA #5'
-  type: vmess
-  server: 172.111.146.64
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
   port: 80
-  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
-  alterId: 0
-  cipher: auto
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.146.64
   ws-opts:
-    path: /vmess/
+    path: /vless/
+    headers:
+      Host: SC-TheNetherlands1.09vpn.com
 - name: 'ARISTA #6'
-  type: vmess
-  server: 172.111.146.64
-  port: 80
-  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.146.64
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: zoom.us
-- name: 'ARISTA #7'
-  type: vmess
-  server: saas.sin.fan
-  port: 80
-  uuid: 08d8a02f-115b-484b-8055-14983e4add13
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: saas.sin.fan
-  ws-opts:
-    path: 08d8a02f-115b-484b-8055-14983e4add13-vm
-    headers:
-      Host: cf5.634193.xyz
-- name: 'ARISTA #8'
   type: vless
   server: ov-germany1.09vpn.com
   port: 80
@@ -176,28 +140,49 @@ proxies:
     path: /vless/
     headers:
       Host: ov-germany1.09vpn.com
-- name: 'ARISTA #9'
+- name: 'ARISTA #7'
   type: vless
-  server: sc-thenetherlands2.09vpn.com
+  server: ov-germany1.09vpn.com
   port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws🇳🇱@FreakConfig
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #8'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: SC-TheNetherlands1.09vpn.com
+- name: 'ARISTA #9'
+  type: vless
+  server: ov-germany1.09vpn.com
+  port: 80
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
 - name: 'ARISTA #10'
   type: vless
   server: ov-germany1.09vpn.com
   port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: ws🇩🇪@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #11'
-  type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
   uuid: 18535741-e8b3-4b43-9348-785b55936751
   network: ws
   tls: false
@@ -207,6 +192,15 @@ proxies:
     path: /vless/
     headers:
       Host: ov-germany1.09vpn.com
+- name: 'ARISTA #11'
+  type: vless
+  server: koe.montago-shop.ir
+  port: 80
+  uuid: 802dcc27-564f-427e-834c-991bbd160b0c
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #12'
   type: vless
   server: sc-thenetherlands2.09vpn.com
@@ -227,19 +221,6 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #14'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: SC-TheNetherlands1.09vpn.com
-- name: 'ARISTA #15'
-  type: vless
   server: ov-france1.09vpn.com
   port: 80
   uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
@@ -251,7 +232,40 @@ proxies:
     path: /vless/
     headers:
       Host: ov-france1.09vpn.com
+- name: 'ARISTA #15'
+  type: vless
+  server: tre.cryo-networks.com
+  port: 80
+  uuid: 0e1901cc-77b0-4415-b17f-bb2cc45a9a4b
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #16'
+  type: vless
+  server: sc-thenetherlands2.09vpn.com
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #17'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: SC-TheNetherlands1.09vpn.com
+- name: 'ARISTA #18'
   type: vless
   server: ov-germany1.09vpn.com
   port: 80
@@ -264,28 +278,6 @@ proxies:
     path: /vless/
     headers:
       Host: ov-germany1.09vpn.com
-- name: 'ARISTA #17'
-  type: vless
-  server: tre.cryo-networks.com
-  port: 80
-  uuid: 0e1901cc-77b0-4415-b17f-bb2cc45a9a4b
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #18'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #19'
   type: vless
   server: ov-germany1.09vpn.com
@@ -301,24 +293,6 @@ proxies:
       Host: ov-germany1.09vpn.com
 - name: 'ARISTA #20'
   type: vless
-  server: sc-thenetherlands2.09vpn.com
-  port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws🇳🇱@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #21'
-  type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: ws🇩🇪@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #22'
-  type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
   uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
@@ -330,7 +304,7 @@ proxies:
     path: /vless/
     headers:
       Host: SC-TheNetherlands1.09vpn.com
-- name: 'ARISTA #23'
+- name: 'ARISTA #21'
   type: vless
   server: ov-germany1.09vpn.com
   port: 80
@@ -343,6 +317,28 @@ proxies:
     path: /vless/
     headers:
       Host: ov-germany1.09vpn.com
+- name: 'ARISTA #22'
+  type: vless
+  server: ov-germany1.09vpn.com
+  port: 80
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #23'
+  type: vless
+  server: koe.montago-shop.ir
+  port: 80
+  uuid: 802dcc27-564f-427e-834c-991bbd160b0c
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #24'
   type: vless
   server: sc-thenetherlands2.09vpn.com
@@ -363,19 +359,6 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #26'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: SC-TheNetherlands1.09vpn.com
-- name: 'ARISTA #27'
-  type: vless
   server: ov-france1.09vpn.com
   port: 80
   uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
@@ -387,20 +370,7 @@ proxies:
     path: /vless/
     headers:
       Host: ov-france1.09vpn.com
-- name: 'ARISTA #28'
-  type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: ov-germany1.09vpn.com
-- name: 'ARISTA #29'
+- name: 'ARISTA #27'
   type: vless
   server: tre.cryo-networks.com
   port: 80
@@ -409,6 +379,30 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'ARISTA #28'
+  type: vless
+  server: sc-thenetherlands2.09vpn.com
+  port: 80
+  uuid: e73df646-1f62-41bf-8c50-653497d603d0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #29'
+  type: vless
+  server: aisplay.ais.co.th
+  port: 80
+  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /put
+    headers:
+      Host: ds6fb3q8fg3nh.cloudfront.net
 - name: 'ARISTA #30'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -421,8 +415,34 @@ proxies:
   ws-opts:
     path: /vless/
     headers:
-      Host: sc-thenetherlands1.09vpn.com
+      Host: SC-TheNetherlands1.09vpn.com
 - name: 'ARISTA #31'
+  type: vless
+  server: ov-germany1.09vpn.com
+  port: 80
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #32'
+  type: vless
+  server: ov-germany1.09vpn.com
+  port: 80
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #33'
   type: vless
   server: koe.montago-shop.ir
   port: 80
@@ -431,22 +451,11 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #32'
+- name: 'ARISTA #34'
   type: vless
-  server: sc-thenetherlands2.09vpn.com
+  server: sc-thenetherlands1.09vpn.com
   port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #33'
-  type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
   network: ws
   tls: false
   udp: true
@@ -454,30 +463,12 @@ proxies:
   ws-opts:
     path: /vless/
     headers:
-      Host: ov-germany1.09vpn.com
-- name: 'ARISTA #34'
-  type: vless
-  server: sc-thenetherlands2.09vpn.com
-  port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws🇳🇱@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
+      Host: SC-TheNetherlands1.09vpn.com
 - name: 'ARISTA #35'
   type: vless
   server: ov-germany1.09vpn.com
   port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: ws🇩🇪@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #36'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
   network: ws
   tls: false
   udp: true
@@ -485,8 +476,8 @@ proxies:
   ws-opts:
     path: /vless/
     headers:
-      Host: SC-TheNetherlands1.09vpn.com
-- name: 'ARISTA #37'
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #36'
   type: vless
   server: ov-germany1.09vpn.com
   port: 80
@@ -499,29 +490,33 @@ proxies:
     path: /vless/
     headers:
       Host: ov-germany1.09vpn.com
-- name: 'ARISTA #38'
+- name: 'ARISTA #37'
   type: vless
-  server: sc-thenetherlands2.09vpn.com
+  server: koe.montago-shop.ir
   port: 80
-  uuid: e73df646-1f62-41bf-8c50-653497d603d0
-  network: ws🇳🇱@FreakConfig
+  uuid: 802dcc27-564f-427e-834c-991bbd160b0c
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'ARISTA #38'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: SC-TheNetherlands1.09vpn.com
 - name: 'ARISTA #39'
   type: vless
   server: ov-germany1.09vpn.com
   port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: ws🇩🇪@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #40'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
   network: ws
   tls: false
   udp: true
@@ -529,8 +524,8 @@ proxies:
   ws-opts:
     path: /vless/
     headers:
-      Host: SC-TheNetherlands1.09vpn.com
-- name: 'ARISTA #41'
+      Host: ov-germany1.09vpn.com
+- name: 'ARISTA #40'
   type: vless
   server: ov-germany1.09vpn.com
   port: 80
@@ -543,6 +538,15 @@ proxies:
     path: /vless/
     headers:
       Host: ov-germany1.09vpn.com
+- name: 'ARISTA #41'
+  type: vless
+  server: koe.montago-shop.ir
+  port: 80
+  uuid: 802dcc27-564f-427e-834c-991bbd160b0c
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #42'
   type: vless
   server: sc-thenetherlands2.09vpn.com
@@ -563,19 +567,6 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #44'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: SC-TheNetherlands1.09vpn.com
-- name: 'ARISTA #45'
-  type: vless
   server: ov-france1.09vpn.com
   port: 80
   uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
@@ -587,19 +578,6 @@ proxies:
     path: /vless/
     headers:
       Host: ov-france1.09vpn.com
-- name: 'ARISTA #46'
-  type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: ov-germany1.09vpn.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -653,8 +631,6 @@ proxy-groups:
   - 'ARISTA #42'
   - 'ARISTA #43'
   - 'ARISTA #44'
-  - 'ARISTA #45'
-  - 'ARISTA #46'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
