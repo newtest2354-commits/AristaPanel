@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-17 18:05:09
-# Count: 95
+# Updated: 2026-12-17 21:04:34
+# Count: 67
 
 mixed-port: 7890
 allow-lan: false
@@ -68,6 +68,10 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #3'
@@ -90,6 +94,10 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #5'
@@ -119,10 +127,11 @@ proxies:
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #8'
   type: vless
@@ -140,10 +149,15 @@ proxies:
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #10'
   type: vless
@@ -158,6 +172,38 @@ proxies:
   servername: sos.zompen.ir
 - name: 'ARISTA #11'
   type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #12'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #13'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: sos.zompen.ir
+- name: 'ARISTA #14'
+  type: vless
   server: game.celvixo.ir
   port: 2087
   uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
@@ -169,48 +215,17 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'ARISTA #12'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
-- name: 'ARISTA #13'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🇩🇪@FreakConfig
-- name: 'ARISTA #14'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
 - name: 'ARISTA #15'
   type: vless
-  server: game.celvixo.ir
+  server: sos.zompen.ir
   port: 2087
-  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
-  network: ws🇹🇷@FreakConfig
-  tls: false
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
 - name: 'ARISTA #16'
   type: vless
   server: sos.zompen.ir
@@ -227,23 +242,26 @@ proxies:
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'ARISTA #18'
+- name: 'T.ME: @aristapanel #18'
   type: vless
-  server: sos.zompen.ir
+  server: 45.86.75.64
   port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
+  uuid: 556a6a6c-ed43-447d-a531-f5101be31c64
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: nomad.guidedtours.online
+  reality-opts:
+    public-key: d31Xe5O3CJuzeaUf7eYZDXOrbkSmATySmbzNPIQ0PCg
+    short-id: "ee4fb796bc423967"
 - name: 'ARISTA #19'
   type: vless
   server: sos.zompen.ir
@@ -260,10 +278,15 @@ proxies:
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #21'
   type: vless
@@ -303,10 +326,11 @@ proxies:
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #25'
   type: vless
@@ -317,6 +341,10 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #26'
@@ -324,10 +352,11 @@ proxies:
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #27'
   type: vless
@@ -342,6 +371,27 @@ proxies:
   servername: sos.zompen.ir
 - name: 'ARISTA #28'
   type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #29'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: sos.zompen.ir
+- name: 'ARISTA #30'
+  type: vless
   server: game.celvixo.ir
   port: 2087
   uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
@@ -353,28 +403,6 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'ARISTA #29'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
-- name: 'ARISTA #30'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🇩🇪@FreakConfig
 - name: 'ARISTA #31'
   type: vless
   server: sos.zompen.ir
@@ -385,16 +413,22 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
+  servername: sos.zompen.ir
 - name: 'ARISTA #32'
   type: vless
-  server: game.celvixo.ir
+  server: sos.zompen.ir
   port: 2087
-  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
-  network: ws🇹🇷@FreakConfig
-  tls: false
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
 - name: 'ARISTA #33'
   type: vless
   server: sos.zompen.ir
@@ -406,7 +440,84 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'T.ME: @aristapanel #34'
+- name: 'ARISTA #34'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #35'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #36'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: sos.zompen.ir
+- name: 'ARISTA #37'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #38'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #39'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #40'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: sos.zompen.ir
+- name: 'T.ME: @aristapanel #41'
   type: vless
   server: 45.86.75.64
   port: 2087
@@ -421,7 +532,7 @@ proxies:
   reality-opts:
     public-key: d31Xe5O3CJuzeaUf7eYZDXOrbkSmATySmbzNPIQ0PCg
     short-id: "ee4fb796bc423967"
-- name: 'T.ME: @aristapanel #35'
+- name: 'T.ME: @aristapanel #42'
   type: vless
   server: 213.199.57.127
   port: 2087
@@ -435,36 +546,7 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
-- name: 'T.ME: @aristapanel #36'
-  type: vless
-  server: 185.113.10.108
-  port: 2087
-  uuid: 6b281c93-f0c1-434e-982e-933b5702211a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: akzzo8c16aJejH_ucZdUD-9VLMX9iVDv_eulX245qwo
-    short-id: "b622ece2"
-- name: 'T.ME: @aristapanel #37'
-  type: vless
-  server: a2.celvixo.ir
-  port: 2087
-  uuid: e96510be-5a66-4f4f-6890-b29b6e136770
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a2.celvixo.ir
-- name: 'T.ME: @aristapanel #38'
+- name: 'T.ME: @aristapanel #43'
   type: vless
   server: 104.19.214.98
   port: 2087
@@ -479,7 +561,7 @@ proxies:
     path: /?TELEGRAM-MARAMBASHI_MARAMBASHI?ed=512
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #39'
+- name: 'T.ME: @aristapanel #44'
   type: vless
   server: 172.64.52.230
   port: 2087
@@ -494,7 +576,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #40'
+- name: 'T.ME: @aristapanel #45'
   type: vless
   server: 8.6.112.6
   port: 2087
@@ -509,7 +591,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #41'
+- name: 'T.ME: @aristapanel #46'
   type: vless
   server: cf.9999669.xyz
   port: 2087
@@ -524,7 +606,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #42'
+- name: 'T.ME: @aristapanel #47'
   type: vless
   server: www.shopify.com
   port: 2087
@@ -539,7 +621,7 @@ proxies:
     path: /
     headers:
       Host: fx3h2kf8xn.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #43'
+- name: 'T.ME: @aristapanel #48'
   type: vless
   server: mfa.gov.ua
   port: 2087
@@ -554,69 +636,16 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'ARISTA #44'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #45'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #46'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #47'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: sos.zompen.ir
-- name: 'ARISTA #48'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
 - name: 'ARISTA #49'
   type: vless
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #50'
   type: vless
@@ -627,21 +656,23 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
   servername: sos.zompen.ir
 - name: 'ARISTA #51'
   type: vless
-  server: game.celvixo.ir
+  server: sos.zompen.ir
   port: 2087
-  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
-  network: ws
-  tls: false
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
 - name: 'ARISTA #52'
   type: vless
   server: sos.zompen.ir
@@ -652,7 +683,7 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
+  servername: sos.zompen.ir
 - name: 'ARISTA #53'
   type: vless
   server: sos.zompen.ir
@@ -663,28 +694,18 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: sos.zompen.ir🇩🇪@FreakConfig
+  servername: sos.zompen.ir
 - name: 'ARISTA #54'
   type: vless
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
+  servername: sos.zompen.ir
 - name: 'ARISTA #55'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
-  network: ws🇹🇷@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #56'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -695,21 +716,32 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'T.ME: @aristapanel #57'
+- name: 'ARISTA #56'
   type: vless
-  server: 45.86.75.64
+  server: sos.zompen.ir
   port: 2087
-  uuid: 556a6a6c-ed43-447d-a531-f5101be31c64
-  network: tcp
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: qq
-  servername: nomad.guidedtours.online
-  reality-opts:
-    public-key: d31Xe5O3CJuzeaUf7eYZDXOrbkSmATySmbzNPIQ0PCg
-    short-id: "ee4fb796bc423967"
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'ARISTA #57'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
 - name: 'ARISTA #58'
   type: vless
   server: sos.zompen.ir
@@ -737,22 +769,24 @@ proxies:
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #61'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   servername: sos.zompen.ir
+- name: 'ARISTA #61'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
 - name: 'ARISTA #62'
   type: vless
   server: sos.zompen.ir
@@ -780,132 +814,12 @@ proxies:
   server: sos.zompen.ir
   port: 2087
   uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #65'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #66'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   servername: sos.zompen.ir
-- name: 'ARISTA #67'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #68'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: sos.zompen.ir
-- name: 'ARISTA #69'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #70'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #71'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
-- name: 'ARISTA #72'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🇩🇪@FreakConfig
-- name: 'ARISTA #73'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
-- name: 'ARISTA #74'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
-  network: ws🇹🇷@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #75'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'T.ME: @aristapanel #76'
+- name: 'T.ME: @aristapanel #65'
   type: vless
   server: 45.86.75.64
   port: 2087
@@ -920,7 +834,7 @@ proxies:
   reality-opts:
     public-key: d31Xe5O3CJuzeaUf7eYZDXOrbkSmATySmbzNPIQ0PCg
     short-id: "ee4fb796bc423967"
-- name: 'ARISTA #77'
+- name: 'ARISTA #66'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -931,194 +845,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'ARISTA #78'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #79'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #80'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: sos.zompen.ir
-- name: 'ARISTA #81'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #82'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: sos.zompen.ir
-- name: 'ARISTA #83'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #84'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #85'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #86'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #87'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #88'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: sos.zompen.ir
-- name: 'ARISTA #89'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #90'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: sos.zompen.ir
-- name: 'ARISTA #91'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #92'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 19d8fa1d-4821-46d1-0653-7adf04c85ab5
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #93'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🏴‍☠️@FreakConfig
-- name: 'ARISTA #94'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sos.zompen.ir🇩🇪@FreakConfig
-- name: 'T.ME: @aristapanel #95'
+- name: 'T.ME: @aristapanel #67'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -1162,7 +889,7 @@ proxy-groups:
   - 'ARISTA #15'
   - 'ARISTA #16'
   - 'ARISTA #17'
-  - 'ARISTA #18'
+  - 'T.ME: @aristapanel #18'
   - 'ARISTA #19'
   - 'ARISTA #20'
   - 'ARISTA #21'
@@ -1178,21 +905,21 @@ proxy-groups:
   - 'ARISTA #31'
   - 'ARISTA #32'
   - 'ARISTA #33'
-  - 'T.ME: @aristapanel #34'
-  - 'T.ME: @aristapanel #35'
-  - 'T.ME: @aristapanel #36'
-  - 'T.ME: @aristapanel #37'
-  - 'T.ME: @aristapanel #38'
-  - 'T.ME: @aristapanel #39'
-  - 'T.ME: @aristapanel #40'
+  - 'ARISTA #34'
+  - 'ARISTA #35'
+  - 'ARISTA #36'
+  - 'ARISTA #37'
+  - 'ARISTA #38'
+  - 'ARISTA #39'
+  - 'ARISTA #40'
   - 'T.ME: @aristapanel #41'
   - 'T.ME: @aristapanel #42'
   - 'T.ME: @aristapanel #43'
-  - 'ARISTA #44'
-  - 'ARISTA #45'
-  - 'ARISTA #46'
-  - 'ARISTA #47'
-  - 'ARISTA #48'
+  - 'T.ME: @aristapanel #44'
+  - 'T.ME: @aristapanel #45'
+  - 'T.ME: @aristapanel #46'
+  - 'T.ME: @aristapanel #47'
+  - 'T.ME: @aristapanel #48'
   - 'ARISTA #49'
   - 'ARISTA #50'
   - 'ARISTA #51'
@@ -1201,7 +928,7 @@ proxy-groups:
   - 'ARISTA #54'
   - 'ARISTA #55'
   - 'ARISTA #56'
-  - 'T.ME: @aristapanel #57'
+  - 'ARISTA #57'
   - 'ARISTA #58'
   - 'ARISTA #59'
   - 'ARISTA #60'
@@ -1209,37 +936,9 @@ proxy-groups:
   - 'ARISTA #62'
   - 'ARISTA #63'
   - 'ARISTA #64'
-  - 'ARISTA #65'
+  - 'T.ME: @aristapanel #65'
   - 'ARISTA #66'
-  - 'ARISTA #67'
-  - 'ARISTA #68'
-  - 'ARISTA #69'
-  - 'ARISTA #70'
-  - 'ARISTA #71'
-  - 'ARISTA #72'
-  - 'ARISTA #73'
-  - 'ARISTA #74'
-  - 'ARISTA #75'
-  - 'T.ME: @aristapanel #76'
-  - 'ARISTA #77'
-  - 'ARISTA #78'
-  - 'ARISTA #79'
-  - 'ARISTA #80'
-  - 'ARISTA #81'
-  - 'ARISTA #82'
-  - 'ARISTA #83'
-  - 'ARISTA #84'
-  - 'ARISTA #85'
-  - 'ARISTA #86'
-  - 'ARISTA #87'
-  - 'ARISTA #88'
-  - 'ARISTA #89'
-  - 'ARISTA #90'
-  - 'ARISTA #91'
-  - 'ARISTA #92'
-  - 'ARISTA #93'
-  - 'ARISTA #94'
-  - 'T.ME: @aristapanel #95'
+  - 'T.ME: @aristapanel #67'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
