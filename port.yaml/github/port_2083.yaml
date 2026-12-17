@@ -1,6 +1,6 @@
 # GITHUB - Port 2083
-# Updated: 2026-12-17 09:04:37
-# Count: 43
+# Updated: 2026-12-17 12:07:06
+# Count: 44
 
 mixed-port: 7890
 allow-lan: false
@@ -199,19 +199,21 @@ proxies:
     path: /vless-ws
 - name: 'T.ME: @aristapanel #12'
   type: vless
-  server: tajomk.co.uk
+  server: download.yasinyones.ir
   port: 2083
-  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
-  network: tcp
+  uuid: 933812be-308b-4d73-8628-bc0d1da59417
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: tajomk.co.uk
-  reality-opts:
-    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
-    short-id: "8f1672adae6b9a11"
+  servername: download.yasinyones.ir
+  ws-opts:
+    path: /my-panel
+    headers:
+      Host: download.yasinyones.ir
 - name: 'T.ME: @aristapanel #13'
   type: vless
   server: 45.131.4.255
@@ -606,6 +608,23 @@ proxies:
     path: /vless-ws
 - name: 'T.ME: @aristapanel #40'
   type: vless
+  server: download.yasinyones.ir
+  port: 2083
+  uuid: 933812be-308b-4d73-8628-bc0d1da59417
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: download.yasinyones.ir
+  ws-opts:
+    path: /my-panel
+    headers:
+      Host: download.yasinyones.ir
+- name: 'T.ME: @aristapanel #41'
+  type: vless
   server: 46.243.232.100
   port: 2083
   uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
@@ -615,7 +634,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: warmgull.com
-- name: 'T.ME: @aristapanel #41'
+- name: 'T.ME: @aristapanel #42'
   type: vless
   server: 140.225.209.132
   port: 2083
@@ -633,7 +652,7 @@ proxies:
     path: /vless-ws
     headers:
       Host: speedtestmark.com
-- name: 'T.ME: @aristapanel #42'
+- name: 'T.ME: @aristapanel #43'
   type: vless
   server: 46.243.232.100
   port: 2083
@@ -644,7 +663,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: warmgull.com
-- name: 'T.ME: @aristapanel #43'
+- name: 'T.ME: @aristapanel #44'
   type: vless
   server: 140.225.209.132
   port: 2083
@@ -714,6 +733,7 @@ proxy-groups:
   - 'T.ME: @aristapanel #41'
   - 'T.ME: @aristapanel #42'
   - 'T.ME: @aristapanel #43'
+  - 'T.ME: @aristapanel #44'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
