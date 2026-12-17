@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-17 03:07:26
-# Count: 162
+# Updated: 2026-12-17 06:07:01
+# Count: 157
 
 mixed-port: 7890
 allow-lan: false
@@ -48,40 +48,31 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'T.ME: @aristapanel #1'
-  type: vmess
-  server: node-uk.connectsuite.org
+- name: 'ARISTA #1'
+  type: vless
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 72f2cbe4-2874-45b7-b6aa-b93077c10c72
-  alterId: 0
-  cipher: auto
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
   network: tcp
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: node-uk.connectsuite.org
-  alpn:
-  - h2
-  - http/1.1
 - name: 'ARISTA #2'
   type: vless
-  server: kioz.freezen.shop
+  server: lioz.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
   client-fingerprint: chrome
   servername: ps.freezen.shop
   ws-opts:
     path: /
 - name: 'ARISTA #3'
   type: vless
-  server: vvl2.freezen.shop
+  server: amvb.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -94,7 +85,7 @@ proxies:
     path: /
 - name: 'ARISTA #4'
   type: vless
-  server: elie.freezen.shop
+  server: webam2.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -107,7 +98,7 @@ proxies:
     path: /
 - name: 'ARISTA #5'
   type: vless
-  server: wb4.freezen.shop
+  server: wbam.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -120,22 +111,16 @@ proxies:
     path: /
 - name: 'ARISTA #6'
   type: vless
-  server: kioz.freezen.shop
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
 - name: 'ARISTA #7'
   type: vless
-  server: vvl2.freezen.shop
+  server: lioz.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -148,7 +133,7 @@ proxies:
     path: /
 - name: 'ARISTA #8'
   type: vless
-  server: elie.freezen.shop
+  server: amvb.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -161,7 +146,7 @@ proxies:
     path: /
 - name: 'ARISTA #9'
   type: vless
-  server: wb4.freezen.shop
+  server: webam2.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -174,14 +159,39 @@ proxies:
     path: /
 - name: 'ARISTA #10'
   type: vless
+  server: wbam.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #11'
+  type: vless
+  server: 94.159.98.82
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: 94.159.98.82
+- name: 'ARISTA #12'
+  type: vless
   server: ci.cloudof1.ir
   port: 2053
-  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #11'
+- name: 'ARISTA #13'
   type: vless
   server: gold.zweshop.ir
   port: 2053
@@ -194,27 +204,18 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: cf.dvsv.ir
-- name: 'ARISTA #12'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #13'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'ARISTA #14'
   type: vless
-  server: lioz.freezen.shop
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp🇩🇪@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #15'
+  type: vless
+  server: tile.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -225,21 +226,9 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #15'
-  type: vless
-  server: 94.159.98.82
-  port: 2053
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: 94.159.98.82
 - name: 'ARISTA #16'
   type: vless
-  server: amvb.freezen.shop
+  server: washn.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -252,31 +241,14 @@ proxies:
     path: /
 - name: 'ARISTA #17'
   type: vless
-  server: webam2.freezen.shop
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
+  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
 - name: 'ARISTA #18'
-  type: vless
-  server: wbam.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #19'
   type: vless
   server: 144.31.172.189
   port: 2053
@@ -291,32 +263,50 @@ proxies:
   reality-opts:
     public-key: hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak
     short-id: "ee4da0fb730a7652"
-- name: 'ARISTA #20'
+- name: 'ARISTA #19'
   type: vless
-  server: ci.cloudof1.ir
+  server: kioz.freezen.shop
   port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp🇩🇪@FreakConfig
-  tls: false
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #21'
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #20'
   type: vless
-  server: 54.37.136.194
+  server: vvl2.freezen.shop
   port: 2053
-  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
-  network: tcp
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
-    short-id: "c11f8da39d01266b"
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #21'
+  type: vless
+  server: elie.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
 - name: 'ARISTA #22'
   type: vless
-  server: wab22.freezen.shop
+  server: wb4.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -329,22 +319,20 @@ proxies:
     path: /
 - name: 'ARISTA #23'
   type: vless
-  server: kioz.freezen.shop
+  server: webam3.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
   client-fingerprint: chrome
   servername: ps.freezen.shop
   ws-opts:
     path: /
 - name: 'ARISTA #24'
   type: vless
-  server: vvl2.freezen.shop
+  server: webam1.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -357,7 +345,7 @@ proxies:
     path: /
 - name: 'ARISTA #25'
   type: vless
-  server: elie.freezen.shop
+  server: wab22.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -370,190 +358,27 @@ proxies:
     path: /
 - name: 'ARISTA #26'
   type: vless
-  server: wb4.freezen.shop
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
 - name: 'ARISTA #27'
   type: vless
-  server: ci.cloudof1.ir
+  server: lioz.freezen.shop
   port: 2053
-  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
-  network: tcp
-  tls: false
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
 - name: 'ARISTA #28'
-  type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #29'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #30'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #31'
-  type: vless
-  server: lioz.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #32'
-  type: vless
-  server: kioz.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #33'
-  type: vless
-  server: vvl2.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #34'
-  type: vless
-  server: elie.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #35'
-  type: vless
-  server: wb4.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #36'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #37'
-  type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #38'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #39'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #40'
-  type: vless
-  server: lioz.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #41'
-  type: vless
-  server: 94.159.98.82
-  port: 2053
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: 94.159.98.82
-- name: 'ARISTA #42'
   type: vless
   server: amvb.freezen.shop
   port: 2053
@@ -566,7 +391,7 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #43'
+- name: 'ARISTA #29'
   type: vless
   server: webam2.freezen.shop
   port: 2053
@@ -579,7 +404,7 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #44'
+- name: 'ARISTA #30'
   type: vless
   server: wbam.freezen.shop
   port: 2053
@@ -592,7 +417,158 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #45'
+- name: 'ARISTA #31'
+  type: vless
+  server: 94.159.98.82
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: 94.159.98.82
+- name: 'ARISTA #32'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #33'
+  type: vless
+  server: lioz.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #34'
+  type: vless
+  server: amvb.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #35'
+  type: vless
+  server: webam2.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #36'
+  type: vless
+  server: wbam.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #37'
+  type: vless
+  server: 94.159.98.82
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: 94.159.98.82
+- name: 'ARISTA #38'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #39'
+  type: vless
+  server: gold.zweshop.ir
+  port: 2053
+  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: cf.dvsv.ir
+- name: 'ARISTA #40'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp🇩🇪@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #41'
+  type: vless
+  server: tile.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #42'
+  type: vless
+  server: washn.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #43'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #44'
   type: vless
   server: 144.31.172.189
   port: 2053
@@ -607,30 +583,87 @@ proxies:
   reality-opts:
     public-key: hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak
     short-id: "ee4da0fb730a7652"
-- name: 'ARISTA #46'
+- name: 'ARISTA #45'
   type: vless
-  server: ci.cloudof1.ir
+  server: kioz.freezen.shop
   port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp🇩🇪@FreakConfig
-  tls: false
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #47'
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #46'
   type: vless
-  server: 54.37.136.194
+  server: vvl2.freezen.shop
   port: 2053
-  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
-  network: tcp
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
-    short-id: "c11f8da39d01266b"
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #47'
+  type: vless
+  server: elie.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
 - name: 'ARISTA #48'
+  type: vless
+  server: wb4.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #49'
+  type: vless
+  server: webam3.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #50'
+  type: vless
+  server: webam1.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #51'
   type: vless
   server: wab22.freezen.shop
   port: 2053
@@ -643,7 +676,7 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'T.ME: @aristapanel #49'
+- name: 'T.ME: @aristapanel #52'
   type: vless
   server: smallyak.com
   port: 2053
@@ -659,7 +692,7 @@ proxies:
     path: /api/v2/events
     headers:
       Host: smallyak.com
-- name: 'T.ME: @aristapanel #50'
+- name: 'T.ME: @aristapanel #53'
   type: vless
   server: 46.243.234.230
   port: 2053
@@ -675,7 +708,7 @@ proxies:
     path: /api/v2/events
     headers:
       Host: burstwe.net
-- name: 'T.ME: @aristapanel #51'
+- name: 'T.ME: @aristapanel #54'
   type: vless
   server: 46.243.232.222
   port: 2053
@@ -690,7 +723,7 @@ proxies:
   servername: scarletlagoon.com
   ws-opts:
     path: /api/v1/updates
-- name: 'T.ME: @aristapanel #52'
+- name: 'T.ME: @aristapanel #55'
   type: vless
   server: 179.255.187.173
   port: 2053
@@ -704,7 +737,7 @@ proxies:
   reality-opts:
     public-key: XwaezAKw_APVi8TnZZK5awWzIQolSuXU_lChaXdY1yQ
     short-id: "fa4d4384c8965775"
-- name: 'T.ME: @aristapanel #53'
+- name: 'T.ME: @aristapanel #56'
   type: vless
   server: 179.254.130.237
   port: 2053
@@ -717,7 +750,7 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: 179.254.130.237
-- name: 'T.ME: @aristapanel #54'
+- name: 'T.ME: @aristapanel #57'
   type: vless
   server: 89.163.239.238
   port: 2053
@@ -731,37 +764,7 @@ proxies:
   reality-opts:
     public-key: vZmTxEoOhD-VAACucx2KmzWaKlYyXdkkUUv0RzlDsgo
     short-id: "2fa414c6dd1189db"
-- name: 'T.ME: @aristapanel #55'
-  type: vless
-  server: 31.76.104.171
-  port: 2053
-  uuid: 641cef13-b3da-41c3-addf-7785073a8cc3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.samsung.com
-  reality-opts:
-    public-key: qlEfCPyaZAb_DqUZbd9Rv1jjxeaVKxqWGJkXJ_Gw2WA
-    short-id: "82c22bbb2ceda071"
-- name: 'T.ME: @aristapanel #56'
-  type: vless
-  server: 31.76.104.179
-  port: 2053
-  uuid: 641cef13-b3da-41c3-addf-7785073a8cc3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.samsung.com
-  reality-opts:
-    public-key: qlEfCPyaZAb_DqUZbd9Rv1jjxeaVKxqWGJkXJ_Gw2WA
-    short-id: "82c22bbb2ceda071"
-- name: 'T.ME: @aristapanel #57'
+- name: 'T.ME: @aristapanel #58'
   type: vless
   server: 144.31.179.240
   port: 2053
@@ -776,7 +779,7 @@ proxies:
   reality-opts:
     public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
     short-id: "cc981b746a300649"
-- name: 'T.ME: @aristapanel #58'
+- name: 'T.ME: @aristapanel #59'
   type: vless
   server: 54.37.136.194
   port: 2053
@@ -790,7 +793,7 @@ proxies:
   reality-opts:
     public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
     short-id: "cc7bef2d25bcaed0"
-- name: 'T.ME: @aristapanel #59'
+- name: 'T.ME: @aristapanel #60'
   type: vless
   server: 212.227.235.66
   port: 2053
@@ -804,7 +807,7 @@ proxies:
   reality-opts:
     public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
     short-id: "385366c80310403d"
-- name: 'T.ME: @aristapanel #60'
+- name: 'T.ME: @aristapanel #61'
   type: vless
   server: 74.208.55.79
   port: 2053
@@ -818,7 +821,7 @@ proxies:
   reality-opts:
     public-key: uJFFIQoLQDAx8qUhwptf0Z1ZyO6qukNTo9b1asj1Wk0
     short-id: "792f4a18f25a3fdb"
-- name: 'T.ME: @aristapanel #61'
+- name: 'T.ME: @aristapanel #62'
   type: vless
   server: 74.208.55.79
   port: 2053
@@ -831,7 +834,7 @@ proxies:
   reality-opts:
     public-key: uJFFIQoLQDAx8qUhwptf0Z1ZyO6qukNTo9b1asj1Wk0
     short-id: "792f4a18f25a3fdb"
-- name: 'T.ME: @aristapanel #62'
+- name: 'T.ME: @aristapanel #63'
   type: vless
   server: 89.163.239.238
   port: 2053
@@ -845,7 +848,7 @@ proxies:
   reality-opts:
     public-key: vZmTxEoOhD-VAACucx2KmzWaKlYyXdkkUUv0RzlDsgo
     short-id: "2fa414c6dd1189db"
-- name: 'T.ME: @aristapanel #63'
+- name: 'T.ME: @aristapanel #64'
   type: vless
   server: randomquaint.net
   port: 2053
@@ -859,7 +862,7 @@ proxies:
   - http/1.1
   client-fingerprint: firefox
   servername: randomquaint.net
-- name: 'T.ME: @aristapanel #64'
+- name: 'T.ME: @aristapanel #65'
   type: vless
   server: 51.89.194.151
   port: 2053
@@ -873,7 +876,7 @@ proxies:
   reality-opts:
     public-key: OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA
     short-id: "c36042c276917a43"
-- name: 'T.ME: @aristapanel #65'
+- name: 'T.ME: @aristapanel #66'
   type: vless
   server: courage.shubnechkin.online
   port: 2053
@@ -889,7 +892,7 @@ proxies:
   reality-opts:
     public-key: IhTBjpmjnoGGZLaVCDJU0K61dUeV2nv4Y6KER6j6bUw
     short-id: "57e5622c7b679b89"
-- name: 'T.ME: @aristapanel #66'
+- name: 'T.ME: @aristapanel #67'
   type: vless
   server: 104.16.244.34
   port: 2053
@@ -903,7 +906,7 @@ proxies:
     path: /?ed=2560fp=chrome
     headers:
       Host: cffq.pages.dev
-- name: 'T.ME: @aristapanel #67'
+- name: 'T.ME: @aristapanel #68'
   type: vless
   server: 48.102.246.81
   port: 2053
@@ -916,69 +919,44 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: stream.dhelps.com
-- name: 'T.ME: @aristapanel #68'
+- name: 'ARISTA #69'
   type: vless
-  server: 8.39.125.124
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  network: ws
-  tls: true
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: alireza48596.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: alireza48596.pages.dev
-- name: 'T.ME: @aristapanel #69'
+- name: 'ARISTA #70'
   type: vless
-  server: 104.26.5.60
-  port: 2053
-  uuid: 767b6340-96dc-4aa0-8013-a8af7513d920
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: random
-  servername: c7dabe95.proxy-978.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: c7dabe95.proxy-978.pages.dev
-- name: 'T.ME: @aristapanel #70'
-  type: vless
-  server: 104.17.144.203
-  port: 2053
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev
-- name: 'ARISTA #71'
-  type: vless
-  server: kioz.freezen.shop
+  server: lioz.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #71'
+  type: vless
+  server: amvb.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
   client-fingerprint: chrome
   servername: ps.freezen.shop
   ws-opts:
     path: /
 - name: 'ARISTA #72'
   type: vless
-  server: vvl2.freezen.shop
+  server: webam2.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -991,7 +969,7 @@ proxies:
     path: /
 - name: 'ARISTA #73'
   type: vless
-  server: elie.freezen.shop
+  server: wbam.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1004,22 +982,21 @@ proxies:
     path: /
 - name: 'ARISTA #74'
   type: vless
-  server: wb4.freezen.shop
+  server: 94.159.98.82
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
+  servername: 94.159.98.82
 - name: 'ARISTA #75'
   type: vless
   server: ci.cloudof1.ir
   port: 2053
-  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
   network: tcp
   tls: false
   udp: true
@@ -1042,22 +1019,26 @@ proxies:
   server: ci.cloudof1.ir
   port: 2053
   uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
+  network: tcp🇩🇪@FreakConfig
   tls: false
   udp: true
   skip-cert-verify: true
 - name: 'ARISTA #78'
   type: vless
-  server: ci.cloudof1.ir
+  server: tile.freezen.shop
   port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
 - name: 'ARISTA #79'
   type: vless
-  server: lioz.freezen.shop
+  server: washn.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1070,56 +1051,14 @@ proxies:
     path: /
 - name: 'ARISTA #80'
   type: vless
-  server: 94.159.98.82
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
   network: tcp
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: 94.159.98.82
 - name: 'ARISTA #81'
-  type: vless
-  server: amvb.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #82'
-  type: vless
-  server: webam2.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #83'
-  type: vless
-  server: wbam.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #84'
   type: vless
   server: 144.31.172.189
   port: 2053
@@ -1134,30 +1073,87 @@ proxies:
   reality-opts:
     public-key: hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak
     short-id: "ee4da0fb730a7652"
-- name: 'ARISTA #85'
+- name: 'ARISTA #82'
   type: vless
-  server: ci.cloudof1.ir
+  server: kioz.freezen.shop
   port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp🇩🇪@FreakConfig
-  tls: false
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #86'
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #83'
   type: vless
-  server: 54.37.136.194
+  server: vvl2.freezen.shop
   port: 2053
-  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
-  network: tcp
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
-    short-id: "c11f8da39d01266b"
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #84'
+  type: vless
+  server: elie.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #85'
+  type: vless
+  server: wb4.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #86'
+  type: vless
+  server: webam3.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
 - name: 'ARISTA #87'
+  type: vless
+  server: webam1.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #88'
   type: vless
   server: wab22.freezen.shop
   port: 2053
@@ -1170,7 +1166,7 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'T.ME: @aristapanel #88'
+- name: 'T.ME: @aristapanel #89'
   type: vless
   server: smallyak.com
   port: 2053
@@ -1186,7 +1182,7 @@ proxies:
     path: /api/v2/events
     headers:
       Host: smallyak.com
-- name: 'T.ME: @aristapanel #89'
+- name: 'T.ME: @aristapanel #90'
   type: vless
   server: 46.243.234.230
   port: 2053
@@ -1202,7 +1198,7 @@ proxies:
     path: /api/v2/events
     headers:
       Host: burstwe.net
-- name: 'T.ME: @aristapanel #90'
+- name: 'T.ME: @aristapanel #91'
   type: vless
   server: 46.243.232.222
   port: 2053
@@ -1217,7 +1213,7 @@ proxies:
   servername: scarletlagoon.com
   ws-opts:
     path: /api/v1/updates
-- name: 'T.ME: @aristapanel #91'
+- name: 'T.ME: @aristapanel #92'
   type: vless
   server: 179.255.187.173
   port: 2053
@@ -1231,37 +1227,18 @@ proxies:
   reality-opts:
     public-key: XwaezAKw_APVi8TnZZK5awWzIQolSuXU_lChaXdY1yQ
     short-id: "fa4d4384c8965775"
-- name: 'ARISTA #92'
-  type: vless
-  server: kioz.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
 - name: 'ARISTA #93'
   type: vless
-  server: vvl2.freezen.shop
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
 - name: 'ARISTA #94'
   type: vless
-  server: elie.freezen.shop
+  server: lioz.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1274,7 +1251,7 @@ proxies:
     path: /
 - name: 'ARISTA #95'
   type: vless
-  server: wb4.freezen.shop
+  server: amvb.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1287,14 +1264,52 @@ proxies:
     path: /
 - name: 'ARISTA #96'
   type: vless
+  server: webam2.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #97'
+  type: vless
+  server: wbam.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #98'
+  type: vless
+  server: 94.159.98.82
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: 94.159.98.82
+- name: 'ARISTA #99'
+  type: vless
   server: ci.cloudof1.ir
   port: 2053
-  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #97'
+- name: 'ARISTA #100'
   type: vless
   server: gold.zweshop.ir
   port: 2053
@@ -1307,65 +1322,27 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: cf.dvsv.ir
-- name: 'ARISTA #98'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #99'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #100'
-  type: vless
-  server: lioz.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
 - name: 'ARISTA #101'
   type: vless
-  server: 94.159.98.82
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: tcp
-  tls: true
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp🇩🇪@FreakConfig
+  tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: 94.159.98.82
 - name: 'ARISTA #102'
   type: vless
-  server: amvb.freezen.shop
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
 - name: 'ARISTA #103'
   type: vless
-  server: webam2.freezen.shop
+  server: lioz.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1378,7 +1355,7 @@ proxies:
     path: /
 - name: 'ARISTA #104'
   type: vless
-  server: wbam.freezen.shop
+  server: amvb.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1391,138 +1368,6 @@ proxies:
     path: /
 - name: 'ARISTA #105'
   type: vless
-  server: kioz.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #106'
-  type: vless
-  server: vvl2.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #107'
-  type: vless
-  server: elie.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #108'
-  type: vless
-  server: wb4.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #109'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #110'
-  type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #111'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #112'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #113'
-  type: vless
-  server: lioz.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #114'
-  type: vless
-  server: 94.159.98.82
-  port: 2053
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: 94.159.98.82
-- name: 'ARISTA #115'
-  type: vless
-  server: amvb.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #116'
-  type: vless
   server: webam2.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
@@ -1534,7 +1379,7 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #117'
+- name: 'ARISTA #106'
   type: vless
   server: wbam.freezen.shop
   port: 2053
@@ -1547,7 +1392,85 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #118'
+- name: 'ARISTA #107'
+  type: vless
+  server: 94.159.98.82
+  port: 2053
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: 94.159.98.82
+- name: 'ARISTA #108'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #109'
+  type: vless
+  server: gold.zweshop.ir
+  port: 2053
+  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: cf.dvsv.ir
+- name: 'ARISTA #110'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp🇩🇪@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #111'
+  type: vless
+  server: tile.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #112'
+  type: vless
+  server: washn.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #113'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #114'
   type: vless
   server: 144.31.172.189
   port: 2053
@@ -1562,29 +1485,86 @@ proxies:
   reality-opts:
     public-key: hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak
     short-id: "ee4da0fb730a7652"
-- name: 'ARISTA #119'
+- name: 'ARISTA #115'
   type: vless
-  server: ci.cloudof1.ir
+  server: kioz.freezen.shop
   port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp🇩🇪@FreakConfig
-  tls: false
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #120'
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #116'
   type: vless
-  server: 54.37.136.194
+  server: vvl2.freezen.shop
   port: 2053
-  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
-  network: tcp
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
-    short-id: "c11f8da39d01266b"
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #117'
+  type: vless
+  server: elie.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #118'
+  type: vless
+  server: wb4.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #119'
+  type: vless
+  server: webam3.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #120'
+  type: vless
+  server: webam1.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
 - name: 'ARISTA #121'
   type: vless
   server: wab22.freezen.shop
@@ -1688,99 +1668,14 @@ proxies:
     short-id: "2fa414c6dd1189db"
 - name: 'ARISTA #128'
   type: vless
-  server: kioz.freezen.shop
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
 - name: 'ARISTA #129'
-  type: vless
-  server: vvl2.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #130'
-  type: vless
-  server: elie.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #131'
-  type: vless
-  server: wb4.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #132'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #133'
-  type: vless
-  server: gold.zweshop.ir
-  port: 2053
-  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: cf.dvsv.ir
-- name: 'ARISTA #134'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #135'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #136'
   type: vless
   server: lioz.freezen.shop
   port: 2053
@@ -1793,19 +1688,7 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #137'
-  type: vless
-  server: 94.159.98.82
-  port: 2053
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: 94.159.98.82
-- name: 'ARISTA #138'
+- name: 'ARISTA #130'
   type: vless
   server: amvb.freezen.shop
   port: 2053
@@ -1818,7 +1701,7 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #139'
+- name: 'ARISTA #131'
   type: vless
   server: webam2.freezen.shop
   port: 2053
@@ -1831,7 +1714,7 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #140'
+- name: 'ARISTA #132'
   type: vless
   server: wbam.freezen.shop
   port: 2053
@@ -1844,39 +1727,122 @@ proxies:
   servername: ps.freezen.shop
   ws-opts:
     path: /
-- name: 'ARISTA #141'
+- name: 'ARISTA #133'
   type: vless
-  server: 144.31.172.189
+  server: 94.159.98.82
   port: 2053
-  uuid: 7f63117a-68e3-4b99-b027-b22d8dc06324
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: max.ru
-  reality-opts:
-    public-key: hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak
-    short-id: "ee4da0fb730a7652"
-- name: 'ARISTA #142'
+  servername: 94.159.98.82
+- name: 'ARISTA #134'
   type: vless
-  server: kioz.freezen.shop
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #135'
+  type: vless
+  server: gold.zweshop.ir
+  port: 2053
+  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
+  network: grpc
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - h2
   client-fingerprint: chrome
+  servername: cf.dvsv.ir
+- name: 'ARISTA #136'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp🇩🇪@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #137'
+  type: vless
+  server: tile.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #138'
+  type: vless
+  server: washn.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #139'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #140'
+  type: vless
+  server: ci.cloudof1.ir
+  port: 2053
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #141'
+  type: vless
+  server: lioz.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
+- name: 'ARISTA #142'
+  type: vless
+  server: amvb.freezen.shop
+  port: 2053
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
   servername: ps.freezen.shop
   ws-opts:
     path: /
 - name: 'ARISTA #143'
   type: vless
-  server: vvl2.freezen.shop
+  server: webam2.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1889,7 +1855,7 @@ proxies:
     path: /
 - name: 'ARISTA #144'
   type: vless
-  server: elie.freezen.shop
+  server: wbam.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1902,22 +1868,21 @@ proxies:
     path: /
 - name: 'ARISTA #145'
   type: vless
-  server: wb4.freezen.shop
+  server: 94.159.98.82
   port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
+  servername: 94.159.98.82
 - name: 'ARISTA #146'
   type: vless
   server: ci.cloudof1.ir
   port: 2053
-  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
+  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
   network: tcp
   tls: false
   udp: true
@@ -1940,22 +1905,26 @@ proxies:
   server: ci.cloudof1.ir
   port: 2053
   uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
+  network: tcp🇩🇪@FreakConfig
   tls: false
   udp: true
   skip-cert-verify: true
 - name: 'ARISTA #149'
   type: vless
-  server: ci.cloudof1.ir
+  server: tile.freezen.shop
   port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp
-  tls: false
+  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ps.freezen.shop
+  ws-opts:
+    path: /
 - name: 'ARISTA #150'
   type: vless
-  server: lioz.freezen.shop
+  server: washn.freezen.shop
   port: 2053
   uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
   network: ws
@@ -1968,56 +1937,14 @@ proxies:
     path: /
 - name: 'ARISTA #151'
   type: vless
-  server: 94.159.98.82
+  server: ci.cloudof1.ir
   port: 2053
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  uuid: 2aad78e0-bb27-49cd-a116-3e5ea45f70df
   network: tcp
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: 94.159.98.82
 - name: 'ARISTA #152'
-  type: vless
-  server: amvb.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #153'
-  type: vless
-  server: webam2.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #154'
-  type: vless
-  server: wbam.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'ARISTA #155'
   type: vless
   server: 144.31.172.189
   port: 2053
@@ -2032,43 +1959,7 @@ proxies:
   reality-opts:
     public-key: hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak
     short-id: "ee4da0fb730a7652"
-- name: 'ARISTA #156'
-  type: vless
-  server: ci.cloudof1.ir
-  port: 2053
-  uuid: d396d3a3-9e66-4b51-bd33-a6c891abaf15
-  network: tcp🇩🇪@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #157'
-  type: vless
-  server: 54.37.136.194
-  port: 2053
-  uuid: 9958519e-fd0b-4e73-8169-68d807f35c69
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
-    short-id: "c11f8da39d01266b"
-- name: 'ARISTA #158'
-  type: vless
-  server: wab22.freezen.shop
-  port: 2053
-  uuid: 7cd19b78-82d9-41a7-ab3b-deb35a923496
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ps.freezen.shop
-  ws-opts:
-    path: /
-- name: 'T.ME: @aristapanel #159'
+- name: 'T.ME: @aristapanel #153'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -2085,7 +1976,24 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'T.ME: @aristapanel #160'
+- name: 'T.ME: @aristapanel #154'
+  type: trojan
+  server: 159.69.25.32
+  port: 2053
+  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
+    headers:
+      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: 'T.ME: @aristapanel #155'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -2100,7 +2008,7 @@ proxies:
     path: /?proxyip=ts.hpc.tw
     headers:
       Host: epge.muarua.filegear-sg.me
-- name: 'T.ME: @aristapanel #161'
+- name: 'T.ME: @aristapanel #156'
   type: ss
   server: 185.93.68.214
   port: 2053
@@ -2108,7 +2016,7 @@ proxies:
   password: E5W+0sixBIscvIY9np/bpw==:cCJCY4W6+uKrFAY9ov92Ww==
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #162'
+- name: 'T.ME: @aristapanel #157'
   type: ss
   server: 185.93.68.214
   port: 2053
@@ -2125,7 +2033,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'T.ME: @aristapanel #1'
+  - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
@@ -2173,9 +2081,9 @@ proxy-groups:
   - 'ARISTA #46'
   - 'ARISTA #47'
   - 'ARISTA #48'
-  - 'T.ME: @aristapanel #49'
-  - 'T.ME: @aristapanel #50'
-  - 'T.ME: @aristapanel #51'
+  - 'ARISTA #49'
+  - 'ARISTA #50'
+  - 'ARISTA #51'
   - 'T.ME: @aristapanel #52'
   - 'T.ME: @aristapanel #53'
   - 'T.ME: @aristapanel #54'
@@ -2193,8 +2101,8 @@ proxy-groups:
   - 'T.ME: @aristapanel #66'
   - 'T.ME: @aristapanel #67'
   - 'T.ME: @aristapanel #68'
-  - 'T.ME: @aristapanel #69'
-  - 'T.ME: @aristapanel #70'
+  - 'ARISTA #69'
+  - 'ARISTA #70'
   - 'ARISTA #71'
   - 'ARISTA #72'
   - 'ARISTA #73'
@@ -2212,11 +2120,11 @@ proxy-groups:
   - 'ARISTA #85'
   - 'ARISTA #86'
   - 'ARISTA #87'
-  - 'T.ME: @aristapanel #88'
+  - 'ARISTA #88'
   - 'T.ME: @aristapanel #89'
   - 'T.ME: @aristapanel #90'
   - 'T.ME: @aristapanel #91'
-  - 'ARISTA #92'
+  - 'T.ME: @aristapanel #92'
   - 'ARISTA #93'
   - 'ARISTA #94'
   - 'ARISTA #95'
@@ -2277,16 +2185,11 @@ proxy-groups:
   - 'ARISTA #150'
   - 'ARISTA #151'
   - 'ARISTA #152'
-  - 'ARISTA #153'
-  - 'ARISTA #154'
-  - 'ARISTA #155'
-  - 'ARISTA #156'
-  - 'ARISTA #157'
-  - 'ARISTA #158'
-  - 'T.ME: @aristapanel #159'
-  - 'T.ME: @aristapanel #160'
-  - 'T.ME: @aristapanel #161'
-  - 'T.ME: @aristapanel #162'
+  - 'T.ME: @aristapanel #153'
+  - 'T.ME: @aristapanel #154'
+  - 'T.ME: @aristapanel #155'
+  - 'T.ME: @aristapanel #156'
+  - 'T.ME: @aristapanel #157'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
