@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-17 21:04:55
-// Count: 1
+// Updated: 2026-12-18 00:08:16
+// Count: 5
 
 {
   "log": {
@@ -38,8 +38,31 @@
   ],
   "outbounds": [
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "ARISTA #1",
+      "server": "144.31.172.189",
+      "server_port": 2053,
+      "uuid": "7f63117a-68e3-4b99-b027-b22d8dc06324",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "max.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak",
+          "short_id": "ee4da0fb730a7652"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "ARISTA #2",
       "server": "185.93.68.214",
       "server_port": 2053,
       "method": "2022-blake3-aes-128-gcm",
@@ -58,7 +81,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
